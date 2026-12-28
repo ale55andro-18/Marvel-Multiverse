@@ -44,7 +44,14 @@ dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);bo
 <div class="field"><label for="media">Media / continuità</label><select id="media"><option>Fumetti</option><option>Film</option><option>Serie TV</option><option>Videogiochi</option><option>Multimedia</option></select></div>
 <div class="field"><label for="type">Categoria</label><select id="type"><option>Eroe</option><option>Villain</option><option>Antieroe</option><option>Altro</option></select></div>
 <div class="field"><label for="publisher">Linea / universo</label><input id="publisher" value="Marvel" placeholder="Marvel Comics / MCU / Sony"></div>
-<div class="field full"><label for="image">URL immagine (https://…)</label><input id="image" type="url" placeholder="https://…"></div>
+<div class="field full">
+  <label for="image">URL immagine (facoltativo)</label>
+  <input id="image" type="url" placeholder="https://…">
+</div>
+<div class="field full">
+  <label for="imageFile">Scegli una foto dalla galleria</label>
+  <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp">
+</div>
 <div class="field full"><label for="powers">Poteri / abilità</label><input id="powers" placeholder="Forza, agilità, senso di ragno…"></div>
 <div class="field full"><label for="notes">Note / prima apparizione / fonte</label><textarea id="notes" rows="3" placeholder="Aggiungi dettagli, varianti o fonte della classificazione…"></textarea></div>
 </div>
