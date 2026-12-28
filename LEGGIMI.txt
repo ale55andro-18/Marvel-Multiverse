@@ -1,0 +1,33 @@
+MARVEL MULTIVERSE — PACCHETTO PWA
+
+CONTENUTO
+- index.html: il tuo sito originale adattato come app installabile.
+- manifest.webmanifest: nome, icone e impostazioni dell'app.
+- service-worker.js: cache per riaprire l'app offline dopo la prima visita.
+- icons/: icone dell'app.
+
+IMPORTANTE
+1. Carica TUTTI i file e le cartelle mantenendo questa struttura su un hosting HTTPS.
+2. Apri l'indirizzo HTTPS dal telefono.
+3. Android/Chrome: usa il pulsante "Installa app" se compare, oppure il menu del browser > Installa app/Aggiungi a schermata Home.
+4. iPhone/Safari: Condividi > Aggiungi alla schermata Home.
+
+LIMITI ATTUALI
+- I personaggi continuano a essere salvati nel localStorage del dispositivo.
+- Non sono ancora sincronizzati con Supabase né condivisi automaticamente tra telefoni.
+- Questa è la prima versione PWA; per gli store servirà un passaggio aggiuntivo di confezionamento nativo (ad esempio Capacitor), test e account sviluppatore Apple/Google.
+- La cache offline si attiva dopo aver aperto l'app almeno una volta mentre si è online.
+
+Non è un'app già pubblicata negli store: è il pacchetto pronto per essere caricato su un hosting HTTPS e installato come PWA.
+
+
+COLLEGAMENTO SUPABASE
+Questa versione usa il progetto Supabase configurato e legge i personaggi dal database.
+I visitatori possono consultare e filtrare. Il pulsante di accesso amministratore
+consente l'accesso con email e password dell'utente Supabase autorizzato.
+Solo l'UID amministratore configurato e le policy RLS del database possono modificare
+i personaggi. Non inserire mai una chiave service_role o sb_secret nel sito.
+Alla prima autenticazione amministratore, se la tabella è vuota, l'app importa
+i personaggi iniziali già inclusi nel pacchetto.
+Per funzionare online deve essere pubblicata su hosting HTTPS e deve poter caricare
+la libreria Supabase dal CDN jsDelivr.

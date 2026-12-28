@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090b10"><meta name="description" content="Marvel Multiverse: enciclopedia personale di personaggi e realtà Marvel."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Marvel Multiverse | Database personale</title>
+<style>
+:root{--bg:#090b10;--panel:#131722;--panel2:#1a2030;--line:#2b3345;--red:#e62429;--text:#f4f5f7;--muted:#a8b0c0;--gold:#e7b95b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b2030 0,#090b10 55%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:30px max(20px,calc((100% - 1200px)/2)) 22px;border-bottom:1px solid var(--line);background:#090b10dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:14px}.logo{background:var(--red);font-weight:1000;font-style:italic;padding:5px 10px;letter-spacing:-1px;font-size:23px;transform:skew(-7deg)}h1{font-size:clamp(22px,4vw,34px);margin:0;letter-spacing:.04em}.sub{color:var(--muted);margin:5px 0 0}
+main{max-width:1200px;margin:auto;padding:24px 20px 60px}.toolbar{display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:10px;margin:18px 0}
+input,select,textarea{width:100%;background:#0d111a;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px;font:inherit;min-width:0}input:focus,select:focus,textarea:focus{outline:2px solid #e6242966;border-color:var(--red)}
+button{border:0;border-radius:10px;padding:11px 16px;background:var(--red);color:white;font-weight:750;cursor:pointer;font:inherit}button:hover{filter:brightness(1.12)}button.secondary{background:#293145}button.danger{background:#74252b}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.stat{background:var(--panel);border:1px solid var(--line);padding:9px 13px;border-radius:10px;color:var(--muted)}.stat b{color:white}
+.earths{display:flex;gap:8px;overflow:auto;padding:5px 0 14px}.earth{white-space:nowrap;background:var(--panel2);border:1px solid var(--line);padding:8px 12px;border-radius:999px;color:var(--muted);cursor:pointer}.earth.active{background:#542126;border-color:var(--red);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px}.card{background:linear-gradient(160deg,#1a2030,#11151e);border:1px solid var(--line);border-radius:15px;overflow:hidden;min-width:0;transition:.18s}.card:hover{transform:translateY(-3px);border-color:#6b3540}.portrait{height:220px;background:#0b0e15;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#697386;font-size:48px}.portrait img{width:100%;height:100%;object-fit:cover}.cardbody{padding:13px}.card h3{margin:0 0 5px;font-size:18px}.meta{color:var(--muted);font-size:13px}.tag{display:inline-block;background:#30212a;color:#ffb8bb;border-radius:6px;padding:3px 7px;font-size:11px;margin:8px 5px 0 0}.actions{display:flex;gap:7px;margin-top:12px}.actions button{font-size:12px;padding:7px 10px;flex:1}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:22px 0 12px}.sectionhead h2{margin:0;font-size:20px}.empty{padding:40px 20px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;width:min(620px,calc(100% - 24px));padding:0;box-shadow:0 20px 80px #000b}dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}.form{padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:13px;color:var(--muted)}.modalfoot{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}.hint{color:var(--muted);font-size:12px;margin:12px 0 0}.admin-status{font-size:12px;color:var(--muted);align-self:center}.login-note{color:var(--muted);font-size:13px;margin:0 20px 16px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#242d3e;border:1px solid var(--line);padding:10px 15px;border-radius:10px;display:none;z-index:10}
+@media(max-width:700px){header{position:static}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.portrait{height:190px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">MARVEL</div><div><h1>MULTIVERSE DATABASE</h1><p class="sub">La tua enciclopedia personale di personaggi e realtà Marvel.</p></div></div></header>
+<main>
+<div class="stats"><div class="stat"><b id="count">0</b> personaggi</div><div class="stat"><b id="earthCount">0</b> Terre</div><div class="stat" id="storageStatus">Dati salvati su questo dispositivo</div></div>
+<div class="sectionhead"><h2>Esplora il multiverso</h2><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="admin-status" id="adminStatus">Modalità consultazione</span><button class="secondary" id="installBtn" hidden>Installa app</button><button class="secondary" id="loginBtn">Accesso amministratore</button><button class="secondary" id="logoutBtn" hidden>Esci</button><button id="addBtn" hidden>＋ Aggiungi personaggio</button></div></div>
+<div class="earths" id="earthPills"></div>
+<div class="toolbar">
+<input id="search" placeholder="Cerca per nome, identità, poteri…" aria-label="Cerca personaggi">
+<select id="universeFilter"><option value="">Tutti i media</option><option>Fumetti</option><option>Film</option><option>Serie TV</option><option>Videogiochi</option><option>Multimedia</option></select>
+<select id="typeFilter"><option value="">Tutte le categorie</option><option>Eroe</option><option>Villain</option><option>Antieroe</option><option>Altro</option></select>
+<button class="secondary" id="resetFilters">Azzera</button>
+</div>
+<div class="sectionhead"><h2 id="listTitle">Tutti i personaggi</h2><span class="meta" id="shown"></span></div>
+<div class="grid" id="grid"></div>
+<p class="hint">Nota: le sigle delle Terre possono variare tra fonti e continuità. Per le versioni cinematografiche, televisive e videoludiche usa la Terra indicata dalla fonte di riferimento e annota eventuali ambiguità nella scheda.</p>
+</main>
+<dialog id="editor">
+<div class="modalhead"><h2 id="modalTitle">Nuovo personaggio</h2><button class="secondary" id="closeModal" aria-label="Chiudi">✕</button></div>
+<form id="characterForm">
+<div class="form">
+<div class="field"><label for="name">Nome del personaggio *</label><input id="name" required placeholder="Spider-Man"></div>
+<div class="field"><label for="realName">Nome reale / identità</label><input id="realName" placeholder="Peter Parker"></div>
+<div class="field"><label for="earth">Terra / realtà *</label><input id="earth" required list="earthOptions" placeholder="Earth-616"><datalist id="earthOptions"></datalist></div>
+<div class="field"><label for="media">Media / continuità</label><select id="media"><option>Fumetti</option><option>Film</option><option>Serie TV</option><option>Videogiochi</option><option>Multimedia</option></select></div>
+<div class="field"><label for="type">Categoria</label><select id="type"><option>Eroe</option><option>Villain</option><option>Antieroe</option><option>Altro</option></select></div>
+<div class="field"><label for="publisher">Linea / universo</label><input id="publisher" value="Marvel" placeholder="Marvel Comics / MCU / Sony"></div>
+<div class="field full"><label for="image">URL immagine (https://…)</label><input id="image" type="url" placeholder="https://…"></div>
+<div class="field full"><label for="powers">Poteri / abilità</label><input id="powers" placeholder="Forza, agilità, senso di ragno…"></div>
+<div class="field full"><label for="notes">Note / prima apparizione / fonte</label><textarea id="notes" rows="3" placeholder="Aggiungi dettagli, varianti o fonte della classificazione…"></textarea></div>
+</div>
+<div class="modalfoot"><button type="button" class="secondary" id="cancel">Annulla</button><button type="submit">Salva personaggio</button></div>
+</form></dialog>
+<dialog id="loginDialog">
+<div class="modalhead"><h2>Accesso amministratore</h2><button class="secondary" id="closeLogin" aria-label="Chiudi">✕</button></div>
+<form id="loginForm">
+<div class="form">
+<div class="field full"><label for="adminEmail">Email</label><input id="adminEmail" type="email" autocomplete="username" required placeholder="La tua email Supabase"></div>
+<div class="field full"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Password del tuo account"></div>
+</div>
+<p class="login-note">Accedi con l'utente che hai creato in Supabase. Solo l'account amministratore autorizzato potrà modificare il database.</p>
+<div class="modalfoot"><button type="button" class="secondary" id="cancelLogin">Annulla</button><button type="submit" id="submitLogin">Accedi</button></div>
+</form></dialog>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://vrqazcamwucoblydncve.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_qlg-88F61QgjnX8YVk1oaw_g-80Q-hS';
+const ADMIN_UID = '596c92bd-5aa3-4524-89db-c1e0517c4f5d';
+const KEY = 'marvelMultiverseDB_v1';
+
+const seed = [
+{name:'Spider-Man',realName:'Peter Parker',earth:'Earth-616',media:'Fumetti',type:'Eroe',publisher:'Marvel Comics',powers:'Forza e agilità sovrumane, senso di ragno, ragnatele',notes:'Continuità principale dei fumetti Marvel.'},
+{name:'Spider-Man',realName:'Peter Parker',earth:'Earth-1610',media:'Fumetti',type:'Eroe',publisher:'Ultimate Marvel',powers:'Forza, agilità, senso di ragno',notes:'Versione dell’universo Ultimate originale.'},
+{name:'Miles Morales',realName:'Miles Morales',earth:'Earth-1610',media:'Fumetti',type:'Eroe',publisher:'Ultimate Marvel',powers:'Occultamento, bio-elettricità, agilità, senso di ragno',notes:'Originariamente introdotto in Earth-1610.'},
+{name:'Spider-Gwen',realName:'Gwen Stacy',earth:'Earth-65',media:'Fumetti',type:'Eroe',publisher:'Marvel Comics',powers:'Agilità, forza, senso di ragno',notes:'Versione di Gwen Stacy che diventa Spider-Woman.'},
+{name:'Miguel O’Hara / Spider-Man 2099',realName:'Miguel O’Hara',earth:'Earth-928',media:'Fumetti',type:'Eroe',publisher:'Marvel 2099',powers:'Artigli, zanne, agilità e forza potenziate',notes:'Futuro Marvel 2099.'},
+{name:'Spider-Man',realName:'Peter Parker',earth:'Earth-199999',media:'Film',type:'Eroe',publisher:'MCU',powers:'Forza, agilità, senso di ragno, tecnologia',notes:'Designazione comunemente usata per il Marvel Cinematic Universe; la classificazione può dipendere dalla fonte.'},
+{name:'Spider-Man',realName:'Peter Parker',earth:'Earth-1048',media:'Videogiochi',type:'Eroe',publisher:'Marvel’s Spider-Man',powers:'Forza, agilità, senso di ragno, gadget',notes:'Universo dei videogiochi Marvel’s Spider-Man di Insomniac.'},
+{name:'Venom',realName:'Eddie Brock',earth:'Earth-616',media:'Fumetti',type:'Antieroe',publisher:'Marvel Comics',powers:'Simbionte, forza, rigenerazione, mimetismo',notes:'Una delle incarnazioni classiche di Venom.'},
+{name:'Doctor Octopus',realName:'Otto Octavius',earth:'Earth-616',media:'Fumetti',type:'Villain',publisher:'Marvel Comics',powers:'Braccia meccaniche, genio scientifico',notes:'Nemico storico di Spider-Man.'},
+{name:'Deadpool',realName:'Wade Wilson',earth:'Earth-616',media:'Fumetti',type:'Antieroe',publisher:'Marvel Comics',powers:'Fattore rigenerante, abilità di combattimento',notes:'Mercenario chiacchierone.'},
+{name:'Wolverine',realName:'Logan / James Howlett',earth:'Earth-616',media:'Fumetti',type:'Eroe',publisher:'Marvel Comics',powers:'Fattore rigenerante, sensi potenziati, artigli',notes:'Mutante degli X-Men.'},
+{name:'Daredevil',realName:'Matt Murdock',earth:'Earth-616',media:'Fumetti',type:'Eroe',publisher:'Marvel Comics',powers:'Sensi potenziati, radar sense, arti marziali',notes:'Vigilante di Hell’s Kitchen.'}
+];
+
+const $ = id => document.getElementById(id);
+const supabaseReady = !!(window.supabase && window.supabase.createClient);
+const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+let characters = [];
+let editingId = null;
+let activeEarth = '';
+let currentUser = null;
+let isAdmin = false;
+let installPrompt = null;
+
+function esc(s='') {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function notify(s) {
+  $('toast').textContent = s;
+  $('toast').style.display = 'block';
+  clearTimeout(notify.timer);
+  notify.timer = setTimeout(() => $('toast').style.display = 'none', 3000);
+}
+function localStarterData() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    if (Array.isArray(saved) && saved.length) return saved;
+  } catch {}
+  return seed.map((c, i) => ({...c, id: `local-${i+1}`, image:''}));
+}
+function toDb(c) {
+  return {
+    name: c.name || '',
+    identity: c.realName || c.identity || '',
+    earth: c.earth || '',
+    media: c.media || 'Fumetti',
+    category: c.type || c.category || 'Altro',
+    universe: c.publisher || c.universe || 'Marvel',
+    image_url: c.image || c.image_url || '',
+    powers: c.powers || '',
+    notes: c.notes || ''
+  };
+}
+function fromDb(c) {
+  return {
+    id: c.id,
+    name: c.name || '',
+    realName: c.identity || '',
+    earth: c.earth || '',
+    media: c.media || 'Fumetti',
+    type: c.category || 'Altro',
+    publisher: c.universe || 'Marvel',
+    image: c.image_url || '',
+    powers: c.powers || '',
+    notes: c.notes || ''
+  };
+}
+function updateAuthUI() {
+  $('loginBtn').hidden = isAdmin;
+  $('logoutBtn').hidden = !isAdmin;
+  $('addBtn').hidden = !isAdmin;
+  $('adminStatus').textContent = isAdmin ? 'Amministratore collegato' : 'Modalità consultazione';
+  $('adminStatus').style.color = isAdmin ? '#7bd69b' : 'var(--muted)';
+  render();
+}
+async function fetchCharacters() {
+  if (!db) {
+    $('storageStatus').textContent = 'Errore: libreria Supabase non caricata';
+    notify('Connessione Supabase non disponibile. Controlla la connessione.');
+    return;
+  }
+  $('storageStatus').textContent = 'Caricamento database…';
+  const { data, error } = await db.from('characters').select('*').order('created_at', {ascending:false});
+  if (error) {
+    $('storageStatus').textContent = 'Errore di collegamento al database';
+    notify('Errore Supabase: ' + error.message);
+    return;
+  }
+  if ((!data || data.length === 0) && isAdmin) {
+    const starter = localStarterData().map(toDb);
+    const { data: inserted, error: insertError } = await db.from('characters').insert(starter).select('*');
+    if (insertError) {
+      $('storageStatus').textContent = 'Database collegato; inizializzazione non riuscita';
+      notify('Database raggiunto, ma non ho potuto importare i personaggi iniziali: ' + insertError.message);
+      characters = [];
+    } else {
+      characters = (inserted || []).map(fromDb);
+      $('storageStatus').textContent = 'Dati sincronizzati con Supabase';
+      notify('Database inizializzato con i personaggi di partenza.');
+    }
+  } else {
+    characters = (data || []).map(fromDb);
+    $('storageStatus').textContent = 'Dati sincronizzati con Supabase';
+  }
+  render();
+}
+function render() {
+  if (!$('grid')) return;
+  const q = $('search').value.toLowerCase(), media = $('universeFilter').value, type = $('typeFilter').value;
+  const earths = [...new Set(characters.map(c => c.earth).filter(Boolean))].sort((a,b) => a.localeCompare(b, undefined, {numeric:true}));
+  $('earthCount').textContent = earths.length;
+  $('count').textContent = characters.length;
+  $('earthPills').innerHTML = `<button class="earth ${!activeEarth?'active':''}" data-earth="">Tutte le Terre</button>` + earths.map(e => `<button class="earth ${activeEarth===e?'active':''}" data-earth="${esc(e)}">${esc(e)}</button>`).join('');
+  $('earthPills').querySelectorAll('button').forEach(b => b.onclick = () => {activeEarth = b.dataset.earth; render();});
+  const list = characters.filter(c => (!activeEarth || c.earth===activeEarth) && (!media || c.media===media) && (!type || c.type===type) && [c.name,c.realName,c.earth,c.powers,c.publisher,c.notes].join(' ').toLowerCase().includes(q));
+  $('listTitle').textContent = activeEarth || 'Tutti i personaggi';
+  $('shown').textContent = `${list.length} risultati`;
+  $('grid').innerHTML = list.length ? list.map(c => `<article class="card"><div class="portrait">${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.name)}" loading="lazy" onerror="this.parentElement.innerHTML='✦'">` : '✦'}</div><div class="cardbody"><h3>${esc(c.name)}</h3><div class="meta">${esc(c.realName||'Identità non specificata')}</div><span class="tag">${esc(c.earth)}</span><span class="tag">${esc(c.media)}</span><div class="meta" style="margin-top:9px">${esc(c.publisher||'Marvel')}</div>${c.powers ? `<div class="meta" style="margin-top:8px">${esc(c.powers)}</div>` : ''}${isAdmin ? `<div class="actions"><button class="secondary" data-edit="${esc(c.id)}">Modifica</button><button class="danger" data-delete="${esc(c.id)}">Elimina</button></div>` : ''}</div></article>`).join('') : '<div class="empty" style="grid-column:1/-1">Nessun personaggio trovato. Prova a cambiare i filtri o aggiungine uno.</div>';
+  $('grid').querySelectorAll('[data-edit]').forEach(b => b.onclick = () => editCharacter(b.dataset.edit));
+  $('grid').querySelectorAll('[data-delete]').forEach(b => b.onclick = () => deleteCharacter(b.dataset.delete));
+  $('earthOptions').innerHTML = earths.map(e => `<option value="${esc(e)}">`).join('');
+}
+function openEditor(c=null) {
+  if (!isAdmin) return notify('Accedi come amministratore per modificare i personaggi.');
+  editingId = c?.id ?? null;
+  $('modalTitle').textContent = c ? 'Modifica personaggio' : 'Nuovo personaggio';
+  $('name').value = c?.name || '';
+  $('realName').value = c?.realName || '';
+  $('earth').value = c?.earth || '';
+  $('image').value = c?.image || '';
+  $('powers').value = c?.powers || '';
+  $('notes').value = c?.notes || '';
+  $('publisher').value = c?.publisher || 'Marvel';
+  $('media').value = c?.media || 'Fumetti';
+  $('type').value = c?.type || 'Eroe';
+  $('editor').showModal();
+}
+function editCharacter(id) {
+  if (!isAdmin) return;
+  const c = characters.find(x => String(x.id) === String(id));
+  if (c) openEditor(c);
+}
+async function deleteCharacter(id) {
+  if (!isAdmin) return;
+  const c = characters.find(x => String(x.id) === String(id));
+  if (!c || !confirm(`Eliminare ${c.name}?`)) return;
+  const {error} = await db.from('characters').delete().eq('id', id);
+  if (error) return notify('Eliminazione non riuscita: ' + error.message);
+  characters = characters.filter(x => String(x.id) !== String(id));
+  render();
+  notify('Personaggio eliminato dal database.');
+}
+$('addBtn').onclick = () => openEditor();
+$('closeModal').onclick = $('cancel').onclick = () => $('editor').close();
+$('characterForm').onsubmit = async e => {
+  e.preventDefault();
+  if (!isAdmin) return notify('Accesso amministratore richiesto.');
+  const c = {
+    name:$('name').value.trim(), realName:$('realName').value.trim(),
+    earth:$('earth').value.trim(), media:$('media').value, type:$('type').value,
+    publisher:$('publisher').value.trim(), image:$('image').value.trim(),
+    powers:$('powers').value.trim(), notes:$('notes').value.trim()
+  };
+  if (!c.name || !c.earth) return;
+  const payload = toDb(c);
+  let result;
+  if (editingId) result = await db.from('characters').update(payload).eq('id', editingId).select('*').single();
+  else result = await db.from('characters').insert(payload).select('*').single();
+  if (result.error) return notify('Salvataggio non riuscito: ' + result.error.message);
+  const saved = fromDb(result.data);
+  const index = characters.findIndex(x => String(x.id) === String(saved.id));
+  if (index >= 0) characters[index] = saved; else characters.unshift(saved);
+  $('editor').close();
+  activeEarth = '';
+  render();
+  notify(editingId ? 'Modifiche salvate su Supabase.' : 'Personaggio aggiunto a Supabase.');
+};
+$('loginBtn').onclick = () => $('loginDialog').showModal();
+$('closeLogin').onclick = $('cancelLogin').onclick = () => $('loginDialog').close();
+$('loginForm').onsubmit = async e => {
+  e.preventDefault();
+  if (!db) return notify('Supabase non è disponibile.');
+  const email = $('adminEmail').value.trim();
+  const password = $('adminPassword').value;
+  $('submitLogin').disabled = true;
+  $('submitLogin').textContent = 'Accesso…';
+  const {data, error} = await db.auth.signInWithPassword({email, password});
+  $('submitLogin').disabled = false;
+  $('submitLogin').textContent = 'Accedi';
+  if (error) return notify('Accesso non riuscito: controlla email e password.');
+  currentUser = data.user;
+  isAdmin = currentUser?.id === ADMIN_UID;
+  $('loginDialog').close();
+  $('adminPassword').value = '';
+  if (!isAdmin) {
+    await db.auth.signOut();
+    currentUser = null;
+    notify('Questo account non è autorizzato come amministratore.');
+    updateAuthUI();
+    return;
+  }
+  notify('Accesso amministratore riuscito.');
+  updateAuthUI();
+  await fetchCharacters();
+};
+$('logoutBtn').onclick = async () => {
+  if (db) await db.auth.signOut();
+  currentUser = null;
+  isAdmin = false;
+  updateAuthUI();
+  notify('Sei uscito dalla modalità amministratore.');
+};
+['search','universeFilter','typeFilter'].forEach(id => $(id).addEventListener(id==='search'?'input':'change', render));
+$('resetFilters').onclick = () => {$('search').value='';$('universeFilter').value='';$('typeFilter').value='';activeEarth='';render();};
+
+async function initialize() {
+  if (!db) {
+    $('storageStatus').textContent = 'Libreria Supabase non caricata';
+    notify('Impossibile caricare Supabase. Controlla la connessione internet.');
+    return;
+  }
+  const {data:{session}} = await db.auth.getSession();
+  currentUser = session?.user || null;
+  isAdmin = currentUser?.id === ADMIN_UID;
+  updateAuthUI();
+  await fetchCharacters();
+  db.auth.onAuthStateChange((_event, sessionNow) => {
+    currentUser = sessionNow?.user || null;
+    isAdmin = currentUser?.id === ADMIN_UID;
+    updateAuthUI();
+  });
+}
+initialize();
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  installPrompt = e;
+  $('installBtn').hidden = false;
+});
+$('installBtn').onclick = async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  $('installBtn').hidden = true;
+};
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+</script></body></html>
