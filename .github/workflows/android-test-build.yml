@@ -1,0 +1,49 @@
+name: Build Marvel Multiverse Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Scarica repository
+        uses: actions/checkout@v4
+
+      - name: Configura Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Configura Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Installa Capacitor
+        run: |
+          npm install @capacitor/core @capacitor/android @capacitor/ios
+          npm install --save-dev @capacitor/cli
+
+      - name: Prepara sito
+        run: npm run prepare:web
+
+      - name: Crea progetto Android
+        run: npx cap add android
+
+      - name: Sincronizza progetto
+        run: npx cap sync android
+
+      - name: Compila APK
+        run: cd android && ./gradlew assembleDebug
+
+      - name: Salva APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Marvel-Multiverse-Android
+          path: android/app/build/outputs/apk/debug/app-debug.apk
