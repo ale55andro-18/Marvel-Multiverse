@@ -1,0 +1,9 @@
+{
+  "appId": "it.marvelmultiverse.app",
+  "appName": "Marvel Multiverse",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,39 @@
+MARVEL MULTIVERSE - PRIMA CONFIGURAZIONE CAPACITOR
+
+IMPORTANTE
+- Questo pacchetto aggiunge soltanto i file di configurazione nativa.
+- Non sostituisce index.html, Supabase o il database.
+- Non caricare questo pacchetto sopra i file esistenti senza estrarlo e
+  controllare i percorsi.
+- La prima build GitHub Actions produce un APK DEBUG per provare l'app.
+  NON è ancora il pacchetto firmato da caricare su Google Play.
+
+CONTENUTO DA AGGIUNGERE ALLA ROOT DEL REPOSITORY
+- package.json
+- capacitor.config.json
+- scripts/prepare-web.mjs
+- .github/workflows/android-test-build.yml
+
+REQUISITI NELLA ROOT DEL REPOSITORY
+- index.html
+- manifest.webmanifest
+- service-worker.js
+- icon.svg
+- icon-192.png
+- icon-512.png
+
+DOPO AVER AGGIUNTO I FILE
+1. Aprire GitHub > repository Marvel-Multiverse > Actions.
+2. Se richiesto, abilitare GitHub Actions.
+3. Avviare "Marvel Multiverse - build Android di prova" con Run workflow,
+   oppure attendere l'avvio automatico dopo un commit dei file.
+4. Attendere che il workflow termini con stato verde.
+5. Aprire il risultato del workflow e scaricare l'artefatto
+   "Marvel-Multiverse-Android-test".
+6. L'APK è soltanto per installazione e prova su Android.
+
+PASSAGGI SUCCESSIVI
+- Preparare una chiave di firma privata e un AAB release firmato per Google Play.
+- Preparare il progetto iOS e una build firmata per App Store tramite macOS
+  cloud/Xcode e account Apple Developer.
+- La pubblicazione è soggetta alla revisione di Google e Apple.

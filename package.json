@@ -1,0 +1,9 @@
+{
+  "name": "marvel-multiverse-native",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Configurazione Capacitor per Marvel Multiverse",
+  "scripts": {
+    "prepare:web": "node scripts/prepare-web.mjs"
+  }
+}
