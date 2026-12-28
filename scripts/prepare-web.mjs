@@ -7,21 +7,19 @@ const web = path.join(root, 'www');
 fs.rmSync(web, { recursive: true, force: true });
 fs.mkdirSync(path.join(web, 'icons'), { recursive: true });
 
-const files = [
+for (const file of [
   'index.html',
   'manifest.webmanifest',
   'service-worker.js'
-];
-
-for (const file of files) {
+]) {
   fs.copyFileSync(path.join(root, file), path.join(web, file));
 }
 
-const icons = ['icon.svg', 'icon-192.png', 'icon-512.png'];
-
-for (const file of icons) {
+for (const file of ['icon.svg', 'icon-192.png', 'icon-512.png']) {
   const source = path.join(root, file);
+
   if (fs.existsSync(source)) {
+    fs.copyFileSync(source, path.join(web, file));
     fs.copyFileSync(source, path.join(web, 'icons', file));
   }
 }
