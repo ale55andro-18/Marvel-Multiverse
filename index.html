@@ -316,4 +316,71 @@ $('installBtn').onclick = async () => {
   $('installBtn').hidden = true;
 };
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
-</script></body></html>
+// RECUPERO PASSWORD AMMINISTRATORE
+const recoveryButton = document.createElement('button');
+recoveryButton.type = 'button';
+recoveryButton.className = 'secondary';
+recoveryButton.textContent = 'Password dimenticata?';
+recoveryButton.style.margin = '0 20px 16px';
+$('loginDialog').querySelector('.modalfoot').before(recoveryButton);
+
+const resetDialog = document.createElement('dialog');
+resetDialog.id = 'resetPasswordDialog';
+resetDialog.innerHTML = `
+  <div class="modalhead"><h2>Nuova password</h2></div>
+  <form id="resetPasswordForm">
+    <div class="form">
+      <div class="field full">
+        <label for="newPassword">Nuova password</label>
+        <input id="newPassword" type="password" minlength="6" required>
+      </div>
+      <div class="field full">
+        <label for="confirmPassword">Ripeti la nuova password</label>
+        <input id="confirmPassword" type="password" minlength="6" required>
+      </div>
+    </div>
+    <div class="modalfoot">
+      <button type="submit">Salva nuova password</button>
+    </div>
+  </form>`;
+document.body.appendChild(resetDialog);
+
+recoveryButton.onclick = async () => {
+  const email = $('adminEmail').value.trim();
+  if (!email) {
+    notify('Inserisci prima la tua email.');
+    $('adminEmail').focus();
+    return;
+  }
+  const {error} = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: 'https://ale55andro-18.github.io/Marvel-Multiverse/'
+  });
+  if (error) notify('Errore: ' + error.message);
+  else {
+    $('loginDialog').close();
+    notify('Email di recupero inviata. Controlla la posta.');
+  }
+};
+
+db.auth.onAuthStateChange((event) => {
+  if (event === 'PASSWORD_RECOVERY') {
+    setTimeout(() => resetDialog.showModal(), 300);
+  }
+});
+
+$('resetPasswordForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const password = $('newPassword').value;
+  const confirm = $('confirmPassword').value;
+  if (password !== confirm) {
+    notify('Le due password non coincidono.');
+    return;
+  }
+  const {error} = await db.auth.updateUser({password});
+  if (error) {
+    notify('Errore: ' + error.message);
+  } else {
+    resetDialog.close();
+    notify('Password aggiornata. Ora puoi accedere.');
+  }
+};</script></body></html>
