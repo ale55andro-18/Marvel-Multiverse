@@ -95,7 +95,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 <div class="field"><label for="type">Categoria</label><select id="type"><option>Eroe</option><option>Villain</option><option>Antieroe</option><option>Altro</option></select></div>
 <div class="field"><label for="publisher">Linea / universo</label><input id="publisher" value="Marvel" placeholder="Marvel Comics / MCU / Sony"></div>
 <div class="field full"><label for="image">URL immagine (facoltativo)</label><input id="image" type="url" placeholder="https://…"></div>
-<div class="field full"><label for="imageFile">Oppure scegli una foto dalla galleria</label><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp"><small class="hint">Immagini JPG, PNG o WEBP, massimo 5 MB. Dopo la selezione potrai spostare e ingrandire la foto.</small><p class="hint" id="cropStatus">Nessuna nuova foto selezionata.</p></div>
+<div class="field full"><label for="imageFile">Foto del personaggio</label><button class="secondary" id="choosePhotoBtn" type="button">📷 Scegli dalla galleria</button><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp"><small class="hint">Immagini JPG, PNG o WEBP, massimo 5 MB. Dopo la selezione potrai spostare e ingrandire la foto.</small><p class="hint" id="cropStatus">Nessuna nuova foto selezionata.</p></div>
 <div class="field full"><label for="powers">Poteri / abilità</label><input id="powers" placeholder="Forza, agilità, senso di ragno…"></div>
 <div class="field full"><label for="notes">Note / prima apparizione / fonte</label><textarea id="notes" rows="3" placeholder="Aggiungi dettagli, varianti o fonte della classificazione…"></textarea></div>
 </div>
@@ -122,6 +122,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 </dialog>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./camera-bridge.js"></script>
 <script>
 const SUPABASE_URL = 'https://vrqazcamwucoblydncve.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_qlg-88F61QgjnX8YVk1oaw_g-80Q-hS';
@@ -252,6 +253,13 @@ function openCrop(file) {
   reader.readAsDataURL(file);
 }
 $('imageFile').addEventListener('change',e=>{croppedBlob=null;const file=e.target.files?.[0];if(file)openCrop(file);});
+$('choosePhotoBtn').addEventListener('click',async()=>{
+  const isNative=window.Capacitor?.isNativePlatform?.()===true;
+  if(isNative&&typeof window.marvelChooseNativePhoto==='function'){
+    try{await window.marvelChooseNativePhoto();}
+    catch(error){notify('Apertura galleria non riuscita: '+(error.message||'errore sconosciuto'));}
+  }else{$('imageFile').click();}
+});
 $('cropZoom').addEventListener('input',e=>setCropScale(e.target.value));
 const cropCanvas=$('cropCanvas');
 cropCanvas.addEventListener('pointerdown',e=>{cropCanvas.setPointerCapture(e.pointerId);cropStart={x:e.clientX,y:e.clientY,ox:cropX,oy:cropY};});
