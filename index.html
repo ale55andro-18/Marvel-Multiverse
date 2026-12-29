@@ -192,7 +192,16 @@ function updateAuthUI() {
 async function fetchCharacters() {
   if (!db) { $('storageStatus').textContent='Errore: libreria Supabase non caricata'; notify('Connessione Supabase non disponibile. Controlla la connessione.'); return; }
   $('storageStatus').textContent='Caricamento database…';
-  const {data,error}=await db.from('characters').select('*').order('created_at',{ascending:false});
+  // Supabase/PostgREST restituisce al massimo 1.000 righe per richiesta.
+  // Scarichiamo il catalogo a pagine per non nascondere i personaggi oltre il limite.
+  let data=[]; let error=null; let offset=0; const pageSize=500;
+  while(true){
+    const page=await db.from('characters').select('*').order('created_at',{ascending:false}).range(offset,offset+pageSize-1);
+    if(page.error){error=page.error;break;}
+    const rows=page.data||[]; data.push(...rows);
+    if(rows.length<pageSize)break;
+    offset+=pageSize;
+  }
   if (error) { $('storageStatus').textContent='Errore di collegamento al database'; notify('Errore Supabase: '+error.message); return; }
   if ((!data||data.length===0)&&isAdmin) {
     const starter=localStarterData().map(toDb);
