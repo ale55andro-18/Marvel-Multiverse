@@ -24,22 +24,55 @@ button:hover{filter:brightness(1.12)}button.secondary{background:#293145}button.
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.stat{background:var(--panel);border:1px solid var(--line);padding:9px 13px;border-radius:10px;color:var(--muted)}.stat b{color:white}
 .earths{display:flex;gap:8px;overflow:auto;padding:5px 0 14px}.earth{white-space:nowrap;background:var(--panel2);border:1px solid var(--line);padding:8px 12px;border-radius:999px;color:var(--muted);cursor:pointer}.earth.active{background:#542126;border-color:var(--red);color:white}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px}.card{background:linear-gradient(160deg,#1a2030,#11151e);border:1px solid var(--line);border-radius:15px;overflow:hidden;min-width:0;transition:.18s}.card:hover{transform:translateY(-3px);border-color:#6b3540}
-.portrait{height:220px;background:#0b0e15;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#697386;font-size:48px}.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait{height:auto;aspect-ratio:2/3;background:#0b0e15;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#697386;font-size:48px}.portrait img{width:100%;height:100%;object-fit:cover}
 .cardbody{padding:13px}.card h3{margin:0 0 5px;font-size:18px}.meta{color:var(--muted);font-size:13px}.tag{display:inline-block;background:#30212a;color:#ffb8bb;border-radius:6px;padding:3px 7px;font-size:11px;margin:8px 5px 0 0}.actions{display:flex;gap:7px;margin-top:12px}.actions button{font-size:12px;padding:7px 10px;flex:1}
 .sectionhead{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:22px 0 12px}.sectionhead h2{margin:0;font-size:20px}.empty{padding:40px 20px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
 dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;width:min(620px,calc(100% - 24px));padding:0;box-shadow:0 20px 80px #000b}
 dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}
 .form{padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:13px;color:var(--muted)}
 .modalfoot{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}.hint{color:var(--muted);font-size:12px;margin:12px 0 0}.admin-status{font-size:12px;color:var(--muted);align-self:center}
-.login-note{color:var(--muted);font-size:13px;margin:0 20px 16px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#242d3e;border:1px solid var(--line);padding:10px 15px;border-radius:10px;display:none;z-index:10}
-@media(max-width:700px){header{position:static}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.portrait{height:190px}}
+.login-note{color:var(--muted);font-size:13px;margin:0 20px 16px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#242d3e;border:1px solid var(--line);padding:10px 15px;border-radius:10px;display:none;z-index:20;max-width:90%;text-align:center}
+.crop-dialog{width:min(560px,calc(100% - 24px));padding:0}
+.crop-stage{width:min(100% - 36px,360px);aspect-ratio:2/3;margin:16px auto;background:#080a0f;overflow:hidden;touch-action:none;border:1px solid #485166;border-radius:10px}
+.crop-stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.crop-controls{padding:0 20px 16px;display:grid;gap:8px}.crop-controls input{padding:0;accent-color:var(--red)}.crop-help{font-size:13px;color:var(--muted);margin:0}
+.crop-actions{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+@media(max-width:700px){header{position:static}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.portrait{aspect-ratio:2/3}}
+
+/* TEMA CHIARO */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f3f5f8;--panel:#ffffff;--panel2:#edf0f5;--line:#d5dbe5;
+  --text:#171b24;--muted:#596273;--gold:#a56b00;
+}
+:root[data-theme="light"] body{background:radial-gradient(ellipse at top,#ffffff 0,#f1f3f7 62%);color:var(--text)}
+:root[data-theme="light"] header{background:#fffffff0}
+:root[data-theme="light"] .logo{color:#fff}
+:root[data-theme="light"] .card{background:linear-gradient(160deg,#fff,#f6f7fa)}
+:root[data-theme="light"] .portrait{background:#e8ebf1;color:#7a8495}
+:root[data-theme="light"] input,
+:root[data-theme="light"] select,
+:root[data-theme="light"] textarea{background:#fff;color:var(--text);border-color:var(--line)}
+:root[data-theme="light"] .earth{background:#fff;color:#4f596b}
+:root[data-theme="light"] .earth.active{background:#ffe5e6;border-color:var(--red);color:#8e151a}
+:root[data-theme="light"] .stat{background:#fff;color:var(--muted)}
+:root[data-theme="light"] .stat b{color:#171b24}
+:root[data-theme="light"] .tag{background:#ffe9eb;color:#9d2026}
+:root[data-theme="light"] .empty{background:#ffffffaa}
+:root[data-theme="light"] dialog{background:#fff;color:#171b24}
+:root[data-theme="light"] .login-note{color:#596273}
+:root[data-theme="light"] .secondary{background:#e3e7ef;color:#202633}
+:root[data-theme="light"] .danger{background:#a82d35;color:#fff}
+:root[data-theme="light"] .crop-stage{background:#e9edf3}
+:root[data-theme="light"] .toast{background:#fff;color:#171b24;border-color:#cbd2de}
+
 </style>
 </head>
 <body>
 <header><div class="brand"><div class="logo">MARVEL</div><div><h1>MULTIVERSE DATABASE</h1><p class="sub">La tua enciclopedia personale di personaggi e realtà Marvel.</p></div></div></header>
 <main>
 <div class="stats"><div class="stat"><b id="count">0</b> personaggi</div><div class="stat"><b id="earthCount">0</b> Terre</div><div class="stat" id="storageStatus">Dati salvati su questo dispositivo</div></div>
-<div class="sectionhead"><h2>Esplora il multiverso</h2><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="admin-status" id="adminStatus">Modalità consultazione</span><button class="secondary" id="installBtn" hidden>Installa app</button><button class="secondary" id="loginBtn">Accesso amministratore</button><button class="secondary" id="logoutBtn" hidden>Esci</button><button id="addBtn" hidden>＋ Aggiungi personaggio</button></div></div>
+<div class="sectionhead"><h2>Esplora il multiverso</h2><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="admin-status" id="adminStatus">Modalità consultazione</span><button class="secondary" id="installBtn" hidden>Installa app</button><button class="secondary" id="themeToggle" type="button" aria-label="Cambia tema">☀️ Modalità chiara</button><button class="secondary" id="loginBtn">Accesso amministratore</button><button class="secondary" id="logoutBtn" hidden>Esci</button><button id="addBtn" hidden>＋ Aggiungi personaggio</button></div></div>
 <div class="earths" id="earthPills"></div>
 <div class="toolbar">
 <input id="search" placeholder="Cerca per nome, identità, poteri…" aria-label="Cerca personaggi">
@@ -62,7 +95,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 <div class="field"><label for="type">Categoria</label><select id="type"><option>Eroe</option><option>Villain</option><option>Antieroe</option><option>Altro</option></select></div>
 <div class="field"><label for="publisher">Linea / universo</label><input id="publisher" value="Marvel" placeholder="Marvel Comics / MCU / Sony"></div>
 <div class="field full"><label for="image">URL immagine (facoltativo)</label><input id="image" type="url" placeholder="https://…"></div>
-<div class="field full"><label for="imageFile">Oppure scegli una foto dalla galleria</label><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp"><small class="hint">Immagini JPG, PNG o WEBP, massimo 5 MB. Se scegli un file, verrà usato al posto del link.</small></div>
+<div class="field full"><label for="imageFile">Oppure scegli una foto dalla galleria</label><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp"><small class="hint">Immagini JPG, PNG o WEBP, massimo 5 MB. Dopo la selezione potrai spostare e ingrandire la foto.</small><p class="hint" id="cropStatus">Nessuna nuova foto selezionata.</p></div>
 <div class="field full"><label for="powers">Poteri / abilità</label><input id="powers" placeholder="Forza, agilità, senso di ragno…"></div>
 <div class="field full"><label for="notes">Note / prima apparizione / fonte</label><textarea id="notes" rows="3" placeholder="Aggiungi dettagli, varianti o fonte della classificazione…"></textarea></div>
 </div>
@@ -78,6 +111,15 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 <p class="login-note">Accedi con l'utente che hai creato in Supabase. Solo l'account amministratore autorizzato potrà modificare il database.</p>
 <div class="modalfoot"><button type="button" class="secondary" id="cancelLogin">Annulla</button><button type="submit" id="submitLogin">Accedi</button></div>
 </form></dialog>
+<dialog id="cropDialog" class="crop-dialog">
+<div class="modalhead"><h2>Ritaglia la foto</h2><button class="secondary" id="closeCrop" type="button">✕</button></div>
+<div class="crop-stage" id="cropStage"><canvas id="cropCanvas" width="600" height="900"></canvas></div>
+<div class="crop-controls">
+<p class="crop-help">Trascina la foto con il dito per scegliere l'inquadratura. Usa lo zoom per ingrandire o rimpicciolire.</p>
+<label for="cropZoom">Zoom</label><input id="cropZoom" type="range" min="1" max="3" step="0.01" value="1">
+</div>
+<div class="crop-actions"><button type="button" class="secondary" id="cancelCrop">Annulla foto</button><button type="button" id="applyCrop">Usa questa foto</button></div>
+</dialog>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -109,6 +151,7 @@ let activeEarth = '';
 let currentUser = null;
 let isAdmin = false;
 let installPrompt = null;
+let cropImage = null, cropScale = 1, cropBaseScale = 1, cropX = 0, cropY = 0, cropStart = null, croppedBlob = null, originalFileName = 'personaggio.jpg';
 function esc(s='') { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function notify(s) { $('toast').textContent = s; $('toast').style.display = 'block'; clearTimeout(notify.timer); notify.timer = setTimeout(() => $('toast').style.display = 'none', 3000); }
 function localStarterData() {
@@ -155,7 +198,8 @@ function render() {
 }
 function openEditor(c=null) {
   if (!isAdmin) return notify('Accedi come amministratore per modificare i personaggi.');
-  editingId=c?.id??null; $('modalTitle').textContent=c?'Modifica personaggio':'Nuovo personaggio';
+  editingId=c?.id??null; croppedBlob=null; $('cropStatus').textContent='Nessuna nuova foto selezionata.';
+  $('modalTitle').textContent=c?'Modifica personaggio':'Nuovo personaggio';
   $('name').value=c?.name||''; $('realName').value=c?.realName||''; $('earth').value=c?.earth||'';
   $('image').value=c?.image||''; $('imageFile').value='';
   $('powers').value=c?.powers||''; $('notes').value=c?.notes||''; $('publisher').value=c?.publisher||'Marvel';
@@ -181,11 +225,53 @@ async function uploadCharacterPhoto(file) {
   if(!data?.publicUrl) throw new Error('Non è stato possibile ottenere il link pubblico della foto.');
   return data.publicUrl;
 }
+function drawCrop() {
+  if(!cropImage)return;
+  const canvas=$('cropCanvas'),ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+  ctx.clearRect(0,0,w,h);ctx.fillStyle='#080a0f';ctx.fillRect(0,0,w,h);
+  const dw=cropImage.width*cropScale,dh=cropImage.height*cropScale;
+  const minX=w-dw,maxX=0,minY=h-dh,maxY=0;
+  cropX=Math.min(maxX,Math.max(minX,cropX));cropY=Math.min(maxY,Math.max(minY,cropY));
+  ctx.drawImage(cropImage,cropX,cropY,dw,dh);
+}
+function setCropScale(value,anchorX=300,anchorY=450) {
+  const next=cropBaseScale*Number(value),ratio=next/cropScale;
+  cropX=anchorX-(anchorX-cropX)*ratio;cropY=anchorY-(anchorY-cropY)*ratio;cropScale=next;drawCrop();
+}
+function openCrop(file) {
+  if(!file)return;
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){notify('Formato non supportato. Usa JPG, PNG o WEBP.');$('imageFile').value='';return;}
+  if(file.size>5*1024*1024){notify('La foto supera il limite di 5 MB.');$('imageFile').value='';return;}
+  originalFileName=file.name||'personaggio.jpg';
+  const reader=new FileReader();
+  reader.onload=()=>{cropImage=new Image();cropImage.onload=()=>{
+    const cw=600,ch=900;cropBaseScale=Math.max(cw/cropImage.width,ch/cropImage.height);cropScale=cropBaseScale;
+    cropX=(cw-cropImage.width*cropScale)/2;cropY=(ch-cropImage.height*cropScale)/2;
+    $('cropZoom').value=1;drawCrop();$('cropDialog').showModal();
+  };cropImage.onerror=()=>notify('Non riesco ad aprire questa immagine.');cropImage.src=reader.result;};
+  reader.readAsDataURL(file);
+}
+$('imageFile').addEventListener('change',e=>{croppedBlob=null;const file=e.target.files?.[0];if(file)openCrop(file);});
+$('cropZoom').addEventListener('input',e=>setCropScale(e.target.value));
+const cropCanvas=$('cropCanvas');
+cropCanvas.addEventListener('pointerdown',e=>{cropCanvas.setPointerCapture(e.pointerId);cropStart={x:e.clientX,y:e.clientY,ox:cropX,oy:cropY};});
+cropCanvas.addEventListener('pointermove',e=>{if(!cropStart)return;const rect=cropCanvas.getBoundingClientRect();cropX=cropStart.ox+(e.clientX-cropStart.x)*(cropCanvas.width/rect.width);cropY=cropStart.oy+(e.clientY-cropStart.y)*(cropCanvas.height/rect.height);drawCrop();});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>cropCanvas.addEventListener(ev,()=>cropStart=null));
+function closeCrop(clearFile=false){$('cropDialog').close();cropImage=null;if(clearFile){$('imageFile').value='';croppedBlob=null;$('cropStatus').textContent='Nessuna nuova foto selezionata.';}}
+$('closeCrop').onclick=()=>closeCrop(true);$('cancelCrop').onclick=()=>closeCrop(true);
+$('applyCrop').onclick=()=>{
+  if(!cropImage)return;
+  const canvas=document.createElement('canvas');canvas.width=900;canvas.height=1350;
+  canvas.getContext('2d').drawImage(cropImage,cropX*1.5,cropY*1.5,cropImage.width*cropScale*1.5,cropImage.height*cropScale*1.5);
+  canvas.toBlob(blob=>{if(!blob){notify('Ritaglio non riuscito.');return;}croppedBlob=blob;$('cropStatus').textContent='Ritaglio pronto: la foto verrà salvata con questa inquadratura.';closeCrop(false);},'image/jpeg',0.90);
+};
 $('addBtn').onclick=()=>openEditor();
 $('closeModal').onclick=$('cancel').onclick=()=>$('editor').close();
 $('characterForm').onsubmit=async e=>{
   e.preventDefault(); if(!isAdmin)return notify('Accesso amministratore richiesto.');
-  const file=$('imageFile').files?.[0]||null;
+  let file=null;
+  if(croppedBlob)file=new File([croppedBlob],originalFileName.replace(/\.[^.]+$/,'')+'-ritaglio.jpg',{type:'image/jpeg'});
+  else file=$('imageFile').files?.[0]||null;
   const saveButton=$('saveCharacterBtn'); saveButton.disabled=true; saveButton.textContent=file?'Caricamento foto…':'Salvataggio…';
   try {
     let imageUrl=$('image').value.trim();
@@ -198,7 +284,7 @@ $('characterForm').onsubmit=async e=>{
     if(result.error)throw result.error;
     const saved=fromDb(result.data); const index=characters.findIndex(x=>String(x.id)===String(saved.id));
     if(index>=0)characters[index]=saved;else characters.unshift(saved);
-    const wasEditing=!!editingId; $('editor').close(); activeEarth=''; render();
+    const wasEditing=!!editingId; $('editor').close(); activeEarth=''; render();croppedBlob=null;
     notify(wasEditing?'Modifiche salvate su Supabase.':'Personaggio aggiunto a Supabase.');
   } catch(error) {
     notify('Salvataggio non riuscito: '+(error.message||'errore sconosciuto'));
@@ -227,6 +313,26 @@ async function initialize() {
   db.auth.onAuthStateChange((_event,sessionNow)=>{currentUser=sessionNow?.user||null;isAdmin=currentUser?.id===ADMIN_UID;updateAuthUI();});
 }
 initialize();
+
+// Tema chiaro/scuro: la scelta viene conservata sul dispositivo.
+function applyTheme(theme) {
+  const chosen = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = chosen;
+  const toggle = document.getElementById('themeToggle');
+  if (toggle) {
+    toggle.textContent = chosen === 'dark' ? '☀️ Modalità chiara' : '🌙 Modalità scura';
+    toggle.setAttribute('aria-label', chosen === 'dark' ? 'Attiva modalità chiara' : 'Attiva modalità scura');
+  }
+}
+let savedTheme = 'dark';
+try { savedTheme = localStorage.getItem('marvelMultiverseTheme') || 'dark'; } catch {}
+applyTheme(savedTheme);
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try { localStorage.setItem('marvelMultiverseTheme', next); } catch {}
+});
+
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false;});
 $('installBtn').onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true;};
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
