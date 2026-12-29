@@ -182,7 +182,7 @@ function fromDb(c) {
   if(typeof c.notes==='string'&&c.notes.startsWith(DETAILS_PREFIX)){
     try{details={...details,...JSON.parse(c.notes.slice(DETAILS_PREFIX.length))};}catch{}
   }
-  return {id:c.id,name:c.name||'',realName:c.identity||'',earth:c.earth||'',media:c.media||'Fumetti',type:c.category||'Altro',publisher:c.universe||'Marvel',image:c.image_url||'',powers:c.powers||'',...details};
+  return {id:c.id,name:c.name||'',realName:c.identity||'',earth:c.earth||'',media:c.media||'Fumetti',type:c.category||'Altro',publisher:c.universe||'Marvel',image:c.image_url||'',powers:c.powers||'',...details,teams:Array.isArray(details.teams)?details.teams.join(', '):(details.teams||'')};
 }
 function updateAuthUI() {
   $('loginBtn').hidden = isAdmin; $('logoutBtn').hidden = !isAdmin; $('addBtn').hidden = !isAdmin;
