@@ -27,8 +27,8 @@ jobs:
 
       - name: Installa Capacitor
         run: |
-          npm install @capacitor/core @capacitor/android @capacitor/ios @capacitor/camera esbuild
-          npm install --save-dev @capacitor/cli
+          npm install @capacitor/core@7 @capacitor/android@7 @capacitor/ios@7 @capacitor/camera@7 esbuild
+          npm install --save-dev @capacitor/cli@7
 
       - name: Compila selettore foto nativo
         run: npm run build:camera
