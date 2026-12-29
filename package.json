@@ -4,6 +4,7 @@
   "private": true,
   "description": "Configurazione Capacitor per Marvel Multiverse",
   "scripts": {
-    "prepare:web": "node scripts/prepare-web.mjs"
+    "prepare:web": "node scripts/prepare-web.mjs",
+    "build:camera": "node scripts/build-camera.mjs"
   }
 }
