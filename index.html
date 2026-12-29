@@ -79,7 +79,8 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 <div class="toolbar">
 <input id="search" placeholder="Cerca per nome, identità, poteri…" aria-label="Cerca personaggi">
 <select id="universeFilter"><option value="">Tutti i media</option><option>Fumetti</option><option>Film</option><option>Serie TV</option><option>Videogiochi</option><option>Multimedia</option></select>
-<select id="typeFilter"><option value="">Tutte le categorie</option><option>Eroe</option><option>Villain</option><option>Antieroe</option><option>Altro</option></select>\n<select id="teamFilter"><option value="">Tutte le squadre</option></select>
+<select id="typeFilter"><option value="">Tutte le categorie</option><option>Eroe</option><option>Villain</option><option>Antieroe</option><option>Altro</option></select>
+<select id="teamFilter"><option value="">Tutte le squadre</option></select>
 <button class="secondary" id="resetFilters">Azzera</button>
 </div>
 <div class="sectionhead"><h2 id="listTitle">Tutti i personaggi</h2><span class="meta" id="shown"></span></div>
@@ -96,7 +97,8 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 <div class="field"><label for="media">Media / continuità</label><select id="media"><option>Fumetti</option><option>Film</option><option>Serie TV</option><option>Videogiochi</option><option>Multimedia</option></select></div>
 <div class="field"><label for="type">Categoria</label><select id="type"><option>Eroe</option><option>Villain</option><option>Antieroe</option><option>Altro</option></select></div>
 <div class="field"><label for="publisher">Linea / universo</label><input id="publisher" value="Marvel" placeholder="Marvel Comics / MCU / Sony"></div>
-<div class="field full"><label for="teams">Squadre / gruppi</label><input id="teams" placeholder="Avengers, Guardiani della Galassia"><small class="hint">Separa le squadre con una virgola. Puoi assegnarne più di una.</small></div>\n<div class="field full"><label for="image">URL immagine (facoltativo)</label><input id="image" type="url" placeholder="https://…"></div>
+<div class="field full"><label for="teams">Squadre / gruppi</label><input id="teams" placeholder="Avengers, Guardiani della Galassia"><small class="hint">Separa le squadre con una virgola. Puoi assegnarne più di una.</small></div>
+<div class="field full"><label for="image">URL immagine (facoltativo)</label><input id="image" type="url" placeholder="https://…"></div>
 <div class="field full"><label for="imageFile">Foto del personaggio</label><button class="secondary" id="choosePhotoBtn" type="button">📷 Scegli dalla galleria</button><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp"><small class="hint">Immagini JPG, PNG o WEBP, massimo 5 MB. Dopo la selezione potrai spostare e ingrandire la foto.</small><p class="hint" id="cropStatus">Nessuna nuova foto selezionata.</p></div>
 <div class="field full"><label for="powers">Poteri / abilità</label><input id="powers" placeholder="Forza, agilità, senso di ragno…"></div>
 <div class="field full"><label for="biography">Biografia</label><textarea id="biography" rows="4" placeholder="La storia del personaggio…"></textarea></div>
