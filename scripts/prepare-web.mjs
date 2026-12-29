@@ -15,6 +15,11 @@ for (const file of [
   fs.copyFileSync(path.join(root, file), path.join(web, file));
 }
 
+const cameraBridge = path.join(root, 'camera-bridge.js');
+if (fs.existsSync(cameraBridge)) {
+  fs.copyFileSync(cameraBridge, path.join(web, 'camera-bridge.js'));
+}
+
 for (const file of ['icon.svg', 'icon-192.png', 'icon-512.png']) {
   const source = path.join(root, file);
 
