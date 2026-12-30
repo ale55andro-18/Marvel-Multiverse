@@ -325,7 +325,7 @@ const universeDefinitions = {
   legoMarvel:{title:'TERRA-13122 – LEGO Marvel Super Heroes',match:c=>/^terra-13122$/i.test((c.earth||'').trim())},
   marvelCapcom:{title:'TERRA-30847 – Marvel vs. Capcom',match:c=>/^terra-30847$/i.test((c.earth||'').trim())},
   deadpoolGame:{title:'TERRA-13625 – Deadpool (videogioco 2013)',match:c=>/^terra-13625$/i.test((c.earth||'').trim())},
-  whatif:{title:'WHAT IF...? – Universo animato delle realtà alternative',match:c=>/what\s*if/i.test([c.earth,c.publisher,c.notes,c.universe,c.media,c.name].filter(Boolean).join ' ')},
+  whatif:{title:'WHAT IF...? – Universo animato delle realtà alternative',match:c=>/what\s*if/i.test([c.earth,c.publisher,c.notes,c.universe,c.media,c.name].filter(Boolean).join(' '))},
   fortnite:{title:'FORTNITE – Marvel crossover',match:c=>/^Fortnite – Marvel crossover$/i.test((c.publisher||'').trim())||/^Reality Zero – Fortnite \(Marvel crossover\)$/i.test((c.earth||'').trim())},
   fortniteClassic:{title:'FORTNITE – Realtà Zero',match:c=>/^Fortnite – Personaggi originali$/i.test((c.publisher||'').trim())||/^Reality Zero – Fortnite$/i.test((c.earth||'').trim())},
   other:{title:'ALTRE TERRE – Altri universi Marvel',match:c=>!Object.entries(universeDefinitions).filter(([key])=>key!=='other').some(([,d])=>d.match(c))}
