@@ -416,9 +416,11 @@ function renderHomeGlobalResults(){
       };
       const universePriority=key=>{
         if(key==='mcu')return 0;
-        if(['raimi','garfield','sonySpider','earth1048','earth65','earth928','earth90214','earth86445'].includes(key))return 1;
+        if(['raimi','garfield'].includes(key))return 1;
         if(['fox','logan'].includes(key))return 2;
-        return 3;
+        if(key==='earth828')return 3;
+        if(['sonySpider','earth1048','earth65','earth928','earth90214','earth86445'].includes(key))return 4;
+        return 5;
       };
       return universePriority(a.universeKey)-universePriority(b.universeKey)
         ||relevance(a.character)-relevance(b.character)
