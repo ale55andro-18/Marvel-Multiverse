@@ -385,7 +385,7 @@ function render() {
   $('earthCount').textContent=earths.length; $('count').textContent=universeCharacters.length;
   $('earthPills').innerHTML=`<button class="earth ${!activeEarth?'active':''}" data-earth="">Tutte le Terre</button>`+earths.map(e=>`<button class="earth ${activeEarth===e?'active':''}" data-earth="${esc(e)}">${esc(e)}</button>`).join('');
   $('earthPills').querySelectorAll('button').forEach(b=>b.onclick=()=>{activeEarth=b.dataset.earth;render();});
-  const priorityTeams=['Avengers','Avengers Alleati','Ex','New Avengers','X-Men','X-Force','Wakanda','Asgard','Nuova Asgard','Talokan','Eterni','Defenders'];
+  const priorityTeams=['Avengers','Avengers Alleati','Ex','New Avengers','X-Men','X-Force','Wakanda','Asgard','Nuova Asgard','Talokan','Eterni','Defenders','Young Avengers'];
   const normalizeTeam=t=>t.trim().toLocaleLowerCase('it').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/\\s+/g,' ');
   const teamRank=t=>{const n=normalizeTeam(t);if(n==='nessun gruppo / squadra'||n==='nessun gruppo squadra')return 9999;const i=priorityTeams.findIndex(p=>normalizeTeam(p)===n);return i<0?100:i;};
   const compareTeams=(a,b)=>{const ra=teamRank(a),rb=teamRank(b);if(ra!==rb)return ra-rb;if(ra===9999)return 0;if(ra>=100)return a.localeCompare(b,'it',{sensitivity:'base'});return a.localeCompare(b,'it',{sensitivity:'base'});};
