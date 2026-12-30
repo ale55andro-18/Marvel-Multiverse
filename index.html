@@ -42,6 +42,41 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 @media(max-width:700px){header{position:static}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.portrait{aspect-ratio:2/3}}
 
 /* TEMA CHIARO */
+
+/* HOME MULTIVERSO */
+.site-header{padding:16px max(20px,calc((100% - 1200px)/2));}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.header-nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.header-nav button{background:transparent;border:1px solid transparent;color:var(--muted);padding:8px 11px;font-size:13px}
+.header-nav button:hover,.header-nav button:focus-visible{color:var(--text);border-color:var(--line);background:var(--panel2)}
+.header-nav .nav-home{color:var(--text)}
+.header-nav details{position:relative}
+.header-nav summary{list-style:none;cursor:pointer;padding:8px 11px;border-radius:9px;color:var(--muted);font-size:13px}
+.header-nav summary::-webkit-details-marker{display:none}
+.header-nav details[open] summary{background:var(--panel2);color:var(--text)}
+.nav-submenu{position:absolute;top:calc(100% + 8px);left:0;min-width:250px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px #0009;z-index:10;display:grid;gap:4px}
+.nav-submenu button{text-align:left;white-space:normal}
+.nav-submenu .nav-group{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:8px 10px 3px}
+.home-portal{position:relative;isolation:isolate;overflow:hidden;min-height:520px;margin:12px 0 24px;padding:clamp(34px,7vw,78px) clamp(20px,5vw,58px);border:1px solid #35405a;border-radius:24px;background:radial-gradient(ellipse at 50% 45%,#344b80aa 0,transparent 34%),radial-gradient(ellipse at 20% 20%,#562d77aa 0,transparent 38%),radial-gradient(ellipse at 82% 72%,#174b70aa 0,transparent 34%),linear-gradient(145deg,#080b17,#10162a 52%,#090b13);display:flex;flex-direction:column;justify-content:center;text-align:center}
+.home-portal:before,.home-portal:after{content:"";position:absolute;z-index:-1;left:50%;top:48%;width:min(70vw,570px);aspect-ratio:1;border:1px solid #8ca9ff55;border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg);box-shadow:0 0 35px #597bff22,inset 0 0 45px #6d64ff18}
+.home-portal:after{width:min(52vw,420px);transform:translate(-50%,-50%) rotate(32deg);border-color:#b67cff55}
+.portal-kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#b8c7ef}
+.home-portal h2{font-size:clamp(34px,7vw,68px);line-height:1.04;letter-spacing:.05em;margin:14px 0;text-shadow:0 5px 35px #000}
+.home-portal p{max-width:620px;margin:0 auto 25px;color:#c2cbe0;font-size:clamp(15px,2vw,18px)}
+.portal-cta{align-self:center;padding:13px 22px;border-radius:999px;box-shadow:0 0 30px #e6242940}
+.portal-hint{margin-top:22px;color:#9daac7;font-size:12px;letter-spacing:.08em}
+.home-universes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0 35px}
+.universe-tile{background:linear-gradient(145deg,#1b2438,#101521);border:1px solid #35415a;border-radius:15px;padding:17px;text-align:left;color:var(--text);min-height:112px}
+.universe-tile:hover{border-color:#788fc9;transform:translateY(-2px)}
+.universe-tile strong{display:block;font-size:16px;margin-bottom:5px}
+.universe-tile span{display:block;color:var(--muted);font-size:12px}
+.universe-tile.featured{border-color:#7d3942;background:linear-gradient(145deg,#39202b,#141724)}
+.catalog-view[hidden],.home-view[hidden]{display:none!important}
+.catalog-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 10px}
+.catalog-top h2{margin:0}
+@media(max-width:700px){.site-header{padding:14px 16px}.header-inner{align-items:flex-start}.header-nav{width:100%;overflow:visible}.nav-submenu{left:auto;right:0}.home-portal{min-height:460px}.home-universes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.home-universes{grid-template-columns:1fr}.header-nav button,.header-nav summary{font-size:12px;padding:7px 8px}}
+
 :root[data-theme="light"]{
   color-scheme:light;
   --bg:#f3f5f8;--panel:#ffffff;--panel2:#edf0f5;--line:#d5dbe5;
@@ -71,10 +106,45 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">MARVEL</div><div><h1>MULTIVERSE DATABASE</h1><p class="sub">La tua enciclopedia personale di personaggi e realtà Marvel.</p></div></div></header>
+<header class="site-header"><div class="header-inner">
+<div class="brand"><div class="logo">MARVEL</div><div><h1>MULTIVERSE DATABASE</h1><p class="sub">La tua enciclopedia personale di personaggi e realtà Marvel.</p></div></div>
+<nav class="header-nav" aria-label="Navigazione universi">
+<button class="nav-home" type="button" data-home>Home</button>
+<details><summary>MCU ▾</summary><div class="nav-submenu"><button type="button" data-universe="mcu">MCU – Terra-199999</button><div class="nav-group">Ramificazioni MCU</div><button type="button" data-universe="agents">Agents of S.H.I.E.L.D.</button><button type="button" data-universe="timeline2014">Timeline 2014</button><button type="button" data-universe="loki">Loki – TVA</button></div></details>
+<button type="button" data-universe="raimi">Spider-Man – Raimi</button>
+<button type="button" data-universe="garfield">Amazing Spider-Man</button>
+<button type="button" data-universe="fox">X-Men – Fox</button>
+<button type="button" data-universe="earth828">Terra-828</button>
+<button type="button" data-universe="earth1048">Terra-1048</button>
+<button type="button" data-universe="whatif">What If...?</button>
+<button type="button" data-universe="other">Altri universi</button>
+</nav>
+</div></header>
 <main>
+<section class="home-view" id="homeView">
+<div class="home-portal">
+<div class="portal-kicker">Un universo. Infinite possibilità.</div>
+<h2>ENTRA NEL<br>MULTIVERSO</h2>
+<p>Esplora le realtà Marvel, segui le linee temporali e scopri i personaggi che abitano ogni universo.</p>
+<button class="portal-cta" type="button" data-universe="mcu">Esplora il Multiverso</button>
+<div class="portal-hint">SCEGLI UNA REALTÀ PER INIZIARE IL VIAGGIO</div>
+</div>
+<div class="sectionhead"><h2>Seleziona un universo</h2></div>
+<div class="home-universes">
+<button class="universe-tile featured" type="button" data-universe="mcu"><strong>MCU – Terra-199999</strong><span>Universo cinematografico e ramificazioni</span></button>
+<button class="universe-tile" type="button" data-universe="raimi"><strong>Spider-Man – Sam Raimi</strong><span>La trilogia cinematografica</span></button>
+<button class="universe-tile" type="button" data-universe="garfield"><strong>The Amazing Spider-Man</strong><span>La realtà di Andrew Garfield</span></button>
+<button class="universe-tile" type="button" data-universe="fox"><strong>X-Men – Universo Fox</strong><span>La saga mutante cinematografica</span></button>
+<button class="universe-tile" type="button" data-universe="earth828"><strong>Terra-828</strong><span>Fantastic Four: First Steps</span></button>
+<button class="universe-tile" type="button" data-universe="earth1048"><strong>Terra-1048</strong><span>Marvel's Spider-Man e Marvel's Wolverine</span></button>
+<button class="universe-tile" type="button" data-universe="whatif"><strong>What If...?</strong><span>Realtà alternative animate</span></button>
+<button class="universe-tile" type="button" data-universe="other"><strong>Altri universi</strong><span>Film, animazione, fumetti e crossover</span></button>
+</div>
+</section>
+<section class="catalog-view" id="catalogView" hidden>
+<div class="catalog-top"><div><div class="meta">Archivio della realtà selezionata</div><h2 id="universeHeading">Universo</h2></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="admin-status" id="adminStatus">Modalità consultazione</span><button class="secondary" id="installBtn" hidden>Installa app</button><button class="secondary" id="themeToggle" type="button" aria-label="Cambia tema">☀️ Modalità chiara</button><button class="secondary" id="loginBtn">Accesso amministratore</button><button class="secondary" id="logoutBtn" hidden>Esci</button><button id="addBtn" hidden>＋ Aggiungi personaggio</button></div></div>
 <div class="stats"><div class="stat"><b id="count">0</b> personaggi</div><div class="stat"><b id="earthCount">0</b> Terre</div><div class="stat" id="storageStatus">Dati salvati su questo dispositivo</div></div>
-<div class="sectionhead"><h2>Esplora il multiverso</h2><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="admin-status" id="adminStatus">Modalità consultazione</span><button class="secondary" id="installBtn" hidden>Installa app</button><button class="secondary" id="themeToggle" type="button" aria-label="Cambia tema">☀️ Modalità chiara</button><button class="secondary" id="loginBtn">Accesso amministratore</button><button class="secondary" id="logoutBtn" hidden>Esci</button><button id="addBtn" hidden>＋ Aggiungi personaggio</button></div></div>
+<div class="sectionhead"><h2 id="catalogLabel">Personaggi</h2><button class="secondary" type="button" data-home>← Torna alla home</button></div>
 <div class="earths" id="earthPills"></div>
 <div class="toolbar">
 <input id="search" placeholder="Cerca per nome, identità, poteri…" aria-label="Cerca personaggi">
@@ -160,6 +230,8 @@ const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_P
 let characters = [];
 let editingId = null;
 let activeEarth = '';
+let activeUniverse = 'mcu';
+let catalogOpened = false;
 let currentUser = null;
 let isAdmin = false;
 let installPrompt = null;
@@ -211,6 +283,39 @@ async function fetchCharacters() {
   } else { characters=(data||[]).map(fromDb); $('storageStatus').textContent='Dati sincronizzati con Supabase'; }
   render();
 }
+
+const universeDefinitions = {
+  mcu:{title:'MCU – Terra-199999',match:c=>c.earth==='Earth-199999'&&!/agents of s\.h\.i\.e\.l\.d|2014|loki|tva|what if/i.test([c.earth,c.publisher,c.notes].join(' '))},
+  agents:{title:'Agents of S.H.I.E.L.D.',match:c=>/agents of s\.h\.i\.e\.l\.d/i.test([c.earth,c.publisher,c.notes,c.name].join(' '))},
+  timeline2014:{title:'Timeline 2014 – Avengers: Endgame',match:c=>/2014/.test([c.earth,c.publisher,c.notes].join(' '))},
+  loki:{title:'Loki – TVA e linee temporali',match:c=>/loki|tva/i.test([c.earth,c.publisher,c.notes].join(' '))},
+  raimi:{title:'Spider-Man – Universo Sam Raimi',match:c=>/earth-96283|sam raimi|raimi/i.test([c.earth,c.publisher,c.notes].join(' '))},
+  garfield:{title:'The Amazing Spider-Man – Andrew Garfield',match:c=>/earth-120703|andrew garfield|amazing spider-man/i.test([c.earth,c.publisher,c.notes].join(' '))},
+  fox:{title:'X-Men – Universo Fox',match:c=>/earth-10005|universo fox|x-men.*fox|fox.*x-men/i.test([c.earth,c.publisher,c.notes].join(' '))},
+  earth828:{title:'Terra-828 – Fantastic Four: First Steps',match:c=>/earth-828|terra-828/i.test(c.earth)},
+  earth1048:{title:'Terra-1048 – Marvel’s Spider-Man / Wolverine',match:c=>/earth-1048|terra-1048/i.test(c.earth)},
+  whatif:{title:'What If...?',match:c=>/what if/i.test([c.earth,c.publisher,c.notes].join(' '))},
+  other:{title:'Altri universi',match:c=>!Object.entries(universeDefinitions).filter(([key])=>key!=='other').some(([,d])=>d.match(c))}
+};
+function openUniverse(key){
+  if(!universeDefinitions[key])return;
+  activeUniverse=key;activeEarth='';
+  $('homeView').hidden=true;$('catalogView').hidden=false;
+  $('universeHeading').textContent=universeDefinitions[key].title;
+  $('catalogLabel').textContent='Personaggi · '+universeDefinitions[key].title;
+  document.querySelectorAll('.header-nav details').forEach(d=>d.open=false);
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showHome(){
+  $('catalogView').hidden=true;$('homeView').hidden=false;
+  activeUniverse='';activeEarth='';
+  document.querySelectorAll('.header-nav details').forEach(d=>d.open=false);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-universe]').forEach(button=>button.addEventListener('click',()=>openUniverse(button.dataset.universe)));
+document.querySelectorAll('[data-home]').forEach(button=>button.addEventListener('click',showHome));
+
 function render() {
   if (!$('grid')) return;
   const q=$('search').value.toLowerCase(),media=$('universeFilter').value,type=$('typeFilter').value,team=$('teamFilter').value;
@@ -220,11 +325,12 @@ function render() {
   $('earthPills').querySelectorAll('button').forEach(b=>b.onclick=()=>{activeEarth=b.dataset.earth;render();});
   const teams=[...new Set(characters.flatMap(c=>(c.teams||'').split(',').map(t=>t.trim()).filter(Boolean)))].sort((a,b)=>a.localeCompare(b));
   $('teamFilter').innerHTML='<option value="">Tutte le squadre</option>'+teams.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');$('teamFilter').value=team;
-  const list=characters.filter(c=>(!activeEarth||c.earth===activeEarth)&&(!media||c.media===media)&&(!type||c.type===type)&&(!team||(c.teams||'').split(',').map(t=>t.trim()).includes(team))&&[c.name,c.realName,c.earth,c.powers,c.publisher,c.notes,c.teams].join(' ').toLowerCase().includes(q));
+  const universeMatch=activeUniverse&&universeDefinitions[activeUniverse]?universeDefinitions[activeUniverse].match:null;
+  const list=characters.filter(c=>(!universeMatch||universeMatch(c))&&(!activeEarth||c.earth===activeEarth)&&(!media||c.media===media)&&(!type||c.type===type)&&(!team||(c.teams||'').split(',').map(t=>t.trim()).includes(team))&&[c.name,c.realName,c.earth,c.powers,c.publisher,c.notes,c.teams].join(' ').toLowerCase().includes(q));
   const teamKey=c=>(c.teams||'').split(',').map(t=>t.trim()).filter(Boolean).sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}))[0]||'Senza squadra';
   const sortedList=[...list].sort((a,b)=>teamKey(a).localeCompare(teamKey(b),undefined,{sensitivity:'base'})||a.name.localeCompare(b.name,undefined,{sensitivity:'base'}));
   const groupedList=sortedList.reduce((groups,c)=>{const key=teamKey(c);(groups[key]??=[]).push(c);return groups;},{});
-  $('listTitle').textContent=[activeEarth,team].filter(Boolean).join(' · ')||'Tutti i personaggi'; $('shown').textContent=`${list.length} risultati`;
+  $('listTitle').textContent=[universeDefinitions[activeUniverse]?.title,activeEarth,team].filter(Boolean).join(' · ')||'Tutti i personaggi'; $('shown').textContent=`${list.length} risultati`;
   $('grid').innerHTML=list.length?Object.entries(groupedList).map(([groupName,groupCharacters])=>`<div class="roster-group-title" style="grid-column:1/-1;padding:8px 2px 2px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)">${esc(groupName)}</div>`+groupCharacters.map(c=>`<article class="card" data-open="${esc(c.id)}" tabindex="0" role="button" aria-label="Apri la scheda di ${esc(c.name)}"><div class="portrait">${c.image?`<img src="${esc(c.image)}" alt="${esc(c.name)}" loading="lazy" onerror="this.parentElement.innerHTML='✦'">`:'✦'}</div><div class="cardbody"><h3>${esc(c.name)}</h3><div class="meta">${esc(c.realName||'Identità non specificata')}</div><span class="tag">${esc(c.earth)}</span><span class="tag">${esc(c.media)}</span><div class="meta" style="margin-top:9px">${esc(c.publisher||'Marvel')}</div>${c.teams?`<div class="meta" style="margin-top:6px">${esc(c.teams)}</div>`:''}${isAdmin?`<div class="actions"><button class="secondary" data-edit="${esc(c.id)}">Modifica</button><button class="danger" data-delete="${esc(c.id)}">Elimina</button></div>`:''}</div></article>`).join('')).join(''):'<div class="empty" style="grid-column:1/-1">Nessun personaggio trovato. Prova a cambiare i filtri o aggiungine uno.</div>';
   $('grid').querySelectorAll('[data-open]').forEach(card=>{card.onclick=e=>{if(e.target.closest('button'))return;openDetail(card.dataset.open);};card.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){e.preventDefault();openDetail(card.dataset.open);}};});
   $('grid').querySelectorAll('[data-edit]').forEach(b=>b.onclick=e=>{e.stopPropagation();editCharacter(b.dataset.edit);});
@@ -366,6 +472,7 @@ async function initialize() {
   db.auth.onAuthStateChange((_event,sessionNow)=>{currentUser=sessionNow?.user||null;isAdmin=currentUser?.id===ADMIN_UID;updateAuthUI();});
 }
 initialize();
+showHome();
 
 // Tema chiaro/scuro: la scelta viene conservata sul dispositivo.
 function applyTheme(theme) {
