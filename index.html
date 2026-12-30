@@ -396,7 +396,7 @@ window.addEventListener('popstate',restoreHistoryView);
 window.addEventListener('hashchange',restoreHistoryView);
 
 const homeGlobalSearch=$('homeGlobalSearch'),homeGlobalResults=$('homeGlobalResults');
-function normalizeSearchText(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('it').trim();}
+function normalizeSearchText(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('it').replace(/[\\s‐‑‒–—-]+/g,'').trim();}
 function findCharacterUniverse(character){
   const entry=Object.entries(universeDefinitions).find(([key,definition])=>key!=='other'&&definition.match(character));
   return entry?entry[0]:'other';
