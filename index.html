@@ -307,22 +307,37 @@ const universeDefinitions = {
   whatif:{title:'WHAT IF...? – Universo animato delle realtà alternative',match:c=>/what if/i.test([c.earth,c.publisher,c.notes].join(' '))},
   other:{title:'ALTRE TERRE – Altri universi Marvel',match:c=>!Object.entries(universeDefinitions).filter(([key])=>key!=='other').some(([,d])=>d.match(c))}
 };
+function applyView(key,scroll=true){
+  activeUniverse=universeDefinitions[key]?key:'';
+  activeEarth='';
+  $('homeView').hidden=!!activeUniverse;
+  $('catalogView').hidden=!activeUniverse;
+  if(activeUniverse){
+    $('universeHeading').textContent=universeDefinitions[activeUniverse].title;
+    $('catalogLabel').textContent='Personaggi · '+universeDefinitions[activeUniverse].title;
+    render();
+  }
+  document.querySelectorAll('.header-nav details').forEach(d=>d.open=false);
+  if(scroll)window.scrollTo({top:0,behavior:'smooth'});
+}
 function openUniverse(key){
   if(!universeDefinitions[key])return;
-  activeUniverse=key;activeEarth='';
-  $('homeView').hidden=true;$('catalogView').hidden=false;
-  $('universeHeading').textContent=universeDefinitions[key].title;
-  $('catalogLabel').textContent='Personaggi · '+universeDefinitions[key].title;
-  document.querySelectorAll('.header-nav details').forEach(d=>d.open=false);
-  render();
-  window.scrollTo({top:0,behavior:'smooth'});
+  history.pushState({mmView:key},'', '#universe-'+encodeURIComponent(key));
+  applyView(key);
 }
 function showHome(){
-  $('catalogView').hidden=true;$('homeView').hidden=false;
-  activeUniverse='';activeEarth='';
-  document.querySelectorAll('.header-nav details').forEach(d=>d.open=false);
-  window.scrollTo({top:0,behavior:'smooth'});
+  history.pushState({mmView:'home'},'', location.pathname+location.search);
+  applyView('');
 }
+function restoreHistoryView(){
+  const key=history.state&&history.state.mmView;
+  if(key&&universeDefinitions[key])applyView(key,false);
+  else applyView('',false);
+}
+if(!history.state||!Object.prototype.hasOwnProperty.call(history.state,'mmView')){
+  history.replaceState({mmView:'home'},'',location.pathname+location.search);
+}
+window.addEventListener('popstate',restoreHistoryView);
 document.querySelectorAll('[data-universe]').forEach(button=>button.addEventListener('click',()=>openUniverse(button.dataset.universe)));
 document.querySelectorAll('[data-home]').forEach(button=>button.addEventListener('click',showHome));
 
