@@ -366,6 +366,15 @@ window.addEventListener('popstate',restoreHistoryView);
 window.addEventListener('hashchange',restoreHistoryView);
 document.querySelectorAll('[data-universe]').forEach(button=>button.addEventListener('click',()=>openUniverse(button.dataset.universe)));
 document.querySelectorAll('[data-home]').forEach(button=>button.addEventListener('click',showHome));
+// Chiudi i menu delle diramazioni quando si clicca fuori dalla navigazione.
+document.addEventListener('click',event=>{
+  if(!event.target.closest || !event.target.closest('.header-nav')){
+    document.querySelectorAll('.header-nav details[open]').forEach(menu=>menu.open=false);
+  }
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape')document.querySelectorAll('.header-nav details[open]').forEach(menu=>menu.open=false);
+});
 
 function render() {
   if (!$('grid')) return;
