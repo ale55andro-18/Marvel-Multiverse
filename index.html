@@ -119,14 +119,14 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 <div class="brand"><div class="logo">MARVEL</div><div><h1>MULTIVERSE DATABASE</h1><p class="sub">La tua enciclopedia personale di personaggi e realtà Marvel.</p></div></div>
 <nav class="header-nav" aria-label="Navigazione universi">
 <button class="nav-home" type="button" data-home>Home</button>
-<details><summary>MCU ▾</summary><div class="nav-submenu"><button type="button" data-universe="mcu">MCU – Terra-199999</button><div class="nav-group">Ramificazioni MCU</div><button type="button" data-universe="agents">Agents of S.H.I.E.L.D.</button><button type="button" data-universe="timeline2014">Timeline 2014</button><button type="button" data-universe="loki">Loki – TVA</button></div></details>
-<button type="button" data-universe="raimi">Spider-Man – Raimi</button>
-<button type="button" data-universe="garfield">Amazing Spider-Man</button>
-<button type="button" data-universe="fox">X-Men – Fox</button>
+<details><summary>Terra-199999 ▾</summary><div class="nav-submenu"><button type="button" data-universe="mcu">TERRA-199999<br>Universo cinematografico Marvel (MCU)</button><div class="nav-group">Ramificazioni e linee temporali</div><button type="button" data-universe="agents">TERRA-199999 · RAMIFICAZIONI<br>Agents of S.H.I.E.L.D.</button><button type="button" data-universe="timeline2014">TERRA-199999 · 2014<br>Avengers: Endgame</button><button type="button" data-universe="loki">FUORI DAL TEMPO<br>Loki e TVA</button></div></details>
+<button type="button" data-universe="raimi">Terra-96283</button>
+<button type="button" data-universe="garfield">Terra-120703</button>
+<button type="button" data-universe="fox">Terra-10005</button>
 <button type="button" data-universe="earth828">Terra-828</button>
 <button type="button" data-universe="earth1048">Terra-1048</button>
 <button type="button" data-universe="whatif">What If...?</button>
-<button type="button" data-universe="other">Altri universi</button>
+<button type="button" data-universe="other">Altre Terre</button>
 </nav>
 </div></header>
 <main>
@@ -140,14 +140,14 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 </div>
 <div class="sectionhead"><h2>Seleziona un universo</h2></div>
 <div class="home-universes">
-<button class="universe-tile featured" type="button" data-universe="mcu"><strong>MCU – Terra-199999</strong><span>Universo cinematografico e ramificazioni</span></button>
-<button class="universe-tile" type="button" data-universe="raimi"><strong>Spider-Man – Sam Raimi</strong><span>La trilogia cinematografica</span></button>
-<button class="universe-tile" type="button" data-universe="garfield"><strong>The Amazing Spider-Man</strong><span>La realtà di Andrew Garfield</span></button>
-<button class="universe-tile" type="button" data-universe="fox"><strong>X-Men – Universo Fox</strong><span>La saga mutante cinematografica</span></button>
-<button class="universe-tile" type="button" data-universe="earth828"><strong>Terra-828</strong><span>Fantastic Four: First Steps</span></button>
-<button class="universe-tile" type="button" data-universe="earth1048"><strong>Terra-1048</strong><span>Marvel's Spider-Man e Marvel's Wolverine</span></button>
-<button class="universe-tile" type="button" data-universe="whatif"><strong>What If...?</strong><span>Realtà alternative animate</span></button>
-<button class="universe-tile" type="button" data-universe="other"><strong>Altri universi</strong><span>Film, animazione, fumetti e crossover</span></button>
+<button class="universe-tile featured" type="button" data-universe="mcu"><strong>TERRA-199999</strong><span>Universo cinematografico Marvel (MCU)</span></button>
+<button class="universe-tile" type="button" data-universe="raimi"><strong>TERRA-96283</strong><span>Universo di Spider-Man di Sam Raimi</span></button>
+<button class="universe-tile" type="button" data-universe="garfield"><strong>TERRA-120703</strong><span>Universo di The Amazing Spider-Man con Andrew Garfield</span></button>
+<button class="universe-tile" type="button" data-universe="fox"><strong>TERRA-10005</strong><span>Universo cinematografico degli X-Men (Fox)</span></button>
+<button class="universe-tile" type="button" data-universe="earth828"><strong>TERRA-828</strong><span>Universo dei Fantastici Quattro: First Steps</span></button>
+<button class="universe-tile" type="button" data-universe="earth1048"><strong>TERRA-1048</strong><span>Universo videoludico Insomniac: Marvel's Spider-Man e Wolverine</span></button>
+<button class="universe-tile" type="button" data-universe="whatif"><strong>WHAT IF...?</strong><span>Universo animato delle realtà alternative</span></button>
+<button class="universe-tile" type="button" data-universe="other"><strong>ALTRE TERRE</strong><span>Altri universi di film, animazione, fumetti e videogiochi</span></button>
 </div>
 </section>
 <section class="catalog-view" id="catalogView" hidden>
@@ -295,17 +295,17 @@ async function fetchCharacters() {
 }
 
 const universeDefinitions = {
-  mcu:{title:'MCU – Terra-199999',match:c=>c.earth==='Earth-199999'&&!/agents of s\.h\.i\.e\.l\.d|2014|loki|tva|what if/i.test([c.earth,c.publisher,c.notes].join(' '))},
-  agents:{title:'Agents of S.H.I.E.L.D.',match:c=>/agents of s\.h\.i\.e\.l\.d/i.test([c.earth,c.publisher,c.notes,c.name].join(' '))},
-  timeline2014:{title:'Timeline 2014 – Avengers: Endgame',match:c=>/2014/.test([c.earth,c.publisher,c.notes].join(' '))},
-  loki:{title:'Loki – TVA e linee temporali',match:c=>/loki|tva/i.test([c.earth,c.publisher,c.notes].join(' '))},
-  raimi:{title:'Spider-Man – Universo Sam Raimi',match:c=>/earth-96283|sam raimi|raimi/i.test([c.earth,c.publisher,c.notes].join(' '))},
-  garfield:{title:'The Amazing Spider-Man – Andrew Garfield',match:c=>/earth-120703|andrew garfield|amazing spider-man/i.test([c.earth,c.publisher,c.notes].join(' '))},
-  fox:{title:'X-Men – Universo Fox',match:c=>/earth-10005|universo fox|x-men.*fox|fox.*x-men/i.test([c.earth,c.publisher,c.notes].join(' '))},
-  earth828:{title:'Terra-828 – Fantastic Four: First Steps',match:c=>/earth-828|terra-828/i.test(c.earth)},
-  earth1048:{title:'Terra-1048 – Marvel’s Spider-Man / Wolverine',match:c=>/earth-1048|terra-1048/i.test(c.earth)},
-  whatif:{title:'What If...?',match:c=>/what if/i.test([c.earth,c.publisher,c.notes].join(' '))},
-  other:{title:'Altri universi',match:c=>!Object.entries(universeDefinitions).filter(([key])=>key!=='other').some(([,d])=>d.match(c))}
+  mcu:{title:'TERRA-199999 – Universo cinematografico Marvel (MCU)',match:c=>c.earth==='Earth-199999'&&!/agents of s\.h\.i\.e\.l\.d|2014|loki|tva|what if/i.test([c.earth,c.publisher,c.notes].join(' '))},
+  agents:{title:'TERRA-199999 – Agents of S.H.I.E.L.D. (ramificazioni temporali)',match:c=>/agents of s\.h\.i\.e\.l\.d/i.test([c.earth,c.publisher,c.notes,c.name].join(' '))},
+  timeline2014:{title:'TERRA-199999 – Timeline 2014: Avengers: Endgame',match:c=>/2014/.test([c.earth,c.publisher,c.notes].join(' '))},
+  loki:{title:'FUORI DAL TEMPO – Loki e la TVA',match:c=>/loki|tva/i.test([c.earth,c.publisher,c.notes].join(' '))},
+  raimi:{title:'TERRA-96283 – Universo di Spider-Man di Sam Raimi',match:c=>/earth-96283|sam raimi|raimi/i.test([c.earth,c.publisher,c.notes].join(' '))},
+  garfield:{title:'TERRA-120703 – Universo di The Amazing Spider-Man con Andrew Garfield',match:c=>/earth-120703|andrew garfield|amazing spider-man/i.test([c.earth,c.publisher,c.notes].join(' '))},
+  fox:{title:'TERRA-10005 – Universo cinematografico degli X-Men (Fox)',match:c=>/earth-10005|universo fox|x-men.*fox|fox.*x-men/i.test([c.earth,c.publisher,c.notes].join(' '))},
+  earth828:{title:'TERRA-828 – Universo dei Fantastici Quattro: First Steps',match:c=>/earth-828|terra-828/i.test(c.earth)},
+  earth1048:{title:'TERRA-1048 – Universo videoludico Insomniac',match:c=>/earth-1048|terra-1048/i.test(c.earth)},
+  whatif:{title:'WHAT IF...? – Universo animato delle realtà alternative',match:c=>/what if/i.test([c.earth,c.publisher,c.notes].join(' '))},
+  other:{title:'ALTRE TERRE – Altri universi Marvel',match:c=>!Object.entries(universeDefinitions).filter(([key])=>key!=='other').some(([,d])=>d.match(c))}
 };
 function openUniverse(key){
   if(!universeDefinitions[key])return;
