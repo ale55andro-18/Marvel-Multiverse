@@ -240,7 +240,7 @@ const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_P
 let characters = [];
 let editingId = null;
 let activeEarth = '';
-let activeUniverse = 'mcu';
+let activeUniverse = '';
 let catalogOpened = false;
 let currentUser = null;
 let isAdmin = false;
@@ -520,6 +520,7 @@ async function initialize() {
   if(!db){$('storageStatus').textContent='Libreria Supabase non caricata';notify('Impossibile caricare Supabase. Controlla la connessione internet.');return;}
   const {data:{session}}=await db.auth.getSession(); currentUser=session?.user||null; isAdmin=currentUser?.id===ADMIN_UID;
   updateAuthUI(); await fetchCharacters();
+  restoreHistoryView();
   db.auth.onAuthStateChange((_event,sessionNow)=>{currentUser=sessionNow?.user||null;isAdmin=currentUser?.id===ADMIN_UID;updateAuthUI();});
 }
 initialize();
