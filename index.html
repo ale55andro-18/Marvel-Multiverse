@@ -278,7 +278,7 @@ async function fetchCharacters() {
   // Scarichiamo il catalogo a pagine per non nascondere i personaggi oltre il limite.
   let data=[]; let error=null; let offset=0; const pageSize=500;
   while(true){
-    const page=await db.from('characters').select('*').order('created_at',{ascending:false}).range(offset,offset+pageSize-1);
+    const page=await db.from('characters').select('*').order('created_at',{ascending:false}).order('id',{ascending:true}).range(offset,offset+pageSize-1);
     if(page.error){error=page.error;break;}
     const rows=page.data||[]; data.push(...rows);
     if(rows.length<pageSize)break;
