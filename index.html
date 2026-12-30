@@ -415,10 +415,11 @@ function renderHomeGlobalResults(){
         return name===query?0:name.startsWith(query)?1:2;
       };
       return relevance(a.character)-relevance(b.character)
+        ||(a.character.earth==='Terra-38264'?-1:b.character.earth==='Terra-38264'?1:0)
         ||a.character.name.localeCompare(b.character.name,'it',{sensitivity:'base'})
         ||String(a.character.earth||'').localeCompare(String(b.character.earth||''),'it',{numeric:true});
     })
-    .slice(0,12);
+    .slice(0,30);
   if(!matches.length){const empty=document.createElement('div');empty.className='home-global-empty';empty.textContent='Nessun personaggio trovato in tutto il Multiverso.';homeGlobalResults.append(empty);}
   else matches.forEach(({character,universeKey})=>{
     const button=document.createElement('button');button.type='button';button.setAttribute('role','option');
