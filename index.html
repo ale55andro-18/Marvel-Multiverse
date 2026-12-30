@@ -437,7 +437,7 @@ function renderHomeGlobalResults(){
     const info=document.createElement('span'),name=document.createElement('strong'),universe=document.createElement('small'),earth=document.createElement('em');
     name.textContent=character.name;const universeTitle=universeDefinitions[universeKey]?.title||character.publisher||'Altra realtà';universe.textContent=universeTitle;const canonicalEarth=universeTitle.match(/^(TERRA-[^ –]+)/i)?.[1];earth.textContent=canonicalEarth||character.earth||'Terra non specificata';
     info.append(name,universe);button.append(info,earth);
-    button.addEventListener('click',()=>{homeGlobalSearch.value='';homeGlobalResults.hidden=true;homeGlobalSearch.setAttribute('aria-expanded','false');openUniverse(universeKey);});
+    button.addEventListener('click',()=>{homeGlobalSearch.value='';homeGlobalResults.hidden=true;homeGlobalSearch.setAttribute('aria-expanded','false');openUniverse(universeKey);openDetail(character.id);});
     homeGlobalResults.append(button);
   });
   homeGlobalResults.hidden=false;homeGlobalSearch.setAttribute('aria-expanded','true');
