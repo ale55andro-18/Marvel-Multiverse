@@ -266,7 +266,10 @@ function fromDb(c) {
   if(typeof c.notes==='string'&&c.notes.startsWith(DETAILS_PREFIX)){
     try{details={...details,...JSON.parse(c.notes.slice(DETAILS_PREFIX.length))};}catch{}
   }
-  return {id:c.id,name:c.name||'',realName:c.identity||'',earth:c.earth||'',media:c.media||'Fumetti',type:c.category||'Altro',publisher:c.universe||'Marvel',image:c.image_url||'',alternateImages:Array.isArray(c.alternate_images)?c.alternate_images:[],powers:c.powers||'',...details,teams:Array.isArray(details.teams)?details.teams.join(', '):(details.teams||'')};
+  let teams=details.teams||'';
+  if(Array.isArray(teams))teams=teams.join(', ');
+  else if(typeof teams==='string'&&teams.trim().startsWith('[')){try{const parsed=JSON.parse(teams);if(Array.isArray(parsed))teams=parsed.join(', ');}catch{}}
+  return {id:c.id,name:c.name||'',realName:c.identity||'',earth:c.earth||'',media:c.media||'Fumetti',type:c.category||'Altro',publisher:c.universe||'Marvel',image:c.image_url||'',alternateImages:Array.isArray(c.alternate_images)?c.alternate_images:[],powers:c.powers||'',...details,teams};
 }
 function updateAuthUI() {
   $('loginBtn').hidden = isAdmin; $('logoutBtn').hidden = !isAdmin; $('addBtn').hidden = !isAdmin;
