@@ -410,7 +410,7 @@ function renderHomeGlobalResults(){
   homeGlobalResults.replaceChildren();
   if(query.length<2){homeGlobalResults.hidden=true;homeGlobalSearch.setAttribute('aria-expanded','false');return;}
   const matches=characters.map(character=>({character,universeKey:findCharacterUniverse(character)}))
-    .filter(({character})=>normalizeSearchText(character.name+' '+character.identity+' '+(character.earth==='Terra-1048'&&normalizeSearchText(character.name).includes('antivenom')?'Spider-Man':'' )).includes(query))
+    .filter(({character})=>normalizeSearchText(character.name+' '+character.identity+' '+(character.alternateImages||[]).map(item=>item.label||'').join(' ')).includes(query))
     .sort((a,b)=>{
       const relevance=character=>{
         const name=normalizeSearchText(character.name);
