@@ -298,13 +298,13 @@ const universeDefinitions = {
   mcu:{title:'TERRA-199999 – Universo cinematografico Marvel (MCU)',match:c=>c.earth==='Earth-199999'&&!/agents of s\.h\.i\.e\.l\.d|2014|loki|tva|what if/i.test([c.earth,c.publisher,c.notes].join(' '))},
   agents:{title:'TERRA-199999 – Agents of S.H.I.E.L.D. (ramificazioni temporali)',match:c=>/agents of s\.h\.i\.e\.l\.d/i.test([c.earth,c.publisher,c.notes,c.name].join(' '))},
   timeline2014:{title:'TERRA-199999 – Timeline 2014: Avengers: Endgame',match:c=>/2014/.test([c.earth,c.publisher,c.notes].join(' '))},
-  loki:{title:'FUORI DAL TEMPO – Loki e la TVA',match:c=>/loki|tva/i.test([c.earth,c.publisher,c.notes].join(' '))},
+  loki:{title:'FUORI DAL TEMPO – Loki e la TVA',match:c=>{const t=[c.earth,c.publisher,c.notes,c.universe,c.media,c.name].filter(Boolean).join(' ');return !/what\s*if/i.test(t)&&/loki|tva/i.test(t)}},
   raimi:{title:'TERRA-96283 – Universo di Spider-Man di Sam Raimi',match:c=>/earth-96283|sam raimi|raimi/i.test([c.earth,c.publisher,c.notes].join(' '))},
   garfield:{title:'TERRA-120703 – Universo di The Amazing Spider-Man con Andrew Garfield',match:c=>/earth-120703|andrew garfield|amazing spider-man/i.test([c.earth,c.publisher,c.notes].join(' '))},
   fox:{title:'TERRA-10005 – Universo cinematografico degli X-Men (Fox)',match:c=>/earth-10005|universo fox|x-men.*fox|fox.*x-men/i.test([c.earth,c.publisher,c.notes].join(' '))},
   earth828:{title:'TERRA-828 – Universo dei Fantastici Quattro: First Steps',match:c=>/earth-828|terra-828/i.test(c.earth)},
   earth1048:{title:'TERRA-1048 – Universo videoludico Insomniac',match:c=>/earth-1048|terra-1048/i.test(c.earth)},
-  whatif:{title:'WHAT IF...? – Universo animato delle realtà alternative',match:c=>/what if/i.test([c.earth,c.publisher,c.notes].join(' '))},
+  whatif:{title:'WHAT IF...? – Universo animato delle realtà alternative',match:c=>/what\s*if/i.test([c.earth,c.publisher,c.notes,c.universe,c.media,c.name].filter(Boolean).join(' '))},
   other:{title:'ALTRE TERRE – Altri universi Marvel',match:c=>!Object.entries(universeDefinitions).filter(([key])=>key!=='other').some(([,d])=>d.match(c))}
 };
 function applyView(key,scroll=true){
