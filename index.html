@@ -295,7 +295,7 @@ async function fetchCharacters() {
 }
 
 const universeDefinitions = {
-  mcu:{title:'TERRA-199999 – Universo cinematografico Marvel (MCU)',match:c=>c.earth==='Earth-199999'&&!/agents of s\.h\.i\.e\.l\.d|2014|loki|tva|what if/i.test([c.earth,c.publisher,c.notes].join(' '))},
+  mcu:{title:'TERRA-199999 – Universo cinematografico Marvel (MCU)',match:c=>/^(earth|terra)-199999$/i.test((c.earth||'').trim())&&/^MCU(?:\s*\/.*)?$/i.test((c.publisher||'').trim())},
   agents:{title:'TERRA-199999 – Agents of S.H.I.E.L.D. (ramificazioni temporali)',match:c=>/agents of s\.h\.i\.e\.l\.d/i.test([c.earth,c.publisher,c.notes,c.name].join(' '))},
   timeline2014:{title:'TERRA-199999 – Timeline 2014: Avengers: Endgame',match:c=>/2014/.test([c.earth,c.publisher,c.notes].join(' '))},
   loki:{title:'FUORI DAL TEMPO – Loki e la TVA',match:c=>{const t=[c.earth,c.publisher,c.notes,c.universe,c.media,c.name].filter(Boolean).join(' ');return !/what\s*if/i.test(t)&&/loki|tva/i.test(t)}},
