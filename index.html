@@ -120,7 +120,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 <nav class="header-nav" aria-label="Navigazione universi">
 <button class="nav-home" type="button" data-home>Home</button>
 <details><summary>Terra-199999 ▾</summary><div class="nav-submenu"><button type="button" data-universe="mcu">TERRA-199999<br>Universo cinematografico Marvel (MCU)</button><div class="nav-group">Ramificazioni e linee temporali</div><button type="button" data-universe="agents">TERRA-199999 · RAMIFICAZIONI<br>Agents of S.H.I.E.L.D.</button><button type="button" data-universe="timeline2014">TERRA-199999 · 2014<br>Avengers: Endgame</button><button type="button" data-universe="lokiSeries">TERRA-199999 · SERIE TV<br>Loki</button></div></details>
-<button type="button" data-universe="tva">TVA · FUORI DAL TEMPO</button>
+<button type="button" data-universe="tva">TVA · fuori dal tempo</button>
 <button type="button" data-universe="void">Il Vuoto · fine del tempo</button>
 <button type="button" data-universe="raimi">Terra-96283</button>
 <button type="button" data-universe="garfield">Terra-120703</button>
@@ -129,7 +129,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 <button type="button" data-universe="earth1048">Terra-1048</button>
 <button type="button" data-universe="whatif">What If...?</button>
 <button type="button" data-universe="sylvieOrigin">Terra-Sylvie</button>
-<button type="button" data-universe="other">Altre Terre</button>
+<details><summary>Altre Terre ▾</summary><div class="nav-submenu"><button type="button" data-universe="other">Altre Terre – raccolta generale</button><div class="nav-group">Universi videoludici e crossover</div><button type="button" data-universe="fortnite">Fortnite · Marvel crossover</button></div></details>
 </nav>
 </div></header>
 <main>
@@ -302,7 +302,7 @@ const universeDefinitions = {
   agents:{title:'TERRA-199999 – Agents of S.H.I.E.L.D. (ramificazioni temporali)',match:c=>/agents of s\.h\.i\.e\.l\.d/i.test([c.earth,c.publisher,c.notes,c.name].join(' '))},
   timeline2014:{title:'TERRA-199999 – Timeline 2014: Avengers: Endgame',match:c=>/2014/.test([c.earth,c.publisher,c.notes].join(' '))},
   lokiSeries:{title:'TERRA-199999 – Loki (serie TV)',match:c=>/^loki$/i.test((c.name||'').trim())&&/serie\s*tv/i.test(c.media||'')&&/^mcu$/i.test((c.publisher||'').trim())},
-  tva:{title:'TVA – Fuori dal tempo',match:c=>/^TVA$/i.test((c.publisher||'').trim())||/^TVA – Fuori dal tempo$/i.test((c.earth||'').trim())},
+  tva:{title:'TVA – fuori dal tempo',match:c=>/^TVA$/i.test((c.publisher||'').trim())||/^TVA – Fuori dal tempo$/i.test((c.earth||'').trim())},
   void:{title:'Il Vuoto – fine del tempo (Loki)',match:c=>/^Il Vuoto \(Loki\)$/i.test((c.publisher||'').trim())||/^Il Vuoto – Fine del tempo$/i.test((c.earth||'').trim())},
   sylvieOrigin:{title:'Terra-Sylvie',match:c=>/^Sylvie – linea temporale d'origine$/i.test((c.publisher||'').trim())&&/^Sylvie \(serie TV\)$/i.test((c.name||'').trim())},
   raimi:{title:'TERRA-96283 – Universo di Spider-Man di Sam Raimi',match:c=>/earth-96283|sam raimi|raimi/i.test([c.earth,c.publisher,c.notes].join(' '))},
@@ -311,6 +311,7 @@ const universeDefinitions = {
   earth828:{title:'TERRA-828 – Universo dei Fantastici Quattro: First Steps',match:c=>/earth-828|terra-828/i.test(c.earth)},
   earth1048:{title:'TERRA-1048 – Universo videoludico Insomniac',match:c=>/earth-1048|terra-1048/i.test(c.earth)},
   whatif:{title:'WHAT IF...? – Universo animato delle realtà alternative',match:c=>/what\s*if/i.test([c.earth,c.publisher,c.notes,c.universe,c.media,c.name].filter(Boolean).join(' '))},
+  fortnite:{title:'FORTNITE – Marvel crossover',match:c=>/^Fortnite – Marvel crossover$/i.test((c.publisher||'').trim())||/^Reality Zero – Fortnite \(Marvel crossover\)$/i.test((c.earth||'').trim())},
   other:{title:'ALTRE TERRE – Altri universi Marvel',match:c=>!Object.entries(universeDefinitions).filter(([key])=>key!=='other').some(([,d])=>d.match(c))}
 };
 function applyView(key,scroll=true){
