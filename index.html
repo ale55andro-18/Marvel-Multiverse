@@ -414,7 +414,8 @@ function renderHomeGlobalResults(){
         const name=normalizeSearchText(character.name);
         return name===query?0:name.startsWith(query)?1:2;
       };
-      return relevance(a.character)-relevance(b.character)
+      return (a.universeKey==='mcu'?0:1)-(b.universeKey==='mcu'?0:1)
+        ||relevance(a.character)-relevance(b.character)
         ||(a.character.earth==='Terra-38264'?-1:b.character.earth==='Terra-38264'?1:0)
         ||a.character.name.localeCompare(b.character.name,'it',{sensitivity:'base'})
         ||String(a.character.earth||'').localeCompare(String(b.character.earth||''),'it',{numeric:true});
