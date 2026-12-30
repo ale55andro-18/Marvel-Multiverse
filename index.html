@@ -322,10 +322,12 @@ function applyView(key,scroll=true){
 }
 function openUniverse(key){
   if(!universeDefinitions[key])return;
+  try{localStorage.setItem('mm:lastView',key);}catch(_e){}
   history.pushState({mmView:key},'', '#universe-'+encodeURIComponent(key));
   applyView(key);
 }
 function showHome(){
+  try{localStorage.setItem('mm:lastView','home');}catch(_e){}
   history.pushState({mmView:'home'},'', location.pathname+location.search);
   applyView('');
 }
@@ -334,11 +336,15 @@ function restoreHistoryView(){
   let hashKey='';
   if(hashMatch){try{hashKey=decodeURIComponent(hashMatch[1]);}catch(_e){hashKey='';}}
   const stateKey=history.state&&history.state.mmView;
-  const key=universeDefinitions[hashKey]?hashKey:(universeDefinitions[stateKey]?stateKey:'');
+  let savedKey='';
+  try{savedKey=localStorage.getItem('mm:lastView')||'';}catch(_e){}
+  const key=universeDefinitions[hashKey]?hashKey:(universeDefinitions[savedKey]?savedKey:(universeDefinitions[stateKey]?stateKey:''));
   if(key){
+    try{localStorage.setItem('mm:lastView',key);}catch(_e){}
     if(!history.state||history.state.mmView!==key)history.replaceState({mmView:key},'', '#universe-'+encodeURIComponent(key));
     applyView(key,false);
   }else{
+    try{localStorage.setItem('mm:lastView','home');}catch(_e){}
     applyView('',false);
   }
 }
