@@ -386,7 +386,7 @@ function render() {
   $('earthPills').innerHTML=`<button class="earth ${!activeEarth?'active':''}" data-earth="">Tutte le Terre</button>`+earths.map(e=>`<button class="earth ${activeEarth===e?'active':''}" data-earth="${esc(e)}">${esc(e)}</button>`).join('');
   $('earthPills').querySelectorAll('button').forEach(b=>b.onclick=()=>{activeEarth=b.dataset.earth;render();});
   const priorityTeams=['Avengers','Avengers Alleati','Avengers (EX)','New Avengers/Thunderbolts','X-Men','X-Force','Young Avengers/Champions','Wakanda','Talokan','Asgard e Nuova Asgard','Defenders','Eterni'];
-  const normalizeTeam=t=>String(t||'').trim().toLocaleLowerCase('it').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/\\s*\\/\\s*/g,'/').replace(/\\s+/g,' ');
+  const normalizeTeam=t=>String(t||'').trim().toLocaleLowerCase('it').normalize('NFD').replace(/\p{M}/gu,'').replace(/\s*\/\s*/g,'/').replace(/\s+/g,' ');
   const teamAliases=new Map([
     ['ex','Avengers (EX)'],
     ['new avengers/thunderbolts','New Avengers/Thunderbolts'],
