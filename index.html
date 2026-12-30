@@ -409,7 +409,7 @@ function renderHomeGlobalResults(){
   homeGlobalResults.replaceChildren();
   if(query.length<2){homeGlobalResults.hidden=true;homeGlobalSearch.setAttribute('aria-expanded','false');return;}
   const matches=characters.map(character=>({character,universeKey:findCharacterUniverse(character)}))
-    .filter(({character})=>normalizeSearchText(character.name).includes(query))
+    .filter(({character})=>normalizeSearchText(character.name+' '+character.identity+' '+(character.earth==='Terra-1048'&&normalizeSearchText(character.name).includes('antivenom')?'Spider-Man':'' )).includes(query))
     .sort((a,b)=>{
       const relevance=character=>{
         const name=normalizeSearchText(character.name);
@@ -429,7 +429,7 @@ function renderHomeGlobalResults(){
         ||a.character.name.localeCompare(b.character.name,'it',{sensitivity:'base'})
         ||String(a.character.earth||'').localeCompare(String(b.character.earth||''),'it',{numeric:true});
     })
-    .slice(0,30);
+    .slice(0,100);
   if(!matches.length){const empty=document.createElement('div');empty.className='home-global-empty';empty.textContent='Nessun personaggio trovato in tutto il Multiverso.';homeGlobalResults.append(empty);}
   else matches.forEach(({character,universeKey})=>{
     const button=document.createElement('button');button.type='button';button.setAttribute('role','option');
