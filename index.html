@@ -37,6 +37,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 .crop-stage canvas{display:block;width:100%;height:100%;touch-action:none}
 .crop-controls{padding:0 20px 16px;display:grid;gap:8px}.crop-controls input{padding:0;accent-color:var(--red)}.crop-help{font-size:13px;color:var(--muted);margin:0}
 .crop-actions{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.alternate-form-row{display:grid;grid-template-columns:1fr 1.4fr auto;gap:7px;margin:8px 0}.alternate-form-row input{min-width:0}.alternate-form-row button{padding:8px 10px}@media(max-width:520px){.alternate-form-row{grid-template-columns:1fr 1fr}.alternate-form-row button{grid-column:1/-1}}
 .detail-dialog{width:min(820px,calc(100% - 24px));max-height:90vh;overflow:auto}.detail-hero{display:grid;grid-template-columns:minmax(150px,280px) 1fr;gap:20px;padding:20px}.detail-hero img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;background:var(--panel2)}.detail-photo-wrap{min-width:0}.image-switcher{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.image-switcher button{flex:1;font-size:12px;padding:8px 9px;min-width:0}.detail-copy h2{font-size:clamp(24px,5vw,36px);margin:0 0 8px}.detail-section{padding:0 20px 18px}.detail-section h3{margin:0 0 6px;color:var(--gold);font-size:16px}.detail-section p{white-space:pre-wrap;margin:0;color:var(--text)}.detail-empty{color:var(--muted);font-style:italic}.card{cursor:pointer}.card .actions{cursor:default}
 @media(max-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.cardbody{padding:8px}.card h3{font-size:14px;line-height:1.25}.card .meta{font-size:11px}.card .tag{font-size:9px;padding:2px 4px;margin:5px 3px 0 0}.card .actions{flex-direction:column;gap:5px}.portrait{aspect-ratio:3/4}.detail-hero{grid-template-columns:1fr 1.2fr;gap:12px;padding:14px}.detail-hero img{max-height:260px}.detail-section{padding:0 14px 15px}}
 @media(max-width:700px){header{position:static}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.portrait{aspect-ratio:2/3}}
@@ -182,7 +183,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 <div class="field"><label for="type">Categoria</label><select id="type"><option>Eroe</option><option>Villain</option><option>Antieroe</option><option>Altro</option></select></div>
 <div class="field"><label for="publisher">Linea / universo</label><input id="publisher" value="Marvel" placeholder="Marvel Comics / MCU / Sony"></div>
 <div class="field full"><label for="teams">Squadre / gruppi</label><input id="teams" placeholder="Avengers, Guardiani della Galassia"><small class="hint">Separa le squadre con una virgola. Puoi assegnarne più di una.</small></div>
-<div class="field full"><label for="image">URL immagine (facoltativo)</label><input id="image" type="url" placeholder="https://…"></div>
+<div class="field full"><label for="image">URL immagine principale (facoltativo)</label><input id="image" type="url" placeholder="https://…"><small class="hint">Questa è la forma/identità principale mostrata nella scheda.</small></div><div class="field full"><label>Identità o forme alternative</label><div id="alternateFormsEditor"></div><button class="secondary" id="addAlternateForm" type="button">＋ Aggiungi identità / forma</button><small class="hint">Aggiungi altre identità della stessa persona, con il nome da mostrare e la relativa immagine. Non crea nuove schede.</small></div>
 <div class="field full"><label for="imageFile">Foto del personaggio</label><button class="secondary" id="choosePhotoBtn" type="button">📷 Scegli dalla galleria</button><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp"><small class="hint">Immagini JPG, PNG o WEBP, massimo 5 MB. Dopo la selezione potrai spostare e ingrandire la foto.</small><p class="hint" id="cropStatus">Nessuna nuova foto selezionata.</p></div>
 <div class="field full"><label for="powers">Abilità</label><input id="powers" placeholder="Forza, agilità, senso di ragno…"></div>
 <div class="field full"><label for="biography">Biografia</label><textarea id="biography" rows="4" placeholder="La storia del personaggio…"></textarea></div>
@@ -261,7 +262,7 @@ function toDb(c) {
   const details={biography:c.biography||'',origin:c.origin||'',allies:c.allies||'',enemies:c.enemies||'',appearances:c.appearances||'',trivia:c.trivia||'',notes:c.notes||'',teams:c.teams||''};
   const hasDetails=Object.values(details).some(v=>String(v).trim());
   const storedNotes=hasDetails?DETAILS_PREFIX+JSON.stringify(details):(c.notes||'');
-  return {name:c.name||'',identity:c.realName||c.identity||'',earth:c.earth||'',media:c.media||'Fumetti',category:c.type||c.category||'Altro',universe:c.publisher||c.universe||'Marvel',image_url:c.image||c.image_url||'',powers:c.powers||'',notes:storedNotes};
+  return {name:c.name||'',identity:c.realName||c.identity||'',earth:c.earth||'',media:c.media||'Fumetti',category:c.type||c.category||'Altro',universe:c.publisher||c.universe||'Marvel',image_url:c.image||c.image_url||'',alternate_images:Array.isArray(c.alternateImages)?c.alternateImages:[],powers:c.powers||'',notes:storedNotes};
 }
 function fromDb(c) {
   let details={notes:c.notes||''};
@@ -498,12 +499,14 @@ function render() {
   $('grid').querySelectorAll('[data-delete]').forEach(b=>b.onclick=e=>{e.stopPropagation();deleteCharacter(b.dataset.delete);});
   $('earthOptions').innerHTML=earths.map(e=>`<option value="${esc(e)}">`).join('');
 }
+function renderAlternateFormsEditor(items=[]){const root=$('alternateFormsEditor');if(!root)return;root.innerHTML=(items||[]).map((item,i)=>`<div class="alternate-form-row" data-alt-index="${i}"><input class="alt-label" aria-label="Nome identità o forma" placeholder="Es. The Void" value="${esc(item.label||'')}"><input class="alt-url" aria-label="URL immagine forma" type="url" placeholder="URL immagine (facoltativo)" value="${esc(item.url||'')}"><button type="button" class="danger alt-remove">Rimuovi</button></div>`).join('');}
+function readAlternateFormsEditor(){return [...$('alternateFormsEditor').querySelectorAll('.alternate-form-row')].map(row=>({label:row.querySelector('.alt-label').value.trim(),url:row.querySelector('.alt-url').value.trim()})).filter(item=>item.label);}
 function openEditor(c=null) {
   if (!isAdmin) return notify('Accedi come amministratore per modificare i personaggi.');
   editingId=c?.id??null; croppedBlob=null; $('cropStatus').textContent='Nessuna nuova foto selezionata.';
   $('modalTitle').textContent=c?'Modifica personaggio':'Nuovo personaggio';
   $('name').value=c?.name||''; $('realName').value=c?.realName||''; $('earth').value=c?.earth||''; $('teams').value=c?.teams||'';
-  $('image').value=c?.image||''; $('imageFile').value='';
+  $('image').value=c?.image||''; renderAlternateFormsEditor(c?.alternateImages||[]); $('imageFile').value='';
   $('powers').value=c?.powers||''; $('notes').value=c?.notes||''; $('teams').value=c?.teams||''; ['biography','origin','allies','enemies','appearances','trivia'].forEach(id=>$(id).value=c?.[id]||''); $('publisher').value=c?.publisher||'Marvel';
   $('media').value=c?.media||'Fumetti'; $('type').value=c?.type||'Eroe'; $('editor').showModal();
 }
@@ -511,7 +514,7 @@ function editCharacter(id) { if(!isAdmin)return; const c=characters.find(x=>Stri
 function openDetail(id){
   const c=characters.find(x=>String(x.id)===String(id));if(!c)return;
   const section=(title,value)=>`<section class="detail-section"><h3>${title}</h3><p class="${value?'':'detail-empty'}">${value?esc(value):'Informazione non ancora inserita.'}</p></section>`;
-  const photos=Array.isArray(c.alternateImages)&&c.alternateImages.length?c.alternateImages:(c.image?[{label:c.name,url:c.image}]:[]);
+  const photos=[...(c.image?[{label:c.name,url:c.image}]:[]),...(Array.isArray(c.alternateImages)?c.alternateImages:[])];
   const firstPhoto=photos[0]||null;
   $('detailContent').innerHTML=`<div class="detail-hero"><div class="detail-photo-wrap">${firstPhoto?`<img id="detailHeroImage" src="${esc(firstPhoto.url)}" alt="${esc(firstPhoto.label||c.name)}">`:'<div class="portrait" style="border-radius:12px">✦</div>'}${photos.length>1?`<div class="image-switcher" aria-label="Seleziona forma del personaggio">${photos.map((p,i)=>`<button type="button" class="${i===0?'':'secondary'}" data-photo-index="${i}">${esc(p.label||`Immagine ${i+1}`)}</button>`).join('')}</div>`:''}</div><div class="detail-copy"><h2>${esc(c.name)}</h2><p class="meta">${esc(c.realName||'Identità non specificata')}</p><p><span class="tag">${esc(c.earth)}</span><span class="tag">${esc(c.media)}</span><span class="tag">${esc(c.type)}</span></p><p class="meta">${esc(c.publisher||'Marvel')}</p>${c.teams?`<p class="meta">Squadre: ${esc(c.teams)}</p>`:''}</div></div>${section('Abilità',c.powers)}${section('Biografia',c.biography)}${section('Origini',c.origin)}${section('Alleati',c.allies)}${section('Nemici',c.enemies)}${section('Fumetti, film e serie',c.appearances)}${section('Curiosità',c.trivia)}${section('Note e fonti',c.notes)}`;
   $('detailContent').querySelectorAll('[data-photo-index]').forEach(button=>button.onclick=()=>{const photo=photos[Number(button.dataset.photoIndex)];if(!photo)return;const img=$('detailHeroImage');img.src=photo.url;img.alt=photo.label||c.name;$('detailContent').querySelectorAll('[data-photo-index]').forEach(b=>b.classList.toggle('secondary',b!==button));});
@@ -585,6 +588,8 @@ $('applyCrop').onclick=()=>{
 };
 ['biography','origin','allies','enemies','appearances','trivia'].forEach(id=>$(id).value='');
 $('addBtn').onclick=()=>openEditor();
+$('addAlternateForm').onclick=()=>{const items=readAlternateFormsEditor();items.push({label:'',url:''});renderAlternateFormsEditor(items);};
+$('alternateFormsEditor').onclick=e=>{const btn=e.target.closest('.alt-remove');if(!btn)return;const row=btn.closest('.alternate-form-row');row.remove();};
 $('closeDetail').onclick=$('detailBack').onclick=()=>$('characterDetail').close();
 $('closeModal').onclick=$('cancel').onclick=()=>$('editor').close();
 $('characterForm').onsubmit=async e=>{
@@ -596,7 +601,7 @@ $('characterForm').onsubmit=async e=>{
   try {
     let imageUrl=$('image').value.trim();
     if(file) imageUrl=await uploadCharacterPhoto(file);
-    const c={name:$('name').value.trim(),realName:$('realName').value.trim(),earth:$('earth').value.trim(),media:$('media').value,type:$('type').value,publisher:$('publisher').value.trim(),image:imageUrl,powers:$('powers').value.trim(),notes:$('notes').value.trim(),teams:$('teams').value.split(',').map(t=>t.trim()).filter(Boolean).join(', '),biography:$('biography').value.trim(),origin:$('origin').value.trim(),allies:$('allies').value.trim(),enemies:$('enemies').value.trim(),appearances:$('appearances').value.trim(),trivia:$('trivia').value.trim()};
+    const c={name:$('name').value.trim(),realName:$('realName').value.trim(),earth:$('earth').value.trim(),media:$('media').value,type:$('type').value,publisher:$('publisher').value.trim(),image:imageUrl,alternateImages:readAlternateFormsEditor(),powers:$('powers').value.trim(),notes:$('notes').value.trim(),teams:$('teams').value.split(',').map(t=>t.trim()).filter(Boolean).join(', '),biography:$('biography').value.trim(),origin:$('origin').value.trim(),allies:$('allies').value.trim(),enemies:$('enemies').value.trim(),appearances:$('appearances').value.trim(),trivia:$('trivia').value.trim()};
     if(!c.name||!c.earth)return;
     const payload=toDb(c); let result;
     if(editingId) result=await db.from('characters').update(payload).eq('id',editingId).select('*').single();
