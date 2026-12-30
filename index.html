@@ -121,6 +121,8 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 <button class="nav-home" type="button" data-home>Home</button>
 <details><summary>Terra-199999 ▾</summary><div class="nav-submenu"><button type="button" data-universe="mcu">TERRA-199999<br>Universo cinematografico Marvel (MCU)</button><div class="nav-group">Ramificazioni e linee temporali</div><button type="button" data-universe="agents">TERRA-199999 · RAMIFICAZIONI<br>Agents of S.H.I.E.L.D.</button><button type="button" data-universe="timeline2014">TERRA-199999 · 2014<br>Avengers: Endgame</button><button type="button" data-universe="lokiSeries">TERRA-199999 · SERIE TV<br>Loki</button></div></details>
 <button type="button" data-universe="tva">TVA · FUORI DAL TEMPO</button>
+<button type="button" data-universe="void">IL VUOTO · FINE DEL TEMPO</button>
+<button type="button" data-universe="sylvieOrigin">LINEA TEMPORALE D’ORIGINE DI SYLVIE</button>
 <button type="button" data-universe="raimi">Terra-96283</button>
 <button type="button" data-universe="garfield">Terra-120703</button>
 <button type="button" data-universe="fox">Terra-10005</button>
@@ -299,8 +301,10 @@ const universeDefinitions = {
   mcu:{title:'TERRA-199999 – Universo cinematografico Marvel (MCU)',match:c=>/^(earth|terra)-199999$/i.test((c.earth||'').trim())&&/^MCU(?:\s*\/.*)?$/i.test((c.publisher||'').trim())},
   agents:{title:'TERRA-199999 – Agents of S.H.I.E.L.D. (ramificazioni temporali)',match:c=>/agents of s\.h\.i\.e\.l\.d/i.test([c.earth,c.publisher,c.notes,c.name].join(' '))},
   timeline2014:{title:'TERRA-199999 – Timeline 2014: Avengers: Endgame',match:c=>/2014/.test([c.earth,c.publisher,c.notes].join(' '))},
-  lokiSeries:{title:'TERRA-199999 – Loki (serie TV)',match:c=>/^loki$/i.test((c.name||'').trim())&&/serie\s*tv/i.test(c.media||'')&&/^mcu$/i.test((c.publisher||'').trim())},
-  tva:{title:'TVA – Fuori dal tempo',match:c=>/\bTVA\b|Time Variance Authority/i.test([c.earth,c.publisher,c.notes,c.name,c.realName].join(' '))},
+  lokiSeries:{title:'TERRA-199999 – Loki (serie TV)',match:c=>/^loki$/i.test((c.name||'').trim())&&/serie\\s*tv/i.test(c.media||'')&&/^mcu$/i.test((c.publisher||'').trim())},
+  tva:{title:'TVA – Fuori dal tempo',match:c=>/^TVA$/i.test((c.publisher||'').trim())||/^TVA – Fuori dal tempo$/i.test((c.earth||'').trim())},
+  void:{title:'IL VUOTO – Fine del tempo (Loki)',match:c=>/^Il Vuoto \\(Loki\\)$/i.test((c.publisher||'').trim())||/^Il Vuoto – Fine del tempo$/i.test((c.earth||'').trim())},
+  sylvieOrigin:{title:'LINEA TEMPORALE D’ORIGINE DI SYLVIE',match:c=>/^Sylvie – linea temporale d'origine$/i.test((c.publisher||'').trim())&&/^Sylvie \\(serie TV\\)$/i.test((c.name||'').trim())},
   raimi:{title:'TERRA-96283 – Universo di Spider-Man di Sam Raimi',match:c=>/earth-96283|sam raimi|raimi/i.test([c.earth,c.publisher,c.notes].join(' '))},
   garfield:{title:'TERRA-120703 – Universo di The Amazing Spider-Man con Andrew Garfield',match:c=>/earth-120703|andrew garfield|amazing spider-man/i.test([c.earth,c.publisher,c.notes].join(' '))},
   fox:{title:'TERRA-10005 – Universo cinematografico degli X-Men (Fox)',match:c=>/earth-10005|universo fox|x-men.*fox|fox.*x-men/i.test([c.earth,c.publisher,c.notes].join(' '))},
