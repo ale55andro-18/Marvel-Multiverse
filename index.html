@@ -66,7 +66,16 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 .portal-cta{align-self:center;padding:13px 22px;border-radius:999px;box-shadow:0 0 30px #e6242940}
 .portal-hint{margin-top:22px;color:#9daac7;font-size:12px;letter-spacing:.08em}
 .home-universes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0 35px}
-.universe-tile{background:linear-gradient(145deg,#1b2438,#101521);border:1px solid #35415a;border-radius:15px;padding:17px;text-align:left;color:var(--text);min-height:112px}
+.universe-tile{background:linear-gradient(145deg,#1b2438,#101521);border:1px solid #35415a;border-radius:15px;padding:17px;text-align:left;color:#f4f6ff;min-height:112px}
+.universe-tile strong{color:#fff}.universe-tile span{color:#c3cbe0}
+.header-nav>button,.header-nav summary{color:#e2e8f5}
+.header-nav>button:hover,.header-nav>button:focus-visible,.header-nav details[open] summary{color:#fff}
+.nav-submenu{background:#151b29;border-color:#46516a}
+.nav-submenu button{background:transparent;color:#f4f6ff;text-align:left}
+.nav-submenu button:hover{background:#29344a;color:#fff}
+.nav-submenu .nav-group{color:#bdc8dc}
+.catalog-top h2,.catalog-view .sectionhead h2{color:var(--text)}
+
 .universe-tile:hover{border-color:#788fc9;transform:translateY(-2px)}
 .universe-tile strong{display:block;font-size:16px;margin-bottom:5px}
 .universe-tile span{display:block;color:var(--muted);font-size:12px}
@@ -320,14 +329,15 @@ document.querySelectorAll('[data-home]').forEach(button=>button.addEventListener
 function render() {
   if (!$('grid')) return;
   const q=$('search').value.toLowerCase(),media=$('universeFilter').value,type=$('typeFilter').value,team=$('teamFilter').value;
-  const earths=[...new Set(characters.map(c=>c.earth).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
-  $('earthCount').textContent=earths.length; $('count').textContent=characters.length;
+  const universeMatch=activeUniverse&&universeDefinitions[activeUniverse]?universeDefinitions[activeUniverse].match:null;
+  const universeCharacters=characters.filter(c=>!universeMatch||universeMatch(c));
+  const earths=[...new Set(universeCharacters.map(c=>c.earth).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  $('earthCount').textContent=earths.length; $('count').textContent=universeCharacters.length;
   $('earthPills').innerHTML=`<button class="earth ${!activeEarth?'active':''}" data-earth="">Tutte le Terre</button>`+earths.map(e=>`<button class="earth ${activeEarth===e?'active':''}" data-earth="${esc(e)}">${esc(e)}</button>`).join('');
   $('earthPills').querySelectorAll('button').forEach(b=>b.onclick=()=>{activeEarth=b.dataset.earth;render();});
-  const teams=[...new Set(characters.flatMap(c=>(c.teams||'').split(',').map(t=>t.trim()).filter(Boolean)))].sort((a,b)=>a.localeCompare(b));
+  const teams=[...new Set(universeCharacters.flatMap(c=>(c.teams||'').split(',').map(t=>t.trim()).filter(Boolean)))].sort((a,b)=>a.localeCompare(b));
   $('teamFilter').innerHTML='<option value="">Tutte le squadre</option>'+teams.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');$('teamFilter').value=team;
-  const universeMatch=activeUniverse&&universeDefinitions[activeUniverse]?universeDefinitions[activeUniverse].match:null;
-  const list=characters.filter(c=>(!universeMatch||universeMatch(c))&&(!activeEarth||c.earth===activeEarth)&&(!media||c.media===media)&&(!type||c.type===type)&&(!team||(c.teams||'').split(',').map(t=>t.trim()).includes(team))&&[c.name,c.realName,c.earth,c.powers,c.publisher,c.notes,c.teams].join(' ').toLowerCase().includes(q));
+  const list=universeCharacters.filter(c=>(!activeEarth||c.earth===activeEarth)&&(!media||c.media===media)&&(!type||c.type===type)&&(!team||(c.teams||'').split(',').map(t=>t.trim()).includes(team))&&[c.name,c.realName,c.earth,c.powers,c.publisher,c.notes,c.teams].join(' ').toLowerCase().includes(q));
   const teamKey=c=>(c.teams||'').split(',').map(t=>t.trim()).filter(Boolean).sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}))[0]||'Senza squadra';
   const sortedList=[...list].sort((a,b)=>teamKey(a).localeCompare(teamKey(b),undefined,{sensitivity:'base'})||a.name.localeCompare(b.name,undefined,{sensitivity:'base'}));
   const groupedList=sortedList.reduce((groups,c)=>{const key=teamKey(c);(groups[key]??=[]).push(c);return groups;},{});
