@@ -429,7 +429,7 @@ function render() {
   $('teamFilter').innerHTML='<option value="">Tutte le squadre</option>'+teams.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');$('teamFilter').value=team;
   const list=universeCharacters.filter(c=>(!activeEarth||c.earth===activeEarth)&&(!media||c.media===media)&&(!type||c.type===type)&&(!team||(c.teams||'').split(',').map(t=>t.trim()).includes(team))&&[c.name,c.realName,c.earth,c.powers,c.publisher,c.notes,c.teams].join(' ').toLowerCase().includes(q));
   const teamKey=c=>(c.teams||'').split(',').map(t=>t.trim()).filter(Boolean).sort(compareTeams)[0]||'Nessun gruppo / squadra';
-  const sortedList=[...list].sort((a,b)=>compareTeams(teamKey(a),teamKey(b))||a.name.localeCompare(b.name,'it',{sensitivity:'base'}));
+  const sortedList=[...list].sort((a,b)=>{if(activeUniverse==='sonySpider'&&normalizeTeam(teamKey(a))==='simbionti'&&normalizeTeam(teamKey(b))==='simbionti'){const rank=c=>String(c.name||'').trim().toLocaleLowerCase('it')==='knull'?0:1;const special=rank(a)-rank(b);if(special)return special;}return compareTeams(teamKey(a),teamKey(b))||a.name.localeCompare(b.name,'it',{sensitivity:'base'});});
   const groupedList=sortedList.reduce((groups,c)=>{const key=teamKey(c);(groups[key]??=[]).push(c);return groups;},{});
   const orderedGroups=Object.entries(groupedList).sort(([a],[b])=>compareTeams(a,b));
   $('listTitle').textContent=[universeDefinitions[activeUniverse]?.title,activeEarth,team].filter(Boolean).join(' · ')||'Tutti i personaggi'; $('shown').textContent=`${list.length} risultati`;
