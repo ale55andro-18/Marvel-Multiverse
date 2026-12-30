@@ -58,6 +58,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 .nav-submenu button{text-align:left;white-space:normal}
 .nav-submenu .nav-group{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:8px 10px 3px}
 .home-portal{position:relative;isolation:isolate;overflow:hidden;min-height:520px;margin:12px 0 24px;padding:clamp(34px,7vw,78px) clamp(20px,5vw,58px);border:1px solid #35405a;border-radius:24px;background:radial-gradient(ellipse at 50% 45%,#344b80aa 0,transparent 34%),radial-gradient(ellipse at 20% 20%,#562d77aa 0,transparent 38%),radial-gradient(ellipse at 82% 72%,#174b70aa 0,transparent 34%),linear-gradient(145deg,#080b17,#10162a 52%,#090b13);display:flex;flex-direction:column;justify-content:center;text-align:center}
+.home-global-search{position:relative;z-index:3;width:min(680px,100%);margin:24px auto 0;text-align:left}.home-global-search label{display:block;margin:0 0 7px;color:#dce5fa;font-size:13px;font-weight:700}.home-global-search input{width:100%;padding:15px 17px;border:1px solid #7184ad;border-radius:13px;background:#0b1020;color:#fff;font-size:16px;box-shadow:0 8px 30px #0005}.home-global-results{position:absolute;top:calc(100% + 6px);left:0;right:0;max-height: min(390px,55vh);overflow:auto;padding:6px;background:#151b29;border:1px solid #46516a;border-radius:13px;box-shadow:0 16px 40px #000b;z-index:20}.home-global-results[hidden]{display:none}.home-global-results button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border-radius:8px;background:transparent;color:#f4f6ff;text-align:left}.home-global-results button:hover,.home-global-results button:focus-visible{background:#29344a}.home-global-results button span{min-width:0}.home-global-results button strong{display:block;font-size:14px}.home-global-results button small{display:block;color:#aebbd2;font-size:11px;margin-top:2px}.home-global-results button em{flex:none;color:#f1c0c4;font-size:12px;font-style:normal;font-weight:750}.home-global-empty{padding:12px;color:#bdc8dc;font-size:13px}@media(max-width:560px){.home-global-search{margin-top:20px}.home-global-search input{font-size:15px;padding:13px}}
 .home-portal:before,.home-portal:after{content:"";position:absolute;z-index:-1;left:50%;top:48%;width:min(70vw,570px);aspect-ratio:1;border:1px solid #8ca9ff55;border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg);box-shadow:0 0 35px #597bff22,inset 0 0 45px #6d64ff18}
 .home-portal:after{width:min(52vw,420px);transform:translate(-50%,-50%) rotate(32deg);border-color:#b67cff55}
 .portal-kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#b8c7ef}
@@ -139,6 +140,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 <p>Esplora le realtà Marvel, segui le linee temporali e scopri i personaggi che abitano ogni universo.</p>
 <button class="portal-cta" type="button" data-universe="mcu">Esplora il Multiverso</button>
 <div class="portal-hint">SCEGLI UNA REALTÀ PER INIZIARE IL VIAGGIO</div>
+<div class="home-global-search"><label for="homeGlobalSearch">Cerca un personaggio in tutto il Multiverso</label><input id="homeGlobalSearch" type="search" placeholder="Es. Deadpool, Spider-Man, Spide…" autocomplete="off" aria-label="Cerca personaggi in tutto il Multiverso" aria-controls="homeGlobalResults" aria-expanded="false"><div class="home-global-results" id="homeGlobalResults" role="listbox" hidden></div></div>
 </div>
 <div class="sectionhead"><h2>Seleziona un universo</h2></div>
 <div class="home-universes">
@@ -392,6 +394,40 @@ if(!history.state||!Object.prototype.hasOwnProperty.call(history.state,'mmView')
 }
 window.addEventListener('popstate',restoreHistoryView);
 window.addEventListener('hashchange',restoreHistoryView);
+
+const homeGlobalSearch=$('homeGlobalSearch'),homeGlobalResults=$('homeGlobalResults');
+function normalizeSearchText(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('it').trim();}
+function findCharacterUniverse(character){
+  const entry=Object.entries(universeDefinitions).find(([key,definition])=>key!=='other'&&definition.match(character));
+  return entry?entry[0]:'other';
+}
+function renderHomeGlobalResults(){
+  if(!homeGlobalSearch||!homeGlobalResults)return;
+  const query=normalizeSearchText(homeGlobalSearch.value);
+  homeGlobalResults.replaceChildren();
+  if(query.length<2){homeGlobalResults.hidden=true;homeGlobalSearch.setAttribute('aria-expanded','false');return;}
+  const matches=characters.map(character=>({character,universeKey:findCharacterUniverse(character)}))
+    .filter(({character})=>[character.name,character.realName,character.earth,character.publisher].some(value=>normalizeSearchText(value).includes(query)))
+    .sort((a,b)=>a.character.name.localeCompare(b.character.name,'it',{sensitivity:'base'})||String(a.character.earth||'').localeCompare(String(b.character.earth||''),'it',{numeric:true}))
+    .slice(0,12);
+  if(!matches.length){const empty=document.createElement('div');empty.className='home-global-empty';empty.textContent='Nessun personaggio trovato in tutto il Multiverso.';homeGlobalResults.append(empty);}
+  else matches.forEach(({character,universeKey})=>{
+    const button=document.createElement('button');button.type='button';button.setAttribute('role','option');
+    const info=document.createElement('span'),name=document.createElement('strong'),universe=document.createElement('small'),earth=document.createElement('em');
+    name.textContent=character.name;universe.textContent=universeDefinitions[universeKey]?.title||character.publisher||'Altra realtà';earth.textContent=character.earth||'Terra non specificata';
+    info.append(name,universe);button.append(info,earth);
+    button.addEventListener('click',()=>{homeGlobalSearch.value='';homeGlobalResults.hidden=true;homeGlobalSearch.setAttribute('aria-expanded','false');openUniverse(universeKey);});
+    homeGlobalResults.append(button);
+  });
+  homeGlobalResults.hidden=false;homeGlobalSearch.setAttribute('aria-expanded','true');
+}
+homeGlobalSearch?.addEventListener('input',renderHomeGlobalResults);
+homeGlobalSearch?.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){homeGlobalResults.hidden=true;homeGlobalSearch.setAttribute('aria-expanded','false');}
+  if(event.key==='Enter'&&!homeGlobalResults.hidden){const first=homeGlobalResults.querySelector('button');if(first){event.preventDefault();first.click();}}
+});
+document.addEventListener('click',event=>{if(!event.target.closest('.home-global-search')){homeGlobalResults.hidden=true;homeGlobalSearch?.setAttribute('aria-expanded','false');}});
+
 document.querySelectorAll('[data-universe]').forEach(button=>button.addEventListener('click',()=>openUniverse(button.dataset.universe)));
 document.querySelectorAll('[data-home]').forEach(button=>button.addEventListener('click',showHome));
 // Chiudi i menu delle diramazioni quando si clicca fuori dalla navigazione.
