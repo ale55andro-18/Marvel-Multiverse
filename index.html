@@ -128,7 +128,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 <button type="button" data-universe="earth828">Terra-828</button>
 <button type="button" data-universe="earth1048">Terra-1048</button>
 <button type="button" data-universe="whatif">What If...?</button>
-<details><summary>Altre Terre ▾</summary><div class="nav-submenu"><button type="button" data-universe="other">Altre Terre – raccolta generale</button><div class="nav-group">Universi e linee temporali indipendenti</div><button type="button" data-universe="sylvieOrigin">Terra-Sylvie</button><div class="nav-group">Universi videoludici e crossover</div><button type="button" data-universe="fortnite">Fortnite · Marvel crossover</button></div></details>
+<details><summary>Altre Terre ▾</summary><div class="nav-submenu"><button type="button" data-universe="other">Altre Terre – raccolta generale</button><div class="nav-group">Universi e linee temporali indipendenti</div><button type="button" data-universe="sylvieOrigin">Terra-Sylvie</button><div class="nav-group">Universi videoludici e crossover</div><button type="button" data-universe="fortnite">Fortnite · Marvel crossover</button><button type="button" data-universe="fortniteClassic">Fortnite · mondo classico</button></div></details>
 </nav>
 </div></header>
 <main>
@@ -311,6 +311,7 @@ const universeDefinitions = {
   earth1048:{title:'TERRA-1048 – Universo videoludico Insomniac',match:c=>/earth-1048|terra-1048/i.test(c.earth)},
   whatif:{title:'WHAT IF...? – Universo animato delle realtà alternative',match:c=>/what\s*if/i.test([c.earth,c.publisher,c.notes,c.universe,c.media,c.name].filter(Boolean).join(' '))},
   fortnite:{title:'FORTNITE – Marvel crossover',match:c=>/^Fortnite – Marvel crossover$/i.test((c.publisher||'').trim())||/^Reality Zero – Fortnite \(Marvel crossover\)$/i.test((c.earth||'').trim())},
+  fortniteClassic:{title:'FORTNITE – mondo classico',match:c=>/^Fortnite – Personaggi originali$/i.test((c.publisher||'').trim())||/^Reality Zero – Fortnite$/i.test((c.earth||'').trim())},
   other:{title:'ALTRE TERRE – Altri universi Marvel',match:c=>!Object.entries(universeDefinitions).filter(([key])=>key!=='other').some(([,d])=>d.match(c))}
 };
 function applyView(key,scroll=true){
