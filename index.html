@@ -330,9 +330,17 @@ function showHome(){
   applyView('');
 }
 function restoreHistoryView(){
-  const key=history.state&&history.state.mmView;
-  if(key&&universeDefinitions[key])applyView(key,false);
-  else applyView('',false);
+  const hashMatch=location.hash.match(/^#universe-(.+)$/);
+  let hashKey='';
+  if(hashMatch){try{hashKey=decodeURIComponent(hashMatch[1]);}catch(_e){hashKey='';}}
+  const stateKey=history.state&&history.state.mmView;
+  const key=universeDefinitions[stateKey]?stateKey:(universeDefinitions[hashKey]?hashKey:'');
+  if(key){
+    if(!history.state||history.state.mmView!==key)history.replaceState({mmView:key},'', '#universe-'+encodeURIComponent(key));
+    applyView(key,false);
+  }else{
+    applyView('',false);
+  }
 }
 if(!history.state||!Object.prototype.hasOwnProperty.call(history.state,'mmView')){
   history.replaceState({mmView:'home'},'',location.pathname+location.search);
@@ -498,7 +506,7 @@ async function initialize() {
   db.auth.onAuthStateChange((_event,sessionNow)=>{currentUser=sessionNow?.user||null;isAdmin=currentUser?.id===ADMIN_UID;updateAuthUI();});
 }
 initialize();
-showHome();
+restoreHistoryView();
 
 // Tema chiaro/scuro: la scelta viene conservata sul dispositivo.
 function applyTheme(theme) {
