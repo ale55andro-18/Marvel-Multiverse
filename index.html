@@ -320,28 +320,38 @@ function applyView(key,scroll=true){
   document.querySelectorAll('.header-nav details').forEach(d=>d.open=false);
   if(scroll)window.scrollTo({top:0,behavior:'smooth'});
 }
+function viewUrl(key){
+  const url=new URL(location.href);
+  if(key){url.searchParams.set('mmview',key);url.hash='universe-'+encodeURIComponent(key);}
+  else{url.searchParams.delete('mmview');url.hash='';}
+  return url.pathname+url.search+url.hash;
+}
 function openUniverse(key){
   if(!universeDefinitions[key])return;
   try{localStorage.setItem('mm:lastView',key);}catch(_e){}
-  history.pushState({mmView:key},'', '#universe-'+encodeURIComponent(key));
+  history.pushState({mmView:key},'',viewUrl(key));
   applyView(key);
 }
 function showHome(){
   try{localStorage.setItem('mm:lastView','home');}catch(_e){}
-  history.pushState({mmView:'home'},'', location.pathname+location.search);
+  history.pushState({mmView:'home'},'',viewUrl(''));
   applyView('');
 }
 function restoreHistoryView(){
+  const params=new URLSearchParams(location.search);
+  const queryKey=params.get('mmview')||'';
   const hashMatch=location.hash.match(/^#universe-(.+)$/);
   let hashKey='';
   if(hashMatch){try{hashKey=decodeURIComponent(hashMatch[1]);}catch(_e){hashKey='';}}
   const stateKey=history.state&&history.state.mmView;
   let savedKey='';
   try{savedKey=localStorage.getItem('mm:lastView')||'';}catch(_e){}
-  const key=universeDefinitions[hashKey]?hashKey:(universeDefinitions[savedKey]?savedKey:(universeDefinitions[stateKey]?stateKey:''));
+  const key=[queryKey,hashKey,stateKey,savedKey].find(candidate=>universeDefinitions[candidate])||'';
   if(key){
     try{localStorage.setItem('mm:lastView',key);}catch(_e){}
-    if(!history.state||history.state.mmView!==key)history.replaceState({mmView:key},'', '#universe-'+encodeURIComponent(key));
+    if(!history.state||history.state.mmView!==key||queryKey!==key||hashKey!==key){
+      history.replaceState({mmView:key},'',viewUrl(key));
+    }
     applyView(key,false);
   }else{
     try{localStorage.setItem('mm:lastView','home');}catch(_e){}
@@ -349,9 +359,10 @@ function restoreHistoryView(){
   }
 }
 if(!history.state||!Object.prototype.hasOwnProperty.call(history.state,'mmView')){
-  history.replaceState({mmView:'home'},'',location.pathname+location.search);
+  history.replaceState({mmView:'home'},'',location.pathname+location.search+location.hash);
 }
 window.addEventListener('popstate',restoreHistoryView);
+window.addEventListener('hashchange',restoreHistoryView);
 document.querySelectorAll('[data-universe]').forEach(button=>button.addEventListener('click',()=>openUniverse(button.dataset.universe)));
 document.querySelectorAll('[data-home]').forEach(button=>button.addEventListener('click',showHome));
 
