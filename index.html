@@ -414,7 +414,13 @@ function renderHomeGlobalResults(){
         const name=normalizeSearchText(character.name);
         return name===query?0:name.startsWith(query)?1:2;
       };
-      return (a.universeKey==='mcu'?0:1)-(b.universeKey==='mcu'?0:1)
+      const universePriority=key=>{
+        if(key==='mcu')return 0;
+        if(['raimi','garfield','sonySpider','earth1048','earth65','earth928','earth90214','earth86445'].includes(key))return 1;
+        if(['fox','logan'].includes(key))return 2;
+        return 3;
+      };
+      return universePriority(a.universeKey)-universePriority(b.universeKey)
         ||relevance(a.character)-relevance(b.character)
         ||(a.character.earth==='Terra-38264'?-1:b.character.earth==='Terra-38264'?1:0)
         ||a.character.name.localeCompare(b.character.name,'it',{sensitivity:'base'})
