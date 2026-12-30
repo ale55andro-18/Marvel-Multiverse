@@ -78,11 +78,11 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 .nav-submenu .nav-group{color:#bdc8dc}
 .catalog-top h2,.catalog-view .sectionhead h2{color:var(--text)}
 
-.universe-tile:hover{border-color:#788fc9;transform:translateY(-2px)}
+.other-earth-group{margin:24px 0}.other-earth-group h3{margin:0 0 10px;color:var(--gold);font-size:17px}.other-earth-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.other-earth-grid .universe-tile{width:100%;cursor:pointer}@media(max-width:700px){.other-earth-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.other-earth-grid{grid-template-columns:1fr}}.universe-tile:hover{border-color:#788fc9;transform:translateY(-2px)}
 .universe-tile strong{display:block;font-size:16px;margin-bottom:5px}
 .universe-tile span{display:block;color:var(--muted);font-size:12px}
 .universe-tile.featured{border-color:#7d3942;background:linear-gradient(145deg,#39202b,#141724)}
-.catalog-view[hidden],.home-view[hidden]{display:none!important}
+.catalog-view[hidden],.home-view[hidden],.other-earths-view[hidden]{display:none!important}
 .catalog-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 10px}
 .catalog-top h2{margin:0}
 @media(max-width:700px){.site-header{padding:14px 16px}.header-inner{align-items:flex-start}.header-nav{width:100%;overflow:visible}.nav-submenu{top:116px;left:50%;right:auto;transform:translateX(-50%);width:min(340px,calc(100vw - 24px))}.home-portal{min-height:460px}.home-universes{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -154,6 +154,43 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 <button class="universe-tile" type="button" data-universe="whatif"><strong>WHAT IF...?</strong><span>Universo animato delle realtà alternative</span></button>
 <button class="universe-tile" type="button" data-universe="other"><strong>ALTRE TERRE</strong><span>Altri universi di film, animazione, fumetti e videogiochi</span></button>
 </div>
+</section>
+<section class="other-earths-view" id="otherEarthsView" hidden>
+<div class="catalog-top"><div><div class="meta">Esplora le realtà secondarie del Multiverso</div><h2>Seleziona un’altra Terra</h2></div><button class="secondary" type="button" data-home>← Torna alla home</button></div>
+<p class="meta">Scegli una realtà per aprire direttamente il suo archivio di personaggi.</p>
+<div class="other-earth-group"><h3>Universi cinematografici</h3><div class="other-earth-grid">
+<button class="universe-tile" data-universe="ff2005"><strong>TERRA-121698</strong><span>Fantastici Quattro (2005 e 2007)</span></button>
+<button class="universe-tile" data-universe="ff2015"><strong>TERRA-15866</strong><span>Fantastici Quattro (2015)</span></button>
+<button class="universe-tile" data-universe="ghostRider"><strong>TERRA-121347</strong><span>Ghost Rider</span></button>
+<button class="universe-tile" data-universe="blade"><strong>TERRA-26320</strong><span>Blade</span></button>
+<button class="universe-tile" data-universe="hulk2003"><strong>TERRA-400083</strong><span>Hulk (2003)</span></button>
+<button class="universe-tile" data-universe="logan"><strong>TERRA-17315</strong><span>Logan (2017)</span></button>
+<button class="universe-tile" data-universe="daredevil2003"><strong>TERRA-701306</strong><span>Daredevil / Elektra</span></button>
+<button class="universe-tile" data-universe="hammond"><strong>TERRA NON NUMERATA</strong><span>Spider-Man · Nicholas Hammond (1977)</span></button>
+<button class="universe-tile" data-universe="sonySpider"><strong>TERRA-688</strong><span>Sony Spider-Man Universe</span></button>
+<button class="universe-tile" data-universe="earth838"><strong>TERRA-838</strong><span>Gli Illuminati</span></button>
+<button class="universe-tile" data-universe="sylvieOrigin"><strong>TERRA-SYLVIE</strong><span>Linea temporale d’origine di Sylvie</span></button>
+</div></div>
+<div class="other-earth-group"><h3>Universi di animazione</h3><div class="other-earth-grid">
+<button class="universe-tile" data-universe="earth86445"><strong>TERRA-86445</strong><span>Your Friendly Neighborhood Spider-Man</span></button>
+</div></div>
+<div class="other-earth-group"><h3>Universi videoludici</h3><div class="other-earth-grid">
+<button class="universe-tile" data-universe="earth38264"><strong>TERRA-38264</strong><span>Marvel’s Avengers (2020)</span></button>
+<button class="universe-tile" data-universe="legoMarvel"><strong>TERRA-13122</strong><span>LEGO Marvel</span></button>
+<button class="universe-tile" data-universe="marvelCapcom"><strong>TERRA-30847</strong><span>Marvel vs. Capcom</span></button>
+<button class="universe-tile" data-universe="deadpoolGame"><strong>TERRA-13625</strong><span>Deadpool (videogioco 2013)</span></button>
+</div></div>
+<div class="other-earth-group"><h3>Universi dei fumetti</h3><div class="other-earth-grid">
+<button class="universe-tile" data-universe="earth616"><strong>TERRA-616</strong><span>Universo principale Marvel</span></button>
+<button class="universe-tile" data-universe="earth1610"><strong>TERRA-1610</strong><span>Universo Ultimate</span></button>
+<button class="universe-tile" data-universe="earth65"><strong>TERRA-65</strong><span>Spider-Gwen</span></button>
+<button class="universe-tile" data-universe="earth928"><strong>TERRA-928</strong><span>Spider-Man 2099</span></button>
+<button class="universe-tile" data-universe="earth90214"><strong>TERRA-90214</strong><span>Spider-Man Noir</span></button>
+</div></div>
+<div class="other-earth-group"><h3>Altre realtà e crossover</h3><div class="other-earth-grid">
+<button class="universe-tile" data-universe="fortnite"><strong>FORTNITE</strong><span>Marvel crossover</span></button>
+<button class="universe-tile" data-universe="fortniteClassic"><strong>REALTÀ ZERO</strong><span>Fortnite · personaggi originali</span></button>
+</div></div>
 </section>
 <section class="catalog-view" id="catalogView" hidden>
 <div class="catalog-top"><div><div class="meta">Archivio della realtà selezionata</div><h2 id="universeHeading">Universo</h2></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="admin-status" id="adminStatus">Modalità consultazione</span><button class="secondary" id="installBtn" hidden>Installa app</button><button class="secondary" id="themeToggle" type="button" aria-label="Cambia tema">☀️ Modalità chiara</button><button class="secondary" id="loginBtn">Accesso amministratore</button><button class="secondary" id="logoutBtn" hidden>Esci</button><button id="addBtn" hidden>＋ Aggiungi personaggio</button></div></div>
@@ -343,9 +380,11 @@ const universeDefinitions = {
 function applyView(key,scroll=true){
   activeUniverse=universeDefinitions[key]?key:'';
   activeEarth='';
+  const isOtherSelector=activeUniverse==='other';
   $('homeView').hidden=!!activeUniverse;
-  $('catalogView').hidden=!activeUniverse;
-  if(activeUniverse){
+  $('otherEarthsView').hidden=!isOtherSelector;
+  $('catalogView').hidden=!activeUniverse||isOtherSelector;
+  if(activeUniverse&&!isOtherSelector){
     $('universeHeading').textContent=universeDefinitions[activeUniverse].title;
     $('catalogLabel').textContent='Personaggi · '+universeDefinitions[activeUniverse].title;
     render();
