@@ -128,7 +128,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 <button type="button" data-universe="earth828">Terra-828</button>
 <button type="button" data-universe="earth1048">Terra-1048</button>
 <button type="button" data-universe="whatif">What If...?</button>
-<details><summary>Altre Terre ▾</summary><div class="nav-submenu"><button type="button" data-universe="other">Altre Terre – raccolta generale</button><div class="nav-group">Universi e linee temporali indipendenti</div><button type="button" data-universe="sylvieOrigin">Terra-Sylvie</button><div class="nav-group">Universi videoludici e crossover</div><button type="button" data-universe="fortnite">Fortnite · Marvel crossover</button><button type="button" data-universe="fortniteClassic">Fortnite · Realtà Zero</button></div></details>
+<details><summary>Altre Terre ▾</summary><div class="nav-submenu"><button type="button" data-universe="other">Altre Terre – raccolta generale</button><div class="nav-group">Universi cinematografici</div><button type="button" data-universe="ff2005">Terra-121698 · Fantastici Quattro (2005)</button><button type="button" data-universe="ff2015">Terra-15866 · Fantastici Quattro (2015)</button><button type="button" data-universe="ghostRider">Terra-121347 · Ghost Rider</button><button type="button" data-universe="blade">Terra-26320 · Blade</button><button type="button" data-universe="hulk2003">Terra-400083 · Hulk (2003)</button><button type="button" data-universe="daredevil2003">Terra-701306 · Daredevil / Elektra</button><button type="button" data-universe="sonySpider">Terra-688 · Sony Spider-Man Universe</button><div class="nav-group">Universi di fumetti, animazione e videogiochi</div><button type="button" data-universe="earth616">Terra-616 · Universo principale dei fumetti</button><button type="button" data-universe="earth838">Terra-838 · Illuminati</button><button type="button" data-universe="earth1610">Terra-1610 · Universo Ultimate</button><button type="button" data-universe="earth65">Terra-65 · Spider-Gwen</button><button type="button" data-universe="earth928">Terra-928 · Spider-Man 2099</button><button type="button" data-universe="earth90214">Terra-90214 · Spider-Man Noir</button><button type="button" data-universe="legoMarvel">Terra-13122 · LEGO Marvel</button><button type="button" data-universe="marvelCapcom">Terra-30847 · Marvel vs. Capcom</button><button type="button" data-universe="deadpoolGame">Terra-13625 · Deadpool (videogioco 2013)</button><div class="nav-group">Altre realtà e crossover</div><button type="button" data-universe="sylvieOrigin">Terra-Sylvie</button><button type="button" data-universe="fortnite">Fortnite · Marvel crossover</button><button type="button" data-universe="fortniteClassic">Fortnite · Realtà Zero</button></div></details>
 </nav>
 </div></header>
 <main>
@@ -309,7 +309,23 @@ const universeDefinitions = {
   fox:{title:'TERRA-10005 – Universo cinematografico degli X-Men (Fox)',match:c=>/earth-10005|universo fox|x-men.*fox|fox.*x-men/i.test([c.earth,c.publisher,c.notes].join(' '))},
   earth828:{title:'TERRA-828 – Universo dei Fantastici Quattro: First Steps',match:c=>/earth-828|terra-828/i.test(c.earth)},
   earth1048:{title:'TERRA-1048 – Universo videoludico Insomniac',match:c=>/earth-1048|terra-1048/i.test(c.earth)},
-  whatif:{title:'WHAT IF...? – Universo animato delle realtà alternative',match:c=>/what\s*if/i.test([c.earth,c.publisher,c.notes,c.universe,c.media,c.name].filter(Boolean).join(' '))},
+  ff2005:{title:'TERRA-121698 – Fantastici Quattro (2005 e 2007)',match:c=>/^terra-121698$/i.test((c.earth||'').trim())},
+  ff2015:{title:'TERRA-15866 – Fantastici Quattro (2015)',match:c=>/^terra-15866$/i.test((c.earth||'').trim())},
+  ghostRider:{title:'TERRA-121347 – Ghost Rider (2007 e 2011)',match:c=>/^terra-121347$/i.test((c.earth||'').trim())},
+  blade:{title:'TERRA-26320 – Blade (trilogia cinematografica)',match:c=>/^terra-26320$/i.test((c.earth||'').trim())},
+  hulk2003:{title:'TERRA-400083 – Hulk (2003)',match:c=>/^terra-400083$/i.test((c.earth||'').trim())},
+  daredevil2003:{title:'TERRA-701306 – Daredevil (2003) ed Elektra (2005)',match:c=>/^terra-701306$/i.test((c.earth||'').trim())},
+  sonySpider:{title:'TERRA-688 – Sony Spider-Man Universe',match:c=>/^terra-688$/i.test((c.earth||'').trim())},
+  earth616:{title:'TERRA-616 – Universo principale dei fumetti Marvel',match:c=>/^terra-616$/i.test((c.earth||'').trim())},
+  earth838:{title:'TERRA-838 – Universo degli Illuminati',match:c=>/^terra-838$/i.test((c.earth||'').trim())},
+  earth1610:{title:'TERRA-1610 – Universo Ultimate',match:c=>/^terra-1610$/i.test((c.earth||'').trim())},
+  earth65:{title:'TERRA-65 – Universo di Spider-Gwen',match:c=>/^terra-65$/i.test((c.earth||'').trim())},
+  earth928:{title:'TERRA-928 – Universo di Spider-Man 2099',match:c=>/^terra-928$/i.test((c.earth||'').trim())},
+  earth90214:{title:'TERRA-90214 – Universo di Spider-Man Noir',match:c=>/^terra-90214$/i.test((c.earth||'').trim())},
+  legoMarvel:{title:'TERRA-13122 – LEGO Marvel Super Heroes',match:c=>/^terra-13122$/i.test((c.earth||'').trim())},
+  marvelCapcom:{title:'TERRA-30847 – Marvel vs. Capcom',match:c=>/^terra-30847$/i.test((c.earth||'').trim())},
+  deadpoolGame:{title:'TERRA-13625 – Deadpool (videogioco 2013)',match:c=>/^terra-13625$/i.test((c.earth||'').trim())},
+  whatif:{title:'WHAT IF...? – Universo animato delle realtà alternative',match:c=>/what\s*if/i.test([c.earth,c.publisher,c.notes,c.universe,c.media,c.name].filter(Boolean).join ' ')},
   fortnite:{title:'FORTNITE – Marvel crossover',match:c=>/^Fortnite – Marvel crossover$/i.test((c.publisher||'').trim())||/^Reality Zero – Fortnite \(Marvel crossover\)$/i.test((c.earth||'').trim())},
   fortniteClassic:{title:'FORTNITE – Realtà Zero',match:c=>/^Fortnite – Personaggi originali$/i.test((c.publisher||'').trim())||/^Reality Zero – Fortnite$/i.test((c.earth||'').trim())},
   other:{title:'ALTRE TERRE – Altri universi Marvel',match:c=>!Object.entries(universeDefinitions).filter(([key])=>key!=='other').some(([,d])=>d.match(c))}
