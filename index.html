@@ -142,6 +142,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 <button class="portal-cta" type="button" data-universe="mcu">Esplora il Multiverso</button>
 <div class="portal-hint">SCEGLI UNA REALTÀ PER INIZIARE IL VIAGGIO</div>
 <div class="home-global-search"><label for="homeGlobalSearch">Cerca un personaggio in tutto il Multiverso</label><input id="homeGlobalSearch" type="search" placeholder="Es. Deadpool, Spider-Man, Spide…" autocomplete="off" aria-label="Cerca personaggi in tutto il Multiverso" aria-controls="homeGlobalResults" aria-expanded="false"><div class="home-global-results" id="homeGlobalResults" role="listbox" hidden></div></div>
+<div class="home-global-search home-earth-search"><label for="homeEarthSearch">Cerca una Terra o un universo in tutto il Multiverso</label><input id="homeEarthSearch" type="search" placeholder="Es. Terra-616, Earth 616, 616…" autocomplete="off" aria-label="Cerca Terre e universi in tutto il Multiverso" aria-controls="homeEarthResults" aria-expanded="false"><div class="home-global-results" id="homeEarthResults" role="listbox" hidden></div></div>
 </div>
 <div class="sectionhead"><h2>Seleziona un universo</h2></div>
 <div class="home-universes">
@@ -496,6 +497,7 @@ window.addEventListener('popstate',restoreHistoryView);
 window.addEventListener('hashchange',restoreHistoryView);
 
 const homeGlobalSearch=$('homeGlobalSearch'),homeGlobalResults=$('homeGlobalResults');
+const homeEarthSearch=$('homeEarthSearch'),homeEarthResults=$('homeEarthResults');
 function normalizeSearchText(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('it').replace(/[\s‐‑‒–—-]+/g,'').trim();}
 function findCharacterUniverse(character){
   const entry=Object.entries(universeDefinitions).find(([key,definition])=>key!=='other'&&definition.match(character));
@@ -539,6 +541,57 @@ function renderHomeGlobalResults(){
   });
   homeGlobalResults.hidden=false;homeGlobalSearch.setAttribute('aria-expanded','true');
 }
+function renderHomeEarthResults(){
+  if(!homeEarthSearch||!homeEarthResults)return;
+  const raw=homeEarthSearch.value.trim(),query=normalizeSearchText(raw);
+  const numberQuery=query.replace(/^(terra|earth)/,'');
+  homeEarthResults.replaceChildren();
+  if(query.length<2){homeEarthResults.hidden=true;homeEarthSearch.setAttribute('aria-expanded','false');return;}
+  const entries=Object.entries(universeDefinitions)
+    .filter(([key])=>key!=='other')
+    .map(([key,definition])=>{
+      const members=characters.filter(character=>definition.match(character));
+      const title=definition.title||key;
+      const canonical=(title.match(/^(TERRA-[^ –]+)/i)||[])[1]||members[0]?.earth||'';
+      const searchable=normalizeSearchText([title,canonical,...members.map(c=>c.earth||'')].join(' '));
+      const matches=numberQuery
+        ? (searchable.includes(query)||searchable.includes(numberQuery))
+        : searchable.includes(query)||((query==='terra'||query==='earth')&&members.length>0);
+      return {key,title,canonical,members,matches};
+    })
+    .filter(entry=>entry.matches&&entry.members.length>0)
+    .sort((a,b)=>{
+      const aExact=normalizeSearchText(a.canonical)===query?0:1;
+      const bExact=normalizeSearchText(b.canonical)===query?0:1;
+      return aExact-bExact||a.title.localeCompare(b.title,'it',{numeric:true,sensitivity:'base'});
+    }).slice(0,100);
+  if(!entries.length){
+    const empty=document.createElement('div');empty.className='home-global-empty';
+    empty.textContent='Nessuna Terra o universo trovato. Prova con il numero, ad esempio 616.';
+    homeEarthResults.append(empty);
+  }else entries.forEach(entry=>{
+    const button=document.createElement('button');button.type='button';button.setAttribute('role','option');
+    const info=document.createElement('span'),name=document.createElement('strong'),description=document.createElement('small'),code=document.createElement('em');
+    name.textContent=entry.canonical||entry.title;
+    description.textContent=entry.title.replace(/^TERRA-[^ –]+\s*[–-]\s*/i,'')+' · '+entry.members.length+' '+(entry.members.length===1?'personaggio':'personaggi');
+    code.textContent=entry.canonical||'Universo non numerato';
+    info.append(name,description);button.append(info,code);
+    button.addEventListener('click',()=>{
+      homeEarthSearch.value='';homeEarthResults.hidden=true;homeEarthSearch.setAttribute('aria-expanded','false');openUniverse(entry.key);
+    });
+    homeEarthResults.append(button);
+  });
+  homeEarthResults.hidden=false;homeEarthSearch.setAttribute('aria-expanded','true');
+}
+homeEarthSearch?.addEventListener('input',renderHomeEarthResults);
+homeEarthSearch?.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){homeEarthResults.hidden=true;homeEarthSearch.setAttribute('aria-expanded','false');}
+  if(event.key==='Enter'&&!homeEarthResults.hidden){const first=homeEarthResults.querySelector('button');if(first){event.preventDefault();first.click();}}
+});
+document.addEventListener('click',event=>{
+  if(!event.target.closest('.home-global-search')){homeGlobalResults.hidden=true;homeGlobalSearch?.setAttribute('aria-expanded','false');}
+  if(!event.target.closest('.home-earth-search')){homeEarthResults.hidden=true;homeEarthSearch?.setAttribute('aria-expanded','false');}
+});
 homeGlobalSearch?.addEventListener('input',renderHomeGlobalResults);
 homeGlobalSearch?.addEventListener('keydown',event=>{
   if(event.key==='Escape'){homeGlobalResults.hidden=true;homeGlobalSearch.setAttribute('aria-expanded','false');}
