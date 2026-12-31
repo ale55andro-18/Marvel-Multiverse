@@ -42,10 +42,14 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 @media(max-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.cardbody{padding:8px}.card h3{font-size:14px;line-height:1.25}.card .meta{font-size:11px}.card .tag{font-size:9px;padding:2px 4px;margin:5px 3px 0 0}.card .actions{flex-direction:column;gap:5px}.portrait{aspect-ratio:3/4}.detail-hero{grid-template-columns:1fr 1.2fr;gap:12px;padding:14px}.detail-hero img{max-height:260px}.detail-section{padding:0 14px 15px}}
 @media(max-width:700px){header{position:static}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.portrait{aspect-ratio:2/3}}
 
-/* DIMENSIONI UNIFORMI DELLE IMMAGINI PERSONAGGIO: catalogo, anteprime e schede */
-.grid .portrait,.featured-grid .portrait{max-height:170px}
-.grid .portrait img,.featured-grid .portrait img{width:100%;height:100%;object-fit:cover}
-#detailContent .detail-hero img{width:100%;max-height:190px!important;object-fit:contain}
+/* DIMENSIONI ANTEPRIME PROTAGONISTI: il catalogo normale mantiene le sue schede originali */
+.featured-grid .portrait{max-height:180px}
+.featured-grid .portrait img{width:100%;height:100%;object-fit:cover}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));align-items:start}
+#grid>.card{display:block;width:auto;min-width:0}
+#grid>.card>.portrait{display:flex;width:100%;height:auto;max-height:none;aspect-ratio:3/4}
+#grid>.card>.portrait img{display:block;width:100%;height:100%;object-fit:cover}
+#detailContent .detail-hero img{width:100%;max-height:260px;object-fit:contain}
 /* TEMA CHIARO */
 
 /* HOME MULTIVERSO */
