@@ -554,7 +554,8 @@ function renderHomeEarthResults(){
       const members=characters.filter(character=>definition.match(character));
       const title=definition.title||key;
       const canonical=(title.match(/^(TERRA-[^ –]+)/i)||[])[1]||members[0]?.earth||'';
-      const searchable=normalizeSearchText([title,canonical,...members.map(c=>c.earth||'')].join(' '));
+      const aliases=key==='tva'?['TV','T.V.','TVA','Time Variance Authority','Autorità della Variazione Temporale']:key==='void'?['Il Vuoto','Vuoto','Void','The Void','Fine del tempo']:[];
+      const searchable=normalizeSearchText([title,canonical,...aliases,...members.map(c=>c.earth||'')].join(' '));
       const matches=numberQuery
         ? (searchable.includes(query)||searchable.includes(numberQuery))
         : (query==='terra'||query==='earth')
