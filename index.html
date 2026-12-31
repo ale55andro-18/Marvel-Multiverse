@@ -554,12 +554,12 @@ function renderHomeEarthResults(){
       const members=characters.filter(character=>definition.match(character));
       const title=definition.title||key;
       const canonical=(title.match(/^(TERRA-[^ –]+)/i)||[])[1]||members[0]?.earth||'';
-      const aliases=key==='tva'?['TV','T.V.','TVA','Time Variance Authority','Autorità della Variazione Temporale']:key==='void'?['Il Vuoto','Vuoto','Void','The Void','Fine del tempo']:key==='spiderPlant'?['TERRA Spider Plant','Terra-Spider-Plant','Spider Plant','Spider-Plant','Spider Plant Man','Spider-Plant Man','Comic Relief','Red Nose Day']:[];
+      const aliases=key==='mcu'?['MCU','UCM','Marvel Cinematic Universe','Universo Cinematografico Marvel','Marvel Studios','Earth 199999','Terra 199999']:key==='agents'?['Agents of SHIELD','Agents of S.H.I.E.L.D.','Marvel Television']:key==='tva'?['TV','T.V.','TVA','Time Variance Authority','Autorità della Variazione Temporale']:key==='void'?['Il Vuoto','Vuoto','Void','The Void','Fine del tempo']:key==='spiderPlant'?['TERRA Spider Plant','Terra-Spider-Plant','Spider Plant','Spider-Plant','Spider Plant Man','Spider-Plant Man','Comic Relief','Red Nose Day']:[];
       const searchable=normalizeSearchText([title,canonical,...aliases,...members.map(c=>c.earth||'')].join(' '));
       const matches=numberQuery
         ? (searchable.includes(query)||searchable.includes(numberQuery))
         : (query==='terra'||query==='earth')
-          ? /^(terra|earth)[-\\s]/i.test(canonical)
+          ? /^(terra|earth)[-\s]/i.test(canonical)
           : searchable.includes(query);
       return {key,title,canonical,members,matches};
     })
