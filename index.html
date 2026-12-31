@@ -215,6 +215,10 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 <button class="universe-tile" data-universe="earthTRN064"><strong>TERRA-TRN064</strong><span>X-Men: Destiny (2011) · designazione TRN</span></button>
 <button class="universe-tile" data-universe="earthTRN912"><strong>TERRA-TRN912</strong><span>Guardians of the Galaxy (2021) · designazione TRN</span></button>
 </div></div>
+<div class="other-earth-group"><h3>Serie animate · What If...?</h3><div class="other-earth-grid">
+<button class="universe-tile" data-universe="earthTRN1493"><strong>TERRA-TRN1493</strong><span>What If...? S3E3 · Red Guardian e Winter Soldier (designazione non ufficiale)</span></button>
+<button class="universe-tile" data-universe="earth72124"><strong>TERRA-72124</strong><span>What If...? · Thor figlio unico / Party Thor</span></button>
+</div></div>
 <div class="other-earth-group"><h3>Universi dei fumetti</h3><div class="other-earth-grid">
 <button class="universe-tile" data-universe="earth616"><strong>TERRA-616</strong><span>Universo principale Marvel</span></button>
 <button class="universe-tile" data-universe="earth1610"><strong>TERRA-1610</strong><span>Universo Ultimate</span></button>
@@ -453,6 +457,8 @@ const universeDefinitions = {
   earth38264:{title:'TERRA-38264 – Marvel’s Avengers (2020)',match:c=>/^terra-38264$/i.test((c.earth||'').trim())},
   marvelCapcom:{title:'TERRA-30847 – Marvel vs. Capcom',match:c=>/^terra-30847$/i.test((c.earth||'').trim())},
   deadpoolGame:{title:'TERRA-13625 – Deadpool (videogioco 2013)',match:c=>/^terra-13625$/i.test((c.earth||'').trim())},
+  earthTRN1493:{title:'TERRA-TRN1493 – What If...? S3E3: Red Guardian e Winter Soldier (designazione non ufficiale)',match:c=>/^terra-trn1493$/i.test((c.earth||'').trim())},
+  earth72124:{title:'TERRA-72124 – What If...? S1E7 / S3E4: Thor figlio unico e Howard e Darcy',match:c=>/^terra-72124$/i.test((c.earth||'').trim())},
   whatif:{title:'WHAT IF...? – Universo animato delle realtà alternative',match:c=>/what\s*if/i.test([c.earth,c.publisher,c.notes,c.universe,c.media,c.name].filter(Boolean).join(' '))},
   earth51778:{title:'TERRA-51778 – Spider-Man giapponese (Toei, 1978–1979)',match:c=>/^terra-51778$/i.test((c.earth||'').trim())||/takuya yamashiro|spider-man \(toei, 1978/i.test([c.name,c.identity,c.universe].join(' '))},
   spiderPlant:{title:'Terra-Spider-Plant – Spider-Plant Man (Comic Relief 2005)',match:c=>/^terra[-\s]*spider-plant$/i.test((c.earth||'').trim())},
