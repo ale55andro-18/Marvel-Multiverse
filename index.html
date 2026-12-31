@@ -384,6 +384,7 @@ async function fetchCharacters() {
     if (insertError) { $('storageStatus').textContent='Database collegato; inizializzazione non riuscita'; notify('Database raggiunto, ma non ho potuto importare i personaggi iniziali: '+insertError.message); characters=[]; }
     else { characters=(inserted||[]).map(fromDb); $('storageStatus').textContent='Dati sincronizzati con Supabase'; notify('Database inizializzato con i personaggi di partenza.'); }
   } else { characters=(data||[]).map(fromDb); $('storageStatus').textContent='Dati sincronizzati con Supabase'; }
+  ensureUnmappedUniverseEntries();
   render();
 }
 
@@ -466,6 +467,35 @@ const universeDefinitions = {
   fortniteClassic:{title:'FORTNITE – Realtà Zero',match:c=>/^Fortnite – Personaggi originali$/i.test((c.publisher||'').trim())||/^Reality Zero – Fortnite$/i.test((c.earth||'').trim())},
   other:{title:'ALTRE TERRE – Altri universi Marvel',match:c=>!Object.entries(universeDefinitions).filter(([key])=>key!=='other').some(([,d])=>d.match(c))}
 };
+
+function ensureUnmappedUniverseEntries(){
+  const known=Object.entries(universeDefinitions).filter(([key])=>key!=='other'&&key!=='whatif');
+  const isWhatIf=c=>/what\\s*if/i.test([c.earth,c.publisher,c.notes,c.universe,c.media].filter(Boolean).join(' '));
+  const pending=characters.filter(c=>!isWhatIf(c)&&!known.some(([,d])=>d.match(c)));
+  const groups=new Map();
+  for(const c of pending){const label=(c.publisher||c.universe||'Realtà non specificata').trim();if(!groups.has(label))groups.set(label,[]);groups.get(label).push(c);}
+  const nav=[...document.querySelectorAll('.header-nav details')].find(d=>d.querySelector('summary')?.textContent.includes('Altre Terre'));
+  const navMenu=nav?.querySelector('.nav-submenu'),page=$('otherEarthsView');if(!navMenu||!page)return;
+  navMenu.querySelectorAll('[data-auto-universe]').forEach(n=>n.remove());page.querySelectorAll('[data-auto-universe-group]').forEach(n=>n.remove());
+  const categoryFor=media=>media==='Film'||media==='Serie TV'?'Universi cinematografici e televisivi':media==='Videogiochi'?'Universi videoludici':media==='Fumetti'?'Universi dei fumetti':'Altre realtà e crossover';
+  const entries=[...groups.entries()].map(([label,members])=>{
+    let hash=0;for(let i=0;i<label.length;i++)hash=(hash*31+label.toLocaleLowerCase('it').charCodeAt(i))>>>0;
+    const key='dbUniverse_'+hash.toString(36);universeDefinitions[key]={title:label,match:c=>!isWhatIf(c)&&(c.publisher||c.universe||'').trim()===label};
+    const counts={};members.forEach(c=>counts[c.media||'Multimedia']=(counts[c.media||'Multimedia']||0)+1);
+    const media=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0]?.[0]||'Multimedia';
+    const earths=[...new Set(members.map(c=>(c.earth||'').trim()).filter(Boolean))];
+    return {key,label,members,category:categoryFor(media),earthLabel:earths.length===1?earths[0]:'Identificativo non univoco/non specificato'};
+  }).sort((a,b)=>a.label.localeCompare(b.label,'it',{sensitivity:'base'}));
+  const navGroups=new Map(),pageGroups=new Map();
+  for(const entry of entries){
+    if(!navGroups.has(entry.category)){const heading=document.createElement('div');heading.className='nav-group';heading.textContent=entry.category;heading.dataset.autoUniverse='1';navMenu.append(heading);navGroups.set(entry.category,heading);}
+    const navButton=document.createElement('button');navButton.type='button';navButton.dataset.universe=entry.key;navButton.dataset.autoUniverse='1';navButton.textContent=entry.earthLabel+' · '+entry.label;navGroups.get(entry.category).after(navButton);
+    if(!pageGroups.has(entry.category)){const group=document.createElement('div');group.className='other-earth-group';group.dataset.autoUniverseGroup=entry.category;const h=document.createElement('h3');h.textContent=entry.category;const grid=document.createElement('div');grid.className='other-earth-grid';group.append(h,grid);page.append(group);pageGroups.set(entry.category,grid);}
+    const tile=document.createElement('button');tile.type='button';tile.className='universe-tile';tile.dataset.universe=entry.key;tile.dataset.autoUniverse='1';
+    const strong=document.createElement('strong');strong.textContent=entry.earthLabel;const span=document.createElement('span');span.textContent=entry.label+' · '+entry.members.length+' personaggi';tile.append(strong,span);pageGroups.get(entry.category).append(tile);
+  }
+}
+
 function applyView(key,scroll=true){
   activeUniverse=universeDefinitions[key]?key:'';
   activeEarth='';
