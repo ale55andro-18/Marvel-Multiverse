@@ -6,9 +6,18 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
+concurrency:
+  group: marvel-multiverse-android-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
+    name: Build debug APK
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - name: Scarica repository
@@ -27,8 +36,8 @@ jobs:
 
       - name: Installa Capacitor
         run: |
-          npm install @capacitor/core@7 @capacitor/android@7 @capacitor/ios@7 @capacitor/camera@7 esbuild
-          npm install --save-dev @capacitor/cli@7
+          npm install --no-audit --no-fund @capacitor/core@7 @capacitor/android@7 @capacitor/ios@7 @capacitor/camera@7 esbuild
+          npm install --no-audit --no-fund --save-dev @capacitor/cli@7
 
       - name: Compila selettore foto nativo
         run: npm run build:camera
@@ -39,14 +48,22 @@ jobs:
       - name: Crea progetto Android
         run: npx cap add android
 
-      - name: Sincronizza progetto
+      - name: Sincronizza progetto Android
         run: npx cap sync android
 
       - name: Compila APK
-        run: cd android && ./gradlew assembleDebug
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Verifica APK
+        run: |
+          test -s android/app/build/outputs/apk/debug/app-debug.apk
+          sha256sum android/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Salva APK
         uses: actions/upload-artifact@v4
         with:
           name: Marvel-Multiverse-Android
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 90
