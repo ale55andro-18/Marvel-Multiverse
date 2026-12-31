@@ -632,11 +632,62 @@ function render() {
   const universeCharacters=characters.filter(c=>!universeMatch||universeMatch(c));
   const earths=[...new Set(universeCharacters.map(c=>c.earth).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
   $('earthCount').textContent=earths.length; $('count').textContent=universeCharacters.length;
-  const featuredNames=activeUniverse==='sonySpider'
-    ? ['Venom / Eddie Brock','Dr. Teddy Payne','Kraven','Michael Morbius','Madame Web / Cassandra Webb','Spider-Woman / Julia Cornwall']
-    : activeUniverse==='tva'
-      ? ['Mobius M. Mobius','Ouroboros (OB)','Hunter B-15','Ravonna Renslayer','He Who Remains','Miss Minutes']
-      : [];
+  const curatedFeatured={
+    sonySpider:['Venom / Eddie Brock','Dr. Teddy Payne','Kraven','Michael Morbius','Madame Web / Cassandra Webb','Spider-Woman / Julia Cornwall'],
+    tva:['Mobius M. Mobius','Ouroboros (OB)','Hunter B-15','Ravonna Renslayer','He Who Remains','Miss Minutes'],
+    mcu:['Iron Man','Captain America / Steve Rogers','Thor','Hulk / Bruce Banner','Black Widow','Thanos'],
+    agents:['Daisy Johnson','Phil Coulson','Melinda May','Leo Fitz','Jemma Simmons','Grant Ward'],
+    raimi:['Spider-Man','Green Goblin','Doctor Octopus','Mary Jane Watson','Sandman','Venom'],
+    garfield:['Spider-Man','Gwen Stacy','Green Goblin','Lizard','Electro','Rhino'],
+    fox:['Wolverine','Professor X','Magneto','Jean Grey','Mystique','Cyclops'],
+    earth1048:['Spider-Man','Spider-Man / Miles Morales','Mary Jane Watson','Aunt May','Doctor Octopus','Norman Osborn'],
+    earth828:['Sue Storm','Ben Grimm','Johnny Storm','Franklin Richards','Galactus','Shalla-Bal'],
+    earth838:['Wanda Maximoff','Reed Richards','Charles Xavier','Stephen Strange','Peggy Carter','Blackagar Boltagon'],
+    ff2005:['Mister Fantastic','Invisible Woman','Human Torch','The Thing','Doctor Doom'],
+    ff2015:['Mister Fantastic','Invisible Woman','Human Torch','The Thing','Doctor Doom'],
+    earth17315:['Wolverine / Logan','X-23 / Laura','Charles Xavier','Caliban','Donald Pierce','X-24'],
+    earth616:['Spider-Man','Wolverine','Daredevil','Deadpool','Venom','Doctor Octopus'],
+    earthTRN1444:['Spider-Man','Luna Snow','Magneto','Hela','Loki','Doctor Strange'],
+    earthTRN1445:['Doom 2099','Doctor Doom','Spider-Man','Magneto','Hela','Loki'],
+    earthTRN1446:['Scarlet Witch','Magneto','Luna Snow','Spider-Man','Doctor Strange','Hela'],
+    earthTRN1515:['Black Panther','Shuri','Storm','Namor','Magneto','Doctor Doom'],
+    marvelCapcom:['Spider-Man','Captain America','Iron Man','Wolverine','Hulk','Doctor Doom'],
+    deadpoolGame:['Deadpool','Cable','Domino','Mister Sinister','Psylocke','Wolverine'],
+    earth13625:['Deadpool','Cable','Domino','Death','Mister Sinister','Wolverine'],
+    earth17315:['Wolverine / Logan','X-23 / Laura','Charles Xavier','Caliban','Donald Pierce','X-24'],
+    earth96283:['Spider-Man','Green Goblin','Doctor Octopus','Mary Jane Watson','Sandman','Venom'],
+    earth120703:['Spider-Man','Gwen Stacy','Green Goblin','Lizard','Electro','Rhino'],
+    earth13122:['Spider-Man','Iron Man','Captain America','Wolverine','Doctor Strange','Doctor Doom'],
+    earth38264:['Captain America','Iron Man','Thor','Hulk','Black Widow','Taskmaster'],
+    earth928:['Spider-Man 2099 / Miguel O’Hara'],
+    earth90214:['Spider-Man Noir'],
+    earth65:['Spider-Gwen'],
+    earth1610:['Miles Morales','Spider-Man'],
+    earth17315:['Wolverine / Logan','X-23 / Laura','Charles Xavier','Caliban','Donald Pierce','X-24'],
+    earth10005:['Wolverine','Professor X','Magneto','Jean Grey','Mystique','Cyclops'],
+    earth17315:['Wolverine / Logan','X-23 / Laura','Charles Xavier','Caliban','Donald Pierce','X-24'],
+    earthTRN1444:['Spider-Man','Luna Snow','Magneto','Hela','Loki','Doctor Strange'],
+    earthTRN1445:['Doom 2099','Doctor Doom','Spider-Man','Magneto','Hela','Loki'],
+    earthTRN1446:['Scarlet Witch','Magneto','Luna Snow','Spider-Man','Doctor Strange','Hela'],
+    earthTRN1515:['Black Panther','Shuri','Storm','Namor','Magneto','Doctor Doom'],
+    earth1048:['Spider-Man','Spider-Man / Miles Morales','Mary Jane Watson','Aunt May','Doctor Octopus','Norman Osborn'],
+    earth17315:['Wolverine / Logan','X-23 / Laura','Charles Xavier','Caliban','Donald Pierce','X-24'],
+    earth616:['Spider-Man','Wolverine','Daredevil','Deadpool','Venom','Doctor Octopus'],
+    earth838:['Wanda Maximoff','Reed Richards','Charles Xavier','Stephen Strange','Peggy Carter','Blackagar Boltagon'],
+    earth828:['Sue Storm','Ben Grimm','Johnny Storm','Franklin Richards','Galactus','Shalla-Bal'],
+    earth17315:['Wolverine / Logan','X-23 / Laura','Charles Xavier','Caliban','Donald Pierce','X-24'],
+    earth10005:['Wolverine','Professor X','Magneto','Jean Grey','Mystique','Cyclops'],
+    earthTRN1444:['Spider-Man','Luna Snow','Magneto','Hela','Loki','Doctor Strange'],
+    earthTRN1445:['Doom 2099','Doctor Doom','Spider-Man','Magneto','Hela','Loki'],
+    earthTRN1446:['Scarlet Witch','Magneto','Luna Snow','Spider-Man','Doctor Strange','Hela'],
+    earthTRN1515:['Black Panther','Shuri','Storm','Namor','Magneto','Doctor Doom'],
+    earth13625:['Deadpool','Cable','Domino','Mister Sinister','Psylocke','Wolverine'],
+    earth17315:['Wolverine / Logan','X-23 / Laura','Charles Xavier','Caliban','Donald Pierce','X-24'],
+    earth38264:['Captain America','Iron Man','Thor','Hulk','Black Widow','Taskmaster'],
+    earth13122:['Spider-Man','Iron Man','Captain America','Wolverine','Doctor Strange','Doctor Doom'],
+    earth616:['Spider-Man','Wolverine','Daredevil','Deadpool','Venom','Doctor Octopus']
+  };
+  const featuredNames=curatedFeatured[activeUniverse]||[];
   const featuredCharacters=featuredNames.length
     ? featuredNames.map(name=>universeCharacters.find(c=>c.name===name)).filter(Boolean)
     : [...universeCharacters].map(c=>({c,score:(/eroe|eroina|antieroe/i.test(c.type||'')?8:/villain|antagonista/i.test(c.type||'')?6:0)+(c.image?2:0)+(c.biography?2:0)+(c.appearances?1:0)+((c.teams||'').trim()&&!/nessun gruppo|nessuna squadra/i.test(c.teams)?1:0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.c.name.localeCompare(b.c.name,'it',{sensitivity:'base'})).slice(0,6).map(x=>x.c);
