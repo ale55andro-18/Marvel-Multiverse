@@ -432,7 +432,7 @@ const universeDefinitions = {
   deadpoolGame:{title:'TERRA-13625 – Deadpool (videogioco 2013)',match:c=>/^terra-13625$/i.test((c.earth||'').trim())},
   whatif:{title:'WHAT IF...? – Universo animato delle realtà alternative',match:c=>/what\s*if/i.test([c.earth,c.publisher,c.notes,c.universe,c.media,c.name].filter(Boolean).join(' '))},
   earth51778:{title:'TERRA-51778 – Spider-Man giapponese (Toei, 1978–1979)',match:c=>/^terra-51778$/i.test((c.earth||'').trim())||/takuya yamashiro|spider-man \(toei, 1978/i.test([c.name,c.identity,c.universe].join(' '))},
-  spiderPlant:{title:'TERRA-Spider-Plant – Spider-Plant Man (Comic Relief 2005)',match:c=>/^terra\s*spider-plant$/i.test((c.earth||'').trim())},
+  spiderPlant:{title:'TERRA-Spider-Plant – Spider-Plant Man (Comic Relief 2005)',match:c=>/^terra[-\s]*spider-plant$/i.test((c.earth||'').trim())},
   fortnite:{title:'FORTNITE – Marvel crossover',match:c=>/^Fortnite – Marvel crossover$/i.test((c.publisher||'').trim())||/^Reality Zero – Fortnite \(Marvel crossover\)$/i.test((c.earth||'').trim())},
   fortniteClassic:{title:'FORTNITE – Realtà Zero',match:c=>/^Fortnite – Personaggi originali$/i.test((c.publisher||'').trim())||/^Reality Zero – Fortnite$/i.test((c.earth||'').trim())},
   other:{title:'ALTRE TERRE – Altri universi Marvel',match:c=>!Object.entries(universeDefinitions).filter(([key])=>key!=='other').some(([,d])=>d.match(c))}
