@@ -227,7 +227,9 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 <button class="universe-tile" data-universe="fortniteClassic"><strong>REALTÀ ZERO</strong><span>Fortnite · personaggi originali</span></button><button class="universe-tile" data-universe="tmntDaredevil"><strong>TMNT · OMAGGIO A DAREDEVIL</strong><span>Collegamento d’origine non ufficiale · nessuna Terra Marvel condivisa</span></button><button class="universe-tile" data-universe="newAvengersTransformers"><strong>NEW AVENGERS / TRANSFORMERS</strong><span>Miniserie crossover ufficiale Marvel/IDW (2007) · non numerata</span></button><button class="universe-tile" data-universe="simpsonsMarvel"><strong>THE SIMPSONS / LOKI</strong><span>Corto ufficiale Disney+ / Marvel (2021) · crossover non numerato</span></button><button class="universe-tile" data-universe="attackOnAvengers"><strong>ATTACK ON AVENGERS</strong><span>Speciale Marvel / Attack on Titan · 2014/2015 · non numerato</span></button><button class="universe-tile" data-universe="godzillaMarvel"><strong>GODZILLA VS. MARVEL</strong><span>One-shot e miniserie ufficiali Marvel / Toho (2025) · non numerato</span></button>
 </div></div>
 <div class="other-earth-group"><h3>Crossover DC</h3><div class="other-earth-grid">
-<button class="universe-tile" data-universe="earth7642"><strong>TERRA-7642</strong><span>Crossover Earth · DC/Marvel, Archie e altri crossover editoriali</span></button>
+<button class="universe-tile" data-universe="earth7642"><strong>TERRA-7642</strong><span>Crossover Earth · continuità condivisa DC/Marvel e altri crossover editoriali</span></button>
+<button class="universe-tile" data-universe="dcMarvel1996"><strong>DC VS. MARVEL (1996)</strong><span>Marvel vs. DC · miniserie crossover ufficiale</span></button>
+<button class="universe-tile" data-universe="amalgam"><strong>AMALGAM COMICS</strong><span>Universo ibrido Marvel/DC · Terra-9602</span></button>
 </div></div>
 </section>
 <section class="catalog-view" id="catalogView" hidden>
@@ -432,6 +434,8 @@ const universeDefinitions = {
   earth91274:{title:'TERRA-91274 – Transformers Marvel G1 (fumetti USA)',match:c=>/^terra-91274$/i.test((c.earth||'').trim())},
   earth120185:{title:'TERRA-120185 – Transformers Marvel UK / Action Force',match:c=>/^terra-120185$/i.test((c.earth||'').trim())},
   earth7642:{title:'TERRA-7642 – Crossover Earth (DC/Marvel, Image/Top Cow, Archie e altri crossover)',match:c=>/^terra-7642$/i.test((c.earth||'').trim())},
+  dcMarvel1996:{title:'DC vs. Marvel / Marvel vs. DC (1996)',match:c=>/dc vs\. marvel|marvel vs\. dc/i.test([c.name,c.universe].join(' '))},
+  amalgam:{title:'Amalgam Comics – Terra-9602 (crossover Marvel/DC)',match:c=>/amalgam/i.test([c.name,c.universe].join(' '))},
   tmntDaredevil:{title:'TMNT – omaggio d’origine a Daredevil (non crossover Marvel)',match:c=>/teenage mutant ninja turtles|tmnt mirage/i.test([c.name,c.publisher,c.notes,c.universe].join(' '))},
   newAvengersTransformers:{title:'New Avengers / Transformers (2007) – crossover Marvel/IDW, non numerato',match:c=>/new avengers\s*\/\s*transformers/i.test([c.publisher,c.universe,c.name].join(' '))},
   simpsonsMarvel:{title:'The Simpsons / Loki – The Good, the Bart and the Loki (2021)',match:c=>/the good, the bart and the loki/i.test([c.publisher,c.universe,c.name].join(' '))},
