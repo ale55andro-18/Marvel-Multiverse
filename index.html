@@ -634,7 +634,9 @@ function render() {
   $('earthCount').textContent=earths.length; $('count').textContent=universeCharacters.length;
   const featuredNames=activeUniverse==='sonySpider'
     ? ['Venom / Eddie Brock','Dr. Teddy Payne','Kraven','Michael Morbius','Madame Web / Cassandra Webb','Spider-Woman / Julia Cornwall']
-    : [];
+    : activeUniverse==='tva'
+      ? ['Mobius M. Mobius','Ouroboros (OB)','Hunter B-15','Ravonna Renslayer','He Who Remains','Miss Minutes']
+      : [];
   const featuredCharacters=featuredNames.length
     ? featuredNames.map(name=>universeCharacters.find(c=>c.name===name)).filter(Boolean)
     : [...universeCharacters].map(c=>({c,score:(/eroe|eroina|antieroe/i.test(c.type||'')?8:/villain|antagonista/i.test(c.type||'')?6:0)+(c.image?2:0)+(c.biography?2:0)+(c.appearances?1:0)+((c.teams||'').trim()&&!/nessun gruppo|nessuna squadra/i.test(c.teams)?1:0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.c.name.localeCompare(b.c.name,'it',{sensitivity:'base'})).slice(0,6).map(x=>x.c);
