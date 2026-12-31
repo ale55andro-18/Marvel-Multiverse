@@ -11,7 +11,7 @@
 <title>Marvel Multiverse | Database personale</title>
 <style>
 :root{--bg:#090b10;--panel:#131722;--panel2:#1a2030;--line:#2b3345;--red:#e62429;--text:#f4f5f7;--muted:#a8b0c0;--gold:#e7b95b}
-*{box-sizing:border-box}
+*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}
 body{margin:0;background:radial-gradient(ellipse at top,#1b2030 0,#090b10 55%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
 header{padding:30px max(20px,calc((100% - 1200px)/2)) 22px;border-bottom:1px solid var(--line);background:#090b10dd;position:relative;z-index:5;backdrop-filter:blur(14px)}
 .brand{display:flex;align-items:center;gap:14px;cursor:pointer;color:inherit;text-decoration:none;position:relative;z-index:100001;pointer-events:auto;user-select:none;-webkit-tap-highlight-color:transparent}.logo{background:var(--red);font-weight:1000;font-style:italic;padding:5px 10px;letter-spacing:-1px;font-size:23px;transform:skew(-7deg)}
@@ -40,7 +40,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 .alternate-form-row{display:grid;grid-template-columns:1fr 1.4fr auto;gap:7px;margin:8px 0}.alternate-form-row input{min-width:0}.alternate-form-row button{padding:8px 10px}@media(max-width:520px){.alternate-form-row{grid-template-columns:1fr 1fr}.alternate-form-row button{grid-column:1/-1}}
 .detail-dialog{width:min(820px,calc(100% - 24px));max-height:90vh;overflow:auto}.detail-hero{display:grid;grid-template-columns:minmax(150px,280px) 1fr;gap:20px;padding:20px}.detail-hero img{display:block;width:100%;height:100%;max-height:260px;aspect-ratio:2/3;object-fit:cover;object-position:center center;border-radius:12px}.detail-photo-wrap{min-width:0}.image-switcher{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.image-switcher button{flex:1;font-size:12px;padding:8px 9px;min-width:0}.detail-copy h2{font-size:clamp(24px,5vw,36px);margin:0 0 8px}.detail-section{padding:0 20px 18px}.detail-section h3{margin:0 0 6px;color:var(--gold);font-size:16px}.detail-section p{white-space:pre-wrap;margin:0;color:var(--text)}.detail-empty{color:var(--muted);font-style:italic}.card{cursor:pointer}.card .actions{cursor:default}
 @media(max-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.cardbody{padding:8px}.card h3{font-size:14px;line-height:1.25}.card .meta{font-size:11px}.card .tag{font-size:9px;padding:2px 4px;margin:5px 3px 0 0}.card .actions{flex-direction:column;gap:5px}.portrait{aspect-ratio:3/4}.detail-hero{grid-template-columns:1fr 1.2fr;gap:12px;padding:14px}.detail-hero img{max-height:260px}.detail-section{padding:0 14px 15px}}
-@media(max-width:700px){.nav-submenu{position:fixed;top:auto;left:12px;right:12px;width:auto;max-width:none;transform:none}.header-nav details[open] .nav-submenu{top:var(--nav-menu-top,auto)}header{position:static}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.portrait{aspect-ratio:2/3}}
+@media(max-width:700px){.nav-submenu{position:absolute;top:calc(100% + 8px);bottom:auto;left:0;right:auto;width:min(340px,calc(100vw - 24px));max-width:calc(100vw - 24px);transform:none}header{position:static}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.portrait{aspect-ratio:2/3}}
 
 /* DIMENSIONI ANTEPRIME PROTAGONISTI: il catalogo normale mantiene le sue schede originali */
 .featured-grid .portrait{max-height:180px}
