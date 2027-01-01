@@ -60,7 +60,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 /* HOME MULTIVERSO */
 .site-header{position:relative;isolation:isolate;z-index:99999;padding:16px max(20px,calc((100% - 1200px)/2));}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.header-menu{position:relative;z-index:100020;flex:0 0 auto;order:3}.header-menu>summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);font-size:25px;line-height:1;cursor:pointer}.header-menu>summary::-webkit-details-marker{display:none}.header-menu[open]>summary{border-color:var(--red)}.header-menu-panel{position:absolute;top:calc(100% + 9px);right:0;left:auto;width:min(270px,calc(100vw - 28px));max-width:calc(100vw - 28px);box-sizing:border-box;padding:9px;display:grid;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:0 16px 40px #000b;z-index:100021}.header-menu-panel button{width:100%;text-align:left;font-size:14px;padding:10px 12px}.header-search-tools{order:2;display:flex;gap:8px;align-items:center;flex:1;justify-content:flex-end;min-width:260px;max-width:620px}.header-search-field{position:relative;flex:1;min-width:0}.header-search-field input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font-size:13px}.header-search-field .home-global-results{z-index:100100;left:0;right:0;width:100%;min-width:0;max-width:100%;box-sizing:border-box}.header-nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.header-menu{position:relative;z-index:100020;flex:0 0 auto;order:3}.header-menu>summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);font-size:25px;line-height:1;cursor:pointer}.header-menu>summary::-webkit-details-marker{display:none}.header-menu[open]>summary{border-color:var(--red)}.header-menu-panel{position:absolute;top:calc(100% + 9px);left:0;right:auto;width:min(270px,calc(100vw - 24px));max-width:calc(100vw - 24px);box-sizing:border-box;padding:9px;display:grid;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:0 16px 40px #000b;z-index:100021}.header-menu-panel button{width:100%;text-align:left;font-size:14px;padding:10px 12px}.header-search-tools{order:2;display:flex;gap:8px;align-items:center;flex:1;justify-content:flex-end;min-width:260px;max-width:620px}.header-search-field{position:relative;flex:1;min-width:0}.header-search-field input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font-size:13px}.header-search-field .home-global-results{z-index:100100;left:0;right:0;width:100%;min-width:0;max-width:100%;box-sizing:border-box}.header-nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .header-nav button{background:transparent;border:1px solid transparent;color:var(--muted);padding:8px 11px;font-size:13px}
 .header-nav button:hover,.header-nav button:focus-visible{color:var(--text);border-color:var(--line);background:var(--panel2)}
 .header-nav .nav-home{color:var(--text)}
@@ -1169,6 +1169,19 @@ async function initialize() {
   restoreHistoryView();renderHomeTools();
   db.auth.onAuthStateChange((_event,sessionNow)=>{currentUser=sessionNow?.user||null;isAdmin=currentUser?.id===ADMIN_UID;updateAuthUI();});
 }
+function positionHeaderMenuPanel(){
+  const details=document.querySelector('.header-menu');
+  const panel=details?.querySelector(':scope > .header-menu-panel');
+  if(!details||!panel||!details.open)return;
+  const rect=details.getBoundingClientRect();
+  const width=Math.min(270,window.innerWidth-24);
+  const left=Math.max(12-rect.left,Math.min(0,window.innerWidth-width-12-rect.left));
+  panel.style.left=left+'px';
+  panel.style.right='auto';
+  panel.style.width=width+'px';
+}
+document.querySelector('.header-menu')?.addEventListener('toggle',()=>{const panel=document.querySelector('.header-menu-panel');if(document.querySelector('.header-menu')?.open){requestAnimationFrame(positionHeaderMenuPanel);}else if(panel){panel.style.left='';panel.style.width='';}});
+window.addEventListener('resize',positionHeaderMenuPanel);
 function positionOpenNavMenus(){
   document.querySelectorAll('.header-nav details').forEach(details=>{
     const menu=details.querySelector(':scope > .nav-submenu');
