@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Marvel Multiverse | Database personale</title>
 <style>
-.home-tools{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.home-tool,.compare-tool,.quality-tool{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin-top:18px}.home-tool h3,.compare-tool h3,.quality-tool h3{margin:0 0 10px}.recent-list{display:flex;flex-wrap:wrap;gap:8px}.recent-list button{background:var(--panel2);border:1px solid var(--line);text-align:left}.earth-index-toolbar,.compare-controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(180px,1fr) auto;gap:10px;margin:16px 0}.earth-index-group{margin:20px 0}.earth-index-group h3{font-size:17px;border-bottom:1px solid var(--line);padding-bottom:8px}.earth-index-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.earth-index-item{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--panel);border:1px solid var(--line);min-width:0}.earth-index-item small{color:var(--muted);font-weight:400}.favorite-toggle{background:#293145!important;min-width:38px}.favorite-toggle.is-favorite{color:#ffd36b!important}.variant-links{display:flex;flex-wrap:wrap;gap:8px}.variant-links button{background:var(--panel2);border:1px solid var(--line)}.compare-table{width:100%;border-collapse:collapse;margin-top:12px}.compare-table th,.compare-table td{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.quality-stats{display:flex;flex-wrap:wrap;gap:10px}.quality-stats span{padding:8px 10px;border:1px solid var(--line);border-radius:9px;color:var(--muted)}@media(max-width:760px){.home-tools{grid-template-columns:1fr}.earth-index-toolbar,.compare-controls{grid-template-columns:1fr}.earth-index-grid{grid-template-columns:1fr 1fr}}@media(max-width:420px){.earth-index-grid{grid-template-columns:1fr}}
+.home-tools{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.home-tool,.compare-tool,.quality-tool{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin-top:18px}.home-tool h3,.compare-tool h3,.quality-tool h3{margin:0 0 10px}.recent-list{display:flex;flex-wrap:wrap;gap:8px}.recent-list button{background:var(--panel2);border:1px solid var(--line);text-align:left}.earth-index-toolbar,.compare-controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(180px,1fr) auto;gap:10px;margin:16px 0}.earth-index-group{margin:20px 0}.earth-index-group h3{font-size:17px;border-bottom:1px solid var(--line);padding-bottom:8px}.earth-index-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.earth-index-item{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--panel);border:1px solid var(--line);min-width:0}.all-variants-button{margin-top:12px}.character-variants-view>input{width:100%;margin:12px 0}.variant-page-actions{display:flex;flex-wrap:wrap;gap:8px}.character-variant-card{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:12px;min-width:0}.character-variant-card img{width:100%;height:130px;object-fit:cover;border-radius:8px}.character-variant-card small{color:var(--muted)}@media(max-width:600px){.variant-page-actions{width:100%}.variant-page-actions button{flex:1}}.earth-index-item small{color:var(--muted);font-weight:400}.favorite-toggle{background:#293145!important;min-width:38px}.favorite-toggle.is-favorite{color:#ffd36b!important}.variant-links{display:flex;flex-wrap:wrap;gap:8px}.variant-links button{background:var(--panel2);border:1px solid var(--line)}.compare-table{width:100%;border-collapse:collapse;margin-top:12px}.compare-table th,.compare-table td{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.quality-stats{display:flex;flex-wrap:wrap;gap:10px}.quality-stats span{padding:8px 10px;border:1px solid var(--line);border-radius:9px;color:var(--muted)}@media(max-width:760px){.home-tools{grid-template-columns:1fr}.earth-index-toolbar,.compare-controls{grid-template-columns:1fr}.earth-index-grid{grid-template-columns:1fr 1fr}}@media(max-width:420px){.earth-index-grid{grid-template-columns:1fr}}
 :root{--bg:#090b10;--panel:#131722;--panel2:#1a2030;--line:#2b3345;--red:#e62429;--text:#f4f5f7;--muted:#a8b0c0;--gold:#e7b95b}
 *{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}
 body{margin:0;background:radial-gradient(ellipse at top,#1b2030 0,#090b10 55%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -264,6 +264,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 
 </section>
 <section class="earth-index-view" id="earthIndexView" hidden><div class="catalog-top"><div><div class="meta">Atlante del Multiverso</div><h2>Indice completo delle Terre</h2></div><button class="secondary" type="button" data-home>← Torna alla home</button></div><div class="earth-index-toolbar"><input id="earthIndexSearch" type="search" placeholder="Cerca Terra, numero, media o universo…" aria-label="Cerca nell’indice delle Terre"><select id="earthIndexMedia" aria-label="Filtra per media"><option value="">Tutti i media</option><option>Fumetti</option><option>Film</option><option>Serie TV</option><option>Videogiochi</option><option>Multimedia</option></select></div><p class="meta" id="earthIndexSummary"></p><div id="earthIndexGroups"></div><section class="compare-tool"><h3>Confronta due personaggi</h3><div class="compare-controls"><select id="compareCharacterA" aria-label="Primo personaggio"><option value="">Scegli il primo personaggio</option></select><select id="compareCharacterB" aria-label="Secondo personaggio"><option value="">Scegli il secondo personaggio</option></select><button id="compareButton" type="button">Confronta</button></div><div id="compareResult" aria-live="polite"></div></section><section class="quality-tool" id="qualityTool" hidden><h3>Controllo qualità archivio</h3><div id="qualityReport"></div></section></section>
+<section class="earth-index-view character-variants-view" id="characterVariantsView" hidden><div class="catalog-top"><div><div class="meta">Archivio delle identità</div><h2 id="characterVariantsTitle">Tutte le varianti</h2><p class="meta" id="characterVariantsSummary"></p></div><div class="variant-page-actions"><button type="button" class="secondary" id="variantsBackToDetail">← Torna alla scheda</button><button type="button" class="secondary" data-home>Home</button></div></div><input id="characterVariantsSearch" type="search" placeholder="Cerca tra le varianti per Terra, media o universo…" aria-label="Cerca tra tutte le varianti"><div id="characterVariantsList" class="earth-index-grid"></div></section>
 </main>
 <dialog id="editor">
 <div class="modalhead"><h2 id="modalTitle">Nuovo personaggio</h2><button class="secondary" id="closeModal" aria-label="Chiudi">✕</button></div>
@@ -556,6 +557,7 @@ function openWhatIfEarth(earth){
 function applyView(key,scroll=true){
   activeUniverse=universeDefinitions[key]?key:'';
   $('earthIndexView').hidden=true;
+  $('characterVariantsView').hidden=true;
   activeEarth='';
   const isOtherSelector=activeUniverse==='other';
   $('homeView').hidden=!!activeUniverse;
@@ -590,6 +592,7 @@ function showHome(){
 function restoreHistoryView(){
   const params=new URLSearchParams(location.search);
   if(params.get('mmview')==='earth-index'){openEarthIndex(false);return;}
+  if(params.get('mmview')==='character-variants'){const id=params.get('character');if(id){openCharacterVariants(id,false);return;}}
   const queryKey=params.get('mmview')||'';
   const hashMatch=location.hash.match(/^#universe-(.+)$/);
   let hashKey='';
@@ -859,19 +862,83 @@ function openEditor(c=null) {
   $('media').value=c?.media||'Fumetti'; $('type').value=c?.type||'Eroe'; $('editor').showModal();
 }
 function editCharacter(id) { if(!isAdmin)return; const c=characters.find(x=>String(x.id)===String(id)); if(c)openEditor(c); }
+function variantIdentityKey(character){
+  let identity=String(character.realName||character.identity||character.name||'').trim();
+  identity=identity.split(/[,(]/)[0].split('/')[0].trim();
+  const tokens=identity.match(/[\p{L}\p{N}]+/gu)||[];
+  if(tokens.length>=3)identity=tokens[0]+' '+tokens[tokens.length-1];
+  return normalizeSearchText(identity);
+}
+function getAllCharacterVariants(character){
+  const key=variantIdentityKey(character);
+  if(!key)return [character];
+  return characters.filter(other=>variantIdentityKey(other)===key).sort((a,b)=>variantPriority(b)-variantPriority(a)||String(a.earth||'').localeCompare(String(b.earth||''),'it',{numeric:true})||a.name.localeCompare(b.name,'it'));
+}
+function variantPriority(character){
+  const earth=normalizeSearchText(character.earth||''),universe=normalizeSearchText(character.publisher||character.universe||''),media=normalizeSearchText(character.media||''),name=normalizeSearchText(character.name||'');
+  let score=0;
+  if(/terra616|earth616/.test(earth))score+=1200;
+  if(/mcu/.test(universe)||/terra199999/.test(earth))score+=1100;
+  if(/terra1048/.test(earth)||universe.includes('marvelsspiderman'))score+=1050;
+  if(/raimi|terra96283/.test(universe+' '+earth))score+=1030;
+  if(/amazing|terra120703/.test(universe+' '+earth))score+=1010;
+  if(/terra10005|xmen/.test(earth+' '+universe))score+=990;
+  if(/terra1610/.test(earth))score+=970;
+  if(/terra928/.test(earth))score+=950;
+  if(/terra838/.test(earth))score+=930;
+  if(media.includes('fumett'))score+=300;
+  else if(media.includes('film'))score+=260;
+  else if(media.includes('serie'))score+=220;
+  else if(media.includes('videogioco'))score+=200;
+  if(character.image)score+=5;
+  if(!character.name||!name)score-=100;
+  return score;
+}
+function getFeaturedCharacterVariants(character){
+  const all=getAllCharacterVariants(character).filter(other=>String(other.id)!==String(character.id)&&other.earth!==character.earth);
+  const chosen=[],seenEarths=new Set();
+  for(const other of all){
+    const earth=normalizeSearchText(other.earth||'');
+    if(earth&&seenEarths.has(earth))continue;
+    chosen.push(other);if(earth)seenEarths.add(earth);
+    if(chosen.length===5)break;
+  }
+  return chosen;
+}
+function openCharacterVariants(characterId,push=true){
+  const character=characters.find(item=>String(item.id)===String(characterId));if(!character)return;
+  activeUniverse='';activeEarth='';
+  $('homeView').hidden=true;$('otherEarthsView').hidden=true;$('catalogView').hidden=true;$('earthIndexView').hidden=true;$('characterVariantsView').hidden=false;
+  if(push){history.pushState({mmView:'character-variants',characterId:String(characterId)},'',location.pathname+'?mmview=character-variants&character='+encodeURIComponent(characterId)+'#variants');}
+  renderCharacterVariants(characterId);
+  $('variantsBackToDetail').onclick=()=>openDetail(characterId);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderCharacterVariants(characterId){
+  const character=characters.find(item=>String(item.id)===String(characterId));if(!character)return;
+  const all=getAllCharacterVariants(character),query=normalizeSearchText($('characterVariantsSearch')?.value||'');
+  $('characterVariantsTitle').textContent='Tutte le varianti di '+displayCharacterName(character.name);
+  $('characterVariantsSummary').textContent=all.length+' schede · '+new Set(all.map(item=>item.earth).filter(Boolean)).size+' Terre/realtà';
+  const visible=all.filter(item=>normalizeSearchText([item.name,item.realName,item.earth,item.media,item.publisher].join(' ')).includes(query));
+  $('characterVariantsList').innerHTML=visible.map(item=>'<button type="button" class="character-variant-card" data-variant-open="'+esc(item.id)+'">'+(item.image?'<img loading="lazy" src="'+esc(item.image)+'" alt="'+esc(displayCharacterName(item.name))+'" onerror="this.remove()">':'')+'<strong>'+esc(displayCharacterName(item.name))+'</strong><small>'+esc(item.earth||'Terra non specificata')+' · '+esc(item.media||'Media non specificato')+'</small><small>'+esc(item.publisher||'Universo non specificato')+'</small></button>').join('')||'<p class="meta">Nessuna variante corrisponde alla ricerca.</p>';
+  $('characterVariantsList').querySelectorAll('[data-variant-open]').forEach(button=>button.onclick=()=>openDetail(button.dataset.variantOpen));
+}
+$('characterVariantsSearch')?.addEventListener('input',()=>{const id=new URLSearchParams(location.search).get('character');if(id)renderCharacterVariants(id);});
+
 function openDetail(id){
   const c=characters.find(x=>String(x.id)===String(id));if(!c)return;
   recordRecent(id);
   const section=(title,value)=>`<section class="detail-section"><h3>${title}</h3><p class="${value?'':'detail-empty'}">${value?esc(value):'Informazione non ancora inserita.'}</p></section>`;
-  const relatedKey=normalizeSearchText(c.realName||c.identity||c.name);
-  const relatedCharacters=characters.filter(other=>String(other.id)!==String(c.id)&&normalizeSearchText(other.realName||other.identity||other.name)===relatedKey&&other.earth!==c.earth).slice(0,30);
+  const relatedCharacters=getFeaturedCharacterVariants(c);
+  const allRelatedCharacters=getAllCharacterVariants(c);
   const photos=c.name==='Hulk / Bruce Banner'?[...(c.image?[{label:'Bruce Banner',url:c.image}]:[]),...(Array.isArray(c.alternateImages)&&c.alternateImages[0]?[{label:'Hulk',url:c.alternateImages[0].url}]:[]),...(Array.isArray(c.alternateImages)&&c.alternateImages[1]?[{label:'Prof Hulk',url:c.alternateImages[1].url}]:[])]:c.name==='Bob / Sentry / The Void'?[...(c.image?[{label:'Bob Reynolds',url:c.image}]:[]),...(Array.isArray(c.alternateImages)?c.alternateImages:[])]:[...(c.image?[{label:c.name==='Captain America / Steve Rogers'?'Capitan America':c.name.includes('Harry Osborn / Agent Venom')?'Harry Osborn':c.name.includes('Venom')?'Venom':c.name,url:c.image}]:[]),...(Array.isArray(c.alternateImages)?c.alternateImages:[])];
   const initialPhotoIndex=c.name==='Hulk / Bruce Banner'?-1:0;
   const firstPhoto=c.name==='Hulk / Bruce Banner'?(c.image?{label:'Hulk',url:c.image}:null):(photos[initialPhotoIndex]||photos[0]||null);
-  $('detailContent').innerHTML=`<div class="detail-hero"><div class="detail-photo-wrap">${firstPhoto?`<img id="detailHeroImage" src="${esc(firstPhoto.url)}" alt="${esc(displayCharacterName(firstPhoto.label||c.name))}">`:'<div class="portrait" style="border-radius:12px">✦</div>'}${photos.length>1?`<div class="image-switcher" aria-label="Seleziona forma del personaggio">${photos.map((p,i)=>`<button type="button" class="${i===initialPhotoIndex?'':'secondary'}" data-photo-index="${i}">${esc(displayCharacterName(p.label||`Immagine ${i+1}`))}</button>`).join('')}</div>`:'' }<div class="detail-photo-actions"><button type="button" class="secondary" data-detail-earth="${esc(c.id)}">Apri archivio della Terra</button><button type="button" class="favorite-toggle ${getFavorites().has(String(c.id))?'is-favorite':''}" data-detail-favorite="${esc(c.id)}">${getFavorites().has(String(c.id))?'★ Nei preferiti':'☆ Aggiungi ai preferiti'}</button></div></div><div class="detail-copy"><h2>${esc(displayCharacterName(c.name))}</h2><p class="meta">${esc(c.realName||'Identità non specificata')}</p><p><span class="tag">${esc(c.earth)}</span><span class="tag">${esc(c.media)}</span><span class="tag">${esc(c.type)}</span></p><p class="meta">${esc(c.publisher||'Marvel')}</p>${c.teams?`<p class="meta">Squadre: ${esc(c.teams)}</p>`:''}</div></div>${section('Abilità',c.powers)}${section('Biografia',c.biography)}${section('Origini',c.origin)}${section('Alleati',c.allies)}${section('Nemici',c.enemies)}${section('Fumetti, film e serie',c.appearances)}${section('Curiosità',c.trivia)}${section('Note e fonti',c.notes)}${relatedCharacters.length?`<section class="detail-section"><h3>Altre versioni e varianti</h3><div class="variant-links">${relatedCharacters.map(other=>`<button type="button" data-related-character="${esc(other.id)}">${esc(displayCharacterName(other.name))} · ${esc(other.earth||'Terra non specificata')}</button>`).join('')}</div></section>`:''}`;
+  $('detailContent').innerHTML=`<div class="detail-hero"><div class="detail-photo-wrap">${firstPhoto?`<img id="detailHeroImage" src="${esc(firstPhoto.url)}" alt="${esc(displayCharacterName(firstPhoto.label||c.name))}">`:'<div class="portrait" style="border-radius:12px">✦</div>'}${photos.length>1?`<div class="image-switcher" aria-label="Seleziona forma del personaggio">${photos.map((p,i)=>`<button type="button" class="${i===initialPhotoIndex?'':'secondary'}" data-photo-index="${i}">${esc(displayCharacterName(p.label||`Immagine ${i+1}`))}</button>`).join('')}</div>`:'' }<div class="detail-photo-actions"><button type="button" class="secondary" data-detail-earth="${esc(c.id)}">Apri archivio della Terra</button><button type="button" class="favorite-toggle ${getFavorites().has(String(c.id))?'is-favorite':''}" data-detail-favorite="${esc(c.id)}">${getFavorites().has(String(c.id))?'★ Nei preferiti':'☆ Aggiungi ai preferiti'}</button></div></div><div class="detail-copy"><h2>${esc(displayCharacterName(c.name))}</h2><p class="meta">${esc(c.realName||'Identità non specificata')}</p><p><span class="tag">${esc(c.earth)}</span><span class="tag">${esc(c.media)}</span><span class="tag">${esc(c.type)}</span></p><p class="meta">${esc(c.publisher||'Marvel')}</p>${c.teams?`<p class="meta">Squadre: ${esc(c.teams)}</p>`:''}</div></div>${section('Abilità',c.powers)}${section('Biografia',c.biography)}${section('Origini',c.origin)}${section('Alleati',c.allies)}${section('Nemici',c.enemies)}${section('Fumetti, film e serie',c.appearances)}${section('Curiosità',c.trivia)}${section('Note e fonti',c.notes)}${relatedCharacters.length?`<section class="detail-section"><h3>Varianti principali</h3><div class="variant-links">${relatedCharacters.map(other=>`<button type="button" data-related-character="${esc(other.id)}">${esc(displayCharacterName(other.name))} · ${esc(other.earth||'Terra non specificata')}</button>`).join('')}</div>${allRelatedCharacters.length>relatedCharacters.length?`<button type="button" class="secondary all-variants-button" data-all-variants="${esc(c.id)}">Altre varianti · tutte (${allRelatedCharacters.length})</button>`:''}</section>`:''}`;
   $('detailContent').querySelectorAll('[data-detail-earth]').forEach(button=>button.onclick=()=>{const character=characters.find(item=>String(item.id)===String(button.dataset.detailEarth));if(!character)return;$('characterDetail').close();const key=findCharacterUniverse(character);if(key==='other'){activeUniverse='';activeEarth=character.earth||'';$('homeView').hidden=true;$('otherEarthsView').hidden=true;$('catalogView').hidden=false;$('earthIndexView').hidden=true;$('universeHeading').textContent=character.earth||'Altra realtà';$('catalogLabel').textContent='Personaggi · '+(character.earth||'Altra realtà');render();}else{openUniverse(key);activeEarth=character.earth||'';$('universeHeading').textContent=(universeDefinitions[key]?.title||key)+' · '+(character.earth||'');render();}});
   $('detailContent').querySelectorAll('[data-detail-favorite]').forEach(button=>button.onclick=()=>{setFavorite(button.dataset.detailFavorite,!getFavorites().has(String(button.dataset.detailFavorite)));const active=getFavorites().has(String(button.dataset.detailFavorite));button.classList.toggle('is-favorite',active);button.textContent=active?'★ Nei preferiti':'☆ Aggiungi ai preferiti';});
   $('detailContent').querySelectorAll('[data-related-character]').forEach(button=>button.onclick=()=>openDetail(button.dataset.relatedCharacter));
+  $('detailContent').querySelectorAll('[data-all-variants]').forEach(button=>button.onclick=()=>{const id=button.dataset.allVariants;$('characterDetail').close();openCharacterVariants(id);});
   $('detailContent').querySelectorAll('[data-photo-index]').forEach(button=>button.onclick=()=>{const photo=photos[Number(button.dataset.photoIndex)];if(!photo)return;const img=$('detailHeroImage');img.src=photo.url;img.alt=photo.label||c.name;$('detailContent').querySelectorAll('[data-photo-index]').forEach(b=>b.classList.toggle('secondary',b!==button));});
   $('detailEdit').hidden=!isAdmin;$('detailEdit').onclick=()=>{$('characterDetail').close();editCharacter(id);};$('characterDetail').showModal();
 }
