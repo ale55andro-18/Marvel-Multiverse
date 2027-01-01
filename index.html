@@ -212,6 +212,16 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 :root[data-theme="dark"] #favoritesGrid button:focus-visible{background:linear-gradient(145deg,#512630,#252033);border-color:#e62429}
 @media(max-width:560px){#favoritesGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#favoritesGrid button{min-height:70px;padding:10px;font-size:13px}}
 
+
+/* Stella preferiti ben visibile e tessere a larghezza intera, una per riga */
+.header-favorites-button span:first-child,
+:root[data-theme="light"] .header-favorites-button span:first-child,
+.favorites-star,.favorite-toggle.is-favorite{color:#ffc400!important;-webkit-text-fill-color:#ffc400!important;text-shadow:0 1px 2px #70490055,0 0 7px #ffc40055}
+#favoritesGrid{grid-template-columns:minmax(0,1fr)!important}
+#favoritesGrid button{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:64px;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.35}
+#favoritesGrid button small{margin-top:4px;overflow-wrap:anywhere}
+@media(max-width:560px){#favoritesGrid{grid-template-columns:minmax(0,1fr)!important}#favoritesGrid button{min-height:62px;padding:12px 14px;font-size:14px}}
+
 </style>
 <script>
 try{
