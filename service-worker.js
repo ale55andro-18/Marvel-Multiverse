@@ -1,9 +1,9 @@
-const CACHE_NAME = 'marvel-multiverse-v132';
+const CACHE_NAME = 'marvel-multiverse-v133';
 const APP_FILES = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icon.svg',
+  './icon.svg?v=133',
   './icon-192.png',
   './icon-512.png'
 ];
