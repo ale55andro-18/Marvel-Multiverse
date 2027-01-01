@@ -892,13 +892,15 @@ function variantPriority(character){
     if(/terra1048/.test(earth))score+=10900;
   }else if(identity==='miguelohara'){
     if(/terra928/.test(earth))score+=11500;
+  }else if(/wolverine|logan|professorx|magneto|mystique|jeangrey|cyclops|nightcrawler|deadpool|colossus|rogue|gambit/.test(groupName)){
+    if(/terra10005/.test(earth))score+=11200;
+  }else{
+    if(/terra1048/.test(earth))score+=10500;
+    if(/terra10005/.test(earth))score+=10200;
+    if(/terra1610/.test(earth))score+=10000;
+    if(/terra928/.test(earth))score+=9800;
+    if(/terra838/.test(earth))score+=9600;
   }
-  if(/wolverine|logan|professorx|magneto|mystique|jeangrey|cyclops|nightcrawler|deadpool|colossus|rogue|gambit/.test(groupName)&&/terra10005/.test(earth))score+=11200;
-  if(/terra1048/.test(earth))score+=8000;
-  if(/terra10005/.test(earth))score+=7900;
-  if(/terra1610/.test(earth))score+=7800;
-  if(/terra928/.test(earth))score+=7700;
-  if(/terra838/.test(earth))score+=7600;
   if(media.includes('fumett'))score+=300;
   else if(media.includes('film'))score+=260;
   else if(media.includes('serie'))score+=220;
