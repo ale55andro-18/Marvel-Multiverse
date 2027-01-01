@@ -352,6 +352,8 @@ let characters = [];
 const FAVORITES_KEY='mm:favorites:v1',RECENT_KEY='mm:recent:v1';
 const CHARACTER_CACHE_KEY='mm:characters-cache:v1';
 function loadCachedCharacters(){try{const saved=JSON.parse(localStorage.getItem(CHARACTER_CACHE_KEY)||'[]');return Array.isArray(saved)?saved:[];}catch(_e){return [];}}
+// Hydrate the catalog synchronously so deep-linked views can render before Supabase responds.
+characters=loadCachedCharacters();
 function saveCachedCharacters(){try{localStorage.setItem(CHARACTER_CACHE_KEY,JSON.stringify(characters));}catch(_e){}}
 function getFavorites(){try{return new Set(JSON.parse(localStorage.getItem(FAVORITES_KEY)||'[]').map(String));}catch(_e){return new Set();}}
 function setFavorite(id,enabled){const items=getFavorites();if(enabled)items.add(String(id));else items.delete(String(id));try{localStorage.setItem(FAVORITES_KEY,JSON.stringify([...items]));}catch(_e){}render();renderHomeTools();}
