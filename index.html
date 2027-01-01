@@ -168,7 +168,7 @@ html.route-variants-loading #characterVariantsView{display:block!important}
 <body>
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="./?mmview=home" aria-label="Torna alla home"><div class="logo">MARVEL</div><div><h1>MULTIVERSE DATABASE</h1><p class="sub">La tua enciclopedia personale di personaggi e realtà Marvel.</p></div></a>
-<details class="header-menu"><summary aria-label="Apri menu impostazioni" title="Menu">☰</summary><div class="header-menu-panel"><button class="secondary" id="installBtn" hidden>Installa app</button><button class="secondary" id="themeToggle" type="button" aria-label="Cambia tema">☀️ Modalità chiara</button><button class="secondary" id="loginBtn">Accedi / Registrati</button><button class="secondary" id="logoutBtn" hidden>Esci</button><button id="addBtn" hidden>＋ Aggiungi personaggio</button></div></details>
+<details class="header-menu"><summary aria-label="Apri menu impostazioni" title="Menu">☰</summary><div class="header-menu-panel"><button class="secondary" id="installBtn" hidden>Installa app</button><button class="secondary" id="themeToggle" type="button" aria-label="Cambia tema">☀️ Modalità chiara</button><button class="secondary" id="logoutBtn" hidden>Esci</button><button id="addBtn" hidden>＋ Aggiungi personaggio</button></div></details>
 <div class="header-search-tools">
   <div class="header-search-field"><input id="headerGlobalSearch" type="search" placeholder="Cerca personaggio…" autocomplete="off" aria-label="Cerca personaggi in tutto il Multiverso" aria-controls="headerGlobalResults" aria-expanded="false"><div class="home-global-results" id="headerGlobalResults" role="listbox" hidden></div></div>
   <div class="header-search-field"><input id="headerEarthSearch" type="search" placeholder="Cerca Terra o universo…" autocomplete="off" aria-label="Cerca Terre e universi" aria-controls="headerEarthResults" aria-expanded="false"><div class="home-global-results" id="headerEarthResults" role="listbox" hidden></div></div>
@@ -329,7 +329,7 @@ html.route-variants-loading #characterVariantsView{display:block!important}
 </div>
 <p class="login-note" id="authMessage">Accedi al tuo account personale. Il tuo ruolo viene assegnato automaticamente.</p>
 <div class="modalfoot"><button type="button" class="secondary" id="cancelLogin">Annulla</button><button type="submit" id="submitLogin">Accedi</button></div>
-<div style="padding:0 20px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><button type="button" class="secondary" id="authModeToggle">Non hai un account? Registrati</button><button type="button" class="secondary" id="forgotPasswordBtn">Password dimenticata?</button></div>
+<div style="padding:0 20px 18px;display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap"><button type="button" class="secondary" id="forgotPasswordBtn">Password dimenticata?</button></div>
 </form></dialog>
 <dialog id="passwordRecoveryDialog">
 <div class="modalhead"><h2>Imposta una nuova password</h2></div>
@@ -446,7 +446,6 @@ function fromDb(c) {
   return {id:c.id,name:c.name||'',realName:c.identity||'',earth:c.earth||'',media:c.media||'Fumetti',type:c.category||'Altro',publisher:c.universe||'Marvel',image:c.image_url||'',alternateImages:Array.isArray(c.alternate_images)?c.alternate_images:[],powers:c.powers||'',...details,teams};
 }
 function updateAuthUI() {
-  $('loginBtn').hidden = !!currentUser;
   $('logoutBtn').hidden = !currentUser;
   $('addBtn').hidden = !isAdmin;
   render();
@@ -1185,8 +1184,8 @@ $('characterForm').onsubmit=async e=>{
 };
 let authMode='login';
 function setAuthMode(mode){
-  authMode=mode;
-  const signup=mode==='signup';
+  authMode='login';
+  const signup=false;
   $('authDialogTitle').textContent=signup?'Crea il tuo account':'Accedi';
   $('submitLogin').textContent=signup?'Registrati':'Accedi';
   $('signupNameField').hidden=!signup;
@@ -1194,7 +1193,6 @@ function setAuthMode(mode){
   $('signupDisplayName').required=false;
   $('adminPassword').autocomplete=signup?'new-password':'current-password';
   $('adminPassword').minLength=8;
-  $('authModeToggle').textContent=signup?'Hai già un account? Accedi':'Non hai un account? Registrati';
   $('forgotPasswordBtn').hidden=signup;
   $('authMessage').textContent=signup
     ? 'Crea un account personale. Tutti i nuovi account hanno permessi di sola consultazione.'
@@ -1206,9 +1204,15 @@ async function activateAccount(user){
   updateAuthUI();
   if(currentUser){await ensureUserProfile(currentUser);await loadUserFavorites();}
 }
-$('loginBtn').onclick=()=>{setAuthMode('login');$('loginDialog').showModal();};
+// Accesso amministratore nascosto: scorciatoia Ctrl+Alt+M (⌘+Option+M su Mac).
+document.addEventListener('keydown',event=>{
+  if((event.ctrlKey||event.metaKey)&&event.altKey&&event.key.toLowerCase()==='m'){
+    event.preventDefault();
+    setAuthMode('login');
+    $('loginDialog').showModal();
+  }
+});
 $('closeLogin').onclick=$('cancelLogin').onclick=()=>$('loginDialog').close();
-$('authModeToggle').onclick=()=>setAuthMode(authMode==='login'?'signup':'login');
 $('forgotPasswordBtn').onclick=async()=>{
   if(!db)return notify('Supabase non è disponibile.');
   const email=$('adminEmail').value.trim();
