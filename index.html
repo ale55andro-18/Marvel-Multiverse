@@ -724,11 +724,29 @@ function renderHomeEarthResults(input=homeEarthSearch,results=homeEarthResults){
       const bExact=normalizeSearchText(b.canonical)===query?0:1;
       return aExact-bExact||a.title.localeCompare(b.title,'it',{numeric:true,sensitivity:'base'});
     }).slice(0,100);
-  if(!entries.length){
+  // Terre individuali dei film Spider-Verse: ogni Terra è ricavata dai personaggi
+  // effettivamente presenti nel catalogo e apre il gruppo Spider-Verse già filtrato.
+  const spiderVerseDefinition=universeDefinitions.spiderVerse;
+  const spiderVerseCharacters=spiderVerseDefinition?characters.filter(character=>spiderVerseDefinition.match(character)):[];
+  const spiderVerseEarthEntries=[...new Set(spiderVerseCharacters.map(character=>String(character.earth||'').trim()).filter(Boolean))]
+    .map(earth=>{
+      const members=spiderVerseCharacters.filter(character=>String(character.earth||'').trim()===earth);
+      const searchable=normalizeSearchText([earth,...members.flatMap(character=>[character.name,character.realName||character.identity||''])].join(' '));
+      const matches=numberQuery
+        ? (searchable.includes(query)||searchable.includes(numberQuery))
+        : (query==='terra'||query==='earth')
+          ? /^(terra|earth)[-\\s]/i.test(earth)
+          : searchable.includes(query);
+      return {key:'spiderVerse',title:'Spider-Verse · '+earth,canonical:earth,earth,members,matches};
+    })
+    .filter(entry=>entry.matches)
+    .sort((a,b)=>a.canonical.localeCompare(b.canonical,'it',{numeric:true,sensitivity:'base'}));
+  const allEntries=[...entries,...spiderVerseEarthEntries].slice(0,100);
+  if(!allEntries.length){
     const empty=document.createElement('div');empty.className='home-global-empty';
     empty.textContent='Nessuna Terra o universo trovato. Prova con il numero, ad esempio 616.';
     results.append(empty);
-  }else entries.forEach(entry=>{
+  }else allEntries.forEach(entry=>{
     const button=document.createElement('button');button.type='button';button.setAttribute('role','option');
     const info=document.createElement('span'),name=document.createElement('strong'),description=document.createElement('small'),code=document.createElement('em');
     name.textContent=entry.canonical||entry.title;
@@ -737,6 +755,7 @@ function renderHomeEarthResults(input=homeEarthSearch,results=homeEarthResults){
     info.append(name,description);button.append(info,code);
     button.addEventListener('click',()=>{
       input.value='';results.hidden=true;input.setAttribute('aria-expanded','false');openUniverse(entry.key);
+      if(entry.earth){activeEarth=entry.earth;$('universeHeading').textContent=universeDefinitions[entry.key].title+' · '+entry.earth;$('catalogLabel').textContent='Personaggi · '+entry.earth;render();}
     });
     results.append(button);
   });
