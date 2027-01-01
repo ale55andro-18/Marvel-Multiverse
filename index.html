@@ -145,6 +145,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
  #detailContent .detail-copy .detail-photo-actions{margin-top:22px}
 }
 
+.home-mixed-character-list{max-height:460px;overflow:auto;align-content:flex-start}.home-mixed-character-list button{font-size:12px;max-width:100%}
 </style>
 <script>
 try{
@@ -737,29 +738,12 @@ function renderHomeEarthResults(input=homeEarthSearch,results=homeEarthResults){
       const bExact=normalizeSearchText(b.canonical)===query?0:1;
       return aExact-bExact||a.title.localeCompare(b.title,'it',{numeric:true,sensitivity:'base'});
     }).slice(0,100);
-  // Terre individuali dei film Spider-Verse: ogni Terra è ricavata dai personaggi
-  // effettivamente presenti nel catalogo e apre il gruppo Spider-Verse già filtrato.
-  const spiderVerseDefinition=universeDefinitions.spiderVerse;
-  const spiderVerseCharacters=spiderVerseDefinition?characters.filter(character=>spiderVerseDefinition.match(character)):[];
-  const spiderVerseEarthEntries=[...new Set(spiderVerseCharacters.map(character=>String(character.earth||'').trim()).filter(Boolean))]
-    .map(earth=>{
-      const members=spiderVerseCharacters.filter(character=>String(character.earth||'').trim()===earth);
-      const searchable=normalizeSearchText([earth,...members.flatMap(character=>[character.name,character.realName||character.identity||''])].join(' '));
-      const matches=numberQuery
-        ? (searchable.includes(query)||searchable.includes(numberQuery))
-        : (query==='terra'||query==='earth')
-          ? /^(terra|earth)[-\s]/i.test(earth)
-          : searchable.includes(query);
-      return {key:'spiderVerse',title:'Spider-Verse · '+earth,canonical:earth,earth,members,matches};
-    })
-    .filter(entry=>entry.matches)
-    .sort((a,b)=>a.canonical.localeCompare(b.canonical,'it',{numeric:true,sensitivity:'base'}));
   const specialEarthEntries=['spiderVerse','whatif'].flatMap(scope=>{
     const definition=universeDefinitions[scope],members=definition?characters.filter(character=>definition.match(character)):[];
     return [...new Set(members.map(character=>String(character.earth||'').trim()).filter(Boolean))].map(earth=>{
       const earthMembers=members.filter(character=>String(character.earth||'').trim()===earth);
       const searchable=normalizeSearchText([earth,...earthMembers.flatMap(character=>[character.name,character.realName||character.identity||''])].join(' '));
-      const matches=numberQuery?(searchable.includes(query)||searchable.includes(numberQuery)):(query==='terra'||query==='earth')?/^(terra|earth)[-\\s]/i.test(earth):searchable.includes(query);
+      const matches=numberQuery?(searchable.includes(query)||searchable.includes(numberQuery)):(query==='terra'||query==='earth')?/^(terra|earth)[-\s]/i.test(earth):searchable.includes(query);
       return {key:scope,title:(scope==='whatif'?'What If...?':'Spider-Verse')+' · '+earth,canonical:earth,earth,members:earthMembers,matches};
     }).filter(entry=>entry.matches);
   }).sort((a,b)=>a.canonical.localeCompare(b.canonical,'it',{numeric:true,sensitivity:'base'}));
