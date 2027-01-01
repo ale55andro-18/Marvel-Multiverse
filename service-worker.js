@@ -1,11 +1,11 @@
-const CACHE_NAME = 'marvel-multiverse-v133';
+const CACHE_NAME = 'marvel-multiverse-v134';
 const APP_FILES = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icon.svg?v=133',
-  './icon-192.png',
-  './icon-512.png'
+  './icon.svg?v=134',
+  './icon-192.png?v=134',
+  './icon-512.png?v=134'
 ];
 
 self.addEventListener('install', event => {
