@@ -869,7 +869,7 @@ function variantIdentityKey(character){
   identity=identity.split(/[,(]/)[0].split('/')[0].trim();
   const tokens=identity.match(/[\p{L}\p{N}]+/gu)||[];
   if(tokens.length>=3)identity=tokens[0]+' '+tokens[tokens.length-1];
-  return normalizeSearchText(identity);
+  return normalizeSearchText(identity).replace(/['’‘]/g,'');
 }
 function getAllCharacterVariants(character){
   const key=variantIdentityKey(character);
