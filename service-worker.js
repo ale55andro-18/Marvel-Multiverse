@@ -4,9 +4,7 @@ const APP_FILES = [
   './index.html',
   './manifest.webmanifest',
   './icon.svg?v=134',
-  './icon-192.png?v=134',
-  './icon-512.png?v=134'
-];
+  ];
 
 self.addEventListener('install', event => {
   event.waitUntil(
