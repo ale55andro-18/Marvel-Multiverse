@@ -177,6 +177,41 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
  #detailContent .detail-copy .detail-photo-actions{margin-top:22px}
 }
 
+
+/* Preferiti: pagina senza pannello sovrapposto, con tessere individuali */
+#favoritesView.favorites-view{
+  display:block;min-height:calc(100vh - 150px);width:100%;
+  margin:0;padding:8px 0 48px;background:transparent!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#favoritesView .catalog-top{margin:12px 0 20px}
+#favoritesGrid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+  gap:12px;width:100%;margin:18px 0 0;padding:0;
+}
+#favoritesGrid button{
+  display:flex;align-items:center;justify-content:flex-start;gap:7px;
+  width:100%;min-width:0;min-height:76px;padding:13px;
+  border:1px solid #a93b46;border-radius:13px;
+  background:linear-gradient(145deg,#fff,#fcebed);
+  color:#251b20;text-align:left;box-shadow:0 3px 12px #8f182018;
+  overflow-wrap:anywhere;
+}
+#favoritesGrid button small{display:block;color:#70545b;font-size:11px}
+#favoritesGrid button:hover,#favoritesGrid button:focus-visible{
+  background:linear-gradient(145deg,#ffe4e6,#f7cfd3);
+  border-color:#c62832;transform:translateY(-2px)
+}
+#favoritesEmpty{margin:20px 0;padding:24px 16px;text-align:center;background:transparent}
+:root[data-theme="dark"] #favoritesGrid button{
+  background:linear-gradient(145deg,#30202a,#171c29);color:#fff;
+  border-color:#7d3942;box-shadow:0 3px 12px #0003
+}
+:root[data-theme="dark"] #favoritesGrid button small{color:#d2b8be}
+:root[data-theme="dark"] #favoritesGrid button:hover,
+:root[data-theme="dark"] #favoritesGrid button:focus-visible{background:linear-gradient(145deg,#512630,#252033);border-color:#e62429}
+@media(max-width:560px){#favoritesGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#favoritesGrid button{min-height:70px;padding:10px;font-size:13px}}
+
 </style>
 <script>
 try{
