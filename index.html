@@ -320,14 +320,23 @@ html.route-variants-loading #characterVariantsView{display:block!important}
 </form></dialog>
 <dialog id="characterDetail" class="detail-dialog"><div class="modalhead"><h2>Scheda personaggio</h2><button class="secondary" id="closeDetail" type="button" aria-label="Chiudi">✕</button></div><div id="detailContent"></div><div class="modalfoot"><button class="secondary" id="detailBack" type="button">Torna all’elenco</button><button id="detailEdit" type="button" hidden>Modifica scheda</button></div></dialog>
 <dialog id="loginDialog">
-<div class="modalhead"><h2>Accesso amministratore</h2><button class="secondary" id="closeLogin" aria-label="Chiudi">✕</button></div>
+<div class="modalhead"><h2 id="authDialogTitle">Accedi</h2><button class="secondary" id="closeLogin" aria-label="Chiudi">✕</button></div>
 <form id="loginForm">
 <div class="form">
-<div class="field full"><label for="adminEmail">Email</label><input id="adminEmail" type="email" autocomplete="username" required placeholder="La tua email Supabase"></div>
-<div class="field full"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Password del tuo account"></div>
+<div class="field full" id="signupNameField" hidden><label for="signupDisplayName">Nome visualizzato (facoltativo)</label><input id="signupDisplayName" type="text" maxlength="60" autocomplete="nickname" placeholder="Come vuoi apparire"></div>
+<div class="field full"><label for="adminEmail">Email</label><input id="adminEmail" type="email" autocomplete="username" required placeholder="La tua email"></div>
+<div class="field full"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Almeno 8 caratteri"></div>
 </div>
-<p class="login-note">Accedi con l'utente che hai creato in Supabase. Solo l'account amministratore autorizzato potrà modificare il database.</p>
+<p class="login-note" id="authMessage">Accedi al tuo account personale. Il tuo ruolo viene assegnato automaticamente.</p>
 <div class="modalfoot"><button type="button" class="secondary" id="cancelLogin">Annulla</button><button type="submit" id="submitLogin">Accedi</button></div>
+<div style="padding:0 20px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><button type="button" class="secondary" id="authModeToggle">Non hai un account? Registrati</button><button type="button" class="secondary" id="forgotPasswordBtn">Password dimenticata?</button></div>
+</form></dialog>
+<dialog id="passwordRecoveryDialog">
+<div class="modalhead"><h2>Imposta una nuova password</h2></div>
+<form id="passwordRecoveryForm">
+<div class="form"><div class="field full"><label for="newAccountPassword">Nuova password</label><input id="newAccountPassword" type="password" minlength="8" autocomplete="new-password" required placeholder="Almeno 8 caratteri"></div></div>
+<p class="login-note">Scegli una nuova password per il tuo account.</p>
+<div class="modalfoot"><button type="submit" id="saveNewPassword">Salva password</button></div>
 </form></dialog>
 <dialog id="cropDialog" class="crop-dialog">
 <div class="modalhead"><h2>Ritaglia la foto</h2><button class="secondary" id="closeCrop" type="button">✕</button></div>
@@ -369,11 +378,38 @@ let catalogReady = false;
 const FAVORITES_KEY='mm:favorites:v1',RECENT_KEY='mm:recent:v1';
 const CHARACTER_CACHE_KEY='mm:characters-cache:v1';
 function loadCachedCharacters(){try{const saved=JSON.parse(localStorage.getItem(CHARACTER_CACHE_KEY)||'[]');return Array.isArray(saved)?saved:[];}catch(_e){return [];}}
+function favoritesStorageKey(){return currentUser?'mm:favorites:'+currentUser.id:FAVORITES_KEY;}
 // Hydrate the catalog synchronously so deep-linked views can render before Supabase responds.
 characters=loadCachedCharacters();
 function saveCachedCharacters(){try{localStorage.setItem(CHARACTER_CACHE_KEY,JSON.stringify(characters));}catch(_e){}}
-function getFavorites(){try{return new Set(JSON.parse(localStorage.getItem(FAVORITES_KEY)||'[]').map(String));}catch(_e){return new Set();}}
-function setFavorite(id,enabled){const items=getFavorites();if(enabled)items.add(String(id));else items.delete(String(id));try{localStorage.setItem(FAVORITES_KEY,JSON.stringify([...items]));}catch(_e){}render();renderHomeTools();}
+function getFavorites(){try{return new Set(JSON.parse(localStorage.getItem(favoritesStorageKey())||'[]').map(String));}catch(_e){return new Set();}}
+async function setFavorite(id,enabled){
+  const characterId=String(id),items=getFavorites();
+  if(currentUser&&db){
+    const result=enabled
+      ? await db.from('user_favorites').upsert({user_id:currentUser.id,character_id:characterId},{onConflict:'user_id,character_id',ignoreDuplicates:true})
+      : await db.from('user_favorites').delete().eq('user_id',currentUser.id).eq('character_id',characterId);
+    if(result.error){notify('Non sono riuscito a salvare il preferito: '+result.error.message);return;}
+  }
+  if(enabled)items.add(characterId);else items.delete(characterId);
+  try{localStorage.setItem(favoritesStorageKey(),JSON.stringify([...items]));}catch(_e){}
+  render();renderHomeTools();
+}
+async function loadUserFavorites(){
+  if(!currentUser||!db)return;
+  const userId=currentUser.id;
+  const {data,error}=await db.from('user_favorites').select('character_id').eq('user_id',userId);
+  if(error){notify('Impossibile caricare i preferiti: '+error.message);return;}
+  if(currentUser?.id!==userId)return;
+  try{localStorage.setItem(favoritesStorageKey(),JSON.stringify((data||[]).map(row=>String(row.character_id))));}catch(_e){}
+  render();renderHomeTools();
+}
+async function ensureUserProfile(user){
+  if(!user||!db)return;
+  const displayName=String(user.user_metadata?.display_name||user.email?.split('@')[0]||'').slice(0,60);
+  const {error}=await db.from('user_profiles').upsert({id:user.id,display_name:displayName},{onConflict:'id'});
+  if(error)notify('Account attivo, ma il profilo non è stato inizializzato: '+error.message);
+}
 function recordRecent(id){try{const old=JSON.parse(localStorage.getItem(RECENT_KEY)||'[]').map(String).filter(x=>x!==String(id));localStorage.setItem(RECENT_KEY,JSON.stringify([String(id),...old].slice(0,12)));}catch(_e){}renderHomeTools();}
 function renderHomeTools(){  const recent=$('recentCharacters'),favorites=$('homeFavorites');if(!recent||!favorites)return;const make=(ids,empty)=>{const found=ids.map(id=>characters.find(c=>String(c.id)===id)).filter(Boolean);return found.length?found.slice(0,8).map(c=>'<button type="button" data-home-character="'+esc(c.id)+'">'+esc(displayCharacterName(c.name))+' <small>· '+esc(c.earth||'Terra non specificata')+'</small></button>').join(''):'<p class="meta">'+empty+'</p>';};let recentIds=[],favoriteIds=[...getFavorites()];try{recentIds=JSON.parse(localStorage.getItem(RECENT_KEY)||'[]').map(String);}catch(_e){}recent.innerHTML=make(recentIds,'Le schede che apri compariranno qui.');favorites.innerHTML=make(favoriteIds,'Non hai ancora salvato preferiti.');document.querySelectorAll('[data-home-character]').forEach(b=>b.onclick=()=>openDetail(b.dataset.homeCharacter));}
 
@@ -410,8 +446,11 @@ function fromDb(c) {
   return {id:c.id,name:c.name||'',realName:c.identity||'',earth:c.earth||'',media:c.media||'Fumetti',type:c.category||'Altro',publisher:c.universe||'Marvel',image:c.image_url||'',alternateImages:Array.isArray(c.alternate_images)?c.alternate_images:[],powers:c.powers||'',...details,teams};
 }
 function updateAuthUI() {
-  $('loginBtn').hidden = isAdmin; $('logoutBtn').hidden = !isAdmin; $('addBtn').hidden = !isAdmin;
+  $('loginBtn').hidden = !!currentUser;
+  $('logoutBtn').hidden = !currentUser;
+  $('addBtn').hidden = !isAdmin;
   render();
+  renderHomeTools();
 }
 async function fetchCharacters() {
   if (!db) {const cached=loadCachedCharacters();if(cached.length){characters=cached;$('storageStatus').textContent='Catalogo offline · dati dell’ultima sincronizzazione';render();}else{$('storageStatus').textContent='Libreria Supabase non caricata';notify('Nessuna copia offline disponibile.');}return;}
@@ -1144,30 +1183,102 @@ $('characterForm').onsubmit=async e=>{
     notify('Salvataggio non riuscito: '+(error.message||'errore sconosciuto'));
   } finally { saveButton.disabled=false; saveButton.textContent='Salva personaggio'; }
 };
-$('loginBtn').onclick=()=>$('loginDialog').showModal();
+let authMode='login';
+function setAuthMode(mode){
+  authMode=mode;
+  const signup=mode==='signup';
+  $('authDialogTitle').textContent=signup?'Crea il tuo account':'Accedi';
+  $('submitLogin').textContent=signup?'Registrati':'Accedi';
+  $('signupNameField').hidden=!signup;
+  $('signupDisplayName').required=false;
+  $('adminPassword').autocomplete=signup?'new-password':'current-password';
+  $('adminPassword').minLength=8;
+  $('authModeToggle').textContent=signup?'Hai già un account? Accedi':'Non hai un account? Registrati';
+  $('forgotPasswordBtn').hidden=signup;
+  $('authMessage').textContent=signup
+    ? 'Crea un account personale. Tutti i nuovi account hanno permessi di sola consultazione.'
+    : 'Accedi al tuo account personale. Il tuo ruolo viene assegnato automaticamente.';
+}
+async function activateAccount(user){
+  currentUser=user||null;
+  isAdmin=currentUser?.id===ADMIN_UID;
+  updateAuthUI();
+  if(currentUser){await ensureUserProfile(currentUser);await loadUserFavorites();}
+}
+$('loginBtn').onclick=()=>{setAuthMode('login');$('loginDialog').showModal();};
 $('closeLogin').onclick=$('cancelLogin').onclick=()=>$('loginDialog').close();
-$('loginForm').onsubmit=async e=>{
-  e.preventDefault(); if(!db)return notify('Supabase non è disponibile.');
-  const email=$('adminEmail').value.trim(),password=$('adminPassword').value;
-  $('submitLogin').disabled=true; $('submitLogin').textContent='Accesso…';
-  const {data,error}=await db.auth.signInWithPassword({email,password});
-  $('submitLogin').disabled=false; $('submitLogin').textContent='Accedi';
-  if(error)return notify('Accesso non riuscito: controlla email e password.');
-  currentUser=data.user; isAdmin=currentUser?.id===ADMIN_UID; $('loginDialog').close(); $('adminPassword').value='';
-  if(!isAdmin){await db.auth.signOut();currentUser=null;notify('Questo account non è autorizzato come amministratore.');updateAuthUI();return;}
-  notify('Accesso amministratore riuscito.'); updateAuthUI(); await fetchCharacters();
+$('authModeToggle').onclick=()=>setAuthMode(authMode==='login'?'signup':'login');
+$('forgotPasswordBtn').onclick=async()=>{
+  if(!db)return notify('Supabase non è disponibile.');
+  const email=$('adminEmail').value.trim();
+  if(!email){$('adminEmail').focus();return notify('Inserisci prima la tua email.');}
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+  if(error)return notify('Invio non riuscito: '+error.message);
+  notify('Email per reimpostare la password inviata.');
 };
-$('logoutBtn').onclick=async()=>{if(db)await db.auth.signOut();currentUser=null;isAdmin=false;updateAuthUI();notify('Sei uscito dalla modalità amministratore.');};
+$('loginForm').onsubmit=async e=>{
+  e.preventDefault();if(!db)return notify('Supabase non è disponibile.');
+  const email=$('adminEmail').value.trim(),password=$('adminPassword').value;
+  const submit=$('submitLogin');submit.disabled=true;submit.textContent=authMode==='signup'?'Creazione…':'Accesso…';
+  try{
+    if(authMode==='signup'){
+      const displayName=$('signupDisplayName').value.trim();
+      const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:displayName}}});
+      if(error)throw error;
+      $('adminPassword').value='';
+      if(data.session&&data.user){
+        await activateAccount(data.user);
+        $('loginDialog').close();
+        notify('Account creato e accesso effettuato. Benvenuto!');
+      }else{
+        $('loginDialog').close();
+        notify('Account creato. Controlla la posta e conferma l’indirizzo email per accedere.');
+      }
+    }else{
+      const {data,error}=await db.auth.signInWithPassword({email,password});
+      if(error)throw error;
+      await activateAccount(data.user);
+      $('loginDialog').close();$('adminPassword').value='';
+      notify(isAdmin?'Accesso amministratore riuscito.':'Accesso riuscito. Benvenuto nel Multiverso!');
+    }
+  }catch(error){notify('Operazione non riuscita: '+(error.message||'controlla i dati inseriti.'));}
+  finally{submit.disabled=false;setAuthMode(authMode);}
+};
+$('logoutBtn').onclick=async()=>{
+  if(db){const {error}=await db.auth.signOut();if(error)return notify('Uscita non riuscita: '+error.message);}
+  currentUser=null;isAdmin=false;updateAuthUI();notify('Hai effettuato la disconnessione.');
+};
+$('passwordRecoveryForm').onsubmit=async e=>{
+  e.preventDefault();if(!db)return;
+  const button=$('saveNewPassword');button.disabled=true;
+  const {error}=await db.auth.updateUser({password:$('newAccountPassword').value});
+  button.disabled=false;
+  if(error)return notify('Password non aggiornata: '+error.message);
+  $('passwordRecoveryDialog').close();$('newAccountPassword').value='';
+  notify('Password aggiornata correttamente.');
+};
 ['search','universeFilter','typeFilter','teamFilter','favoritesFilter'].forEach(id=>$(id)?.addEventListener(id==='search'?'input':'change',render));
 $('resetFilters').onclick=()=>{$('search').value='';$('universeFilter').value='';$('typeFilter').value='';$('teamFilter').value='';$('favoritesFilter').value='';activeEarth='';render();};
 async function initialize() {
   // Ripristina subito eventuali deep link usando la cache locale; il database aggiornerà poi i dati.
   restoreHistoryView();
   if(!db){characters=loadCachedCharacters();catalogReady=true;$('storageStatus').textContent=characters.length?'Catalogo offline · dati dell’ultima sincronizzazione':'Libreria Supabase non caricata';render();restoreHistoryView();renderHomeTools();if(!characters.length)notify('Impossibile collegarsi a Supabase e nessuna copia offline è disponibile.');return;}
-  const {data:{session}}=await db.auth.getSession(); currentUser=session?.user||null; isAdmin=currentUser?.id===ADMIN_UID;
-  updateAuthUI(); await fetchCharacters();
+  const {data:{session}}=await db.auth.getSession();
+  currentUser=session?.user||null;isAdmin=currentUser?.id===ADMIN_UID;
+  updateAuthUI();
+  if(currentUser){await ensureUserProfile(currentUser);await loadUserFavorites();}
+  await fetchCharacters();
   restoreHistoryView();renderHomeTools();
-  db.auth.onAuthStateChange((_event,sessionNow)=>{currentUser=sessionNow?.user||null;isAdmin=currentUser?.id===ADMIN_UID;updateAuthUI();});
+  db.auth.onAuthStateChange((event,sessionNow)=>{
+    const previousId=currentUser?.id;
+    currentUser=sessionNow?.user||null;isAdmin=currentUser?.id===ADMIN_UID;
+    updateAuthUI();
+    if(currentUser&&currentUser.id!==previousId){
+      const signedInUser=currentUser;
+      Promise.resolve().then(async()=>{if(currentUser?.id===signedInUser.id){await ensureUserProfile(signedInUser);await loadUserFavorites();}});
+    }
+    if(event==='PASSWORD_RECOVERY')setTimeout(()=>$('passwordRecoveryDialog').showModal(),0);
+  });
 }
 function positionHeaderMenuPanel(){
   const details=document.querySelector('.header-menu');
