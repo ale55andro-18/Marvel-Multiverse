@@ -1113,6 +1113,19 @@ function variantIdentityKey(character){
 }
 function getAllCharacterVariants(character){
   const key=variantIdentityKey(character);
+  // Venom va raggruppato come simbionte, non in base all'identità dell'ospite.
+  // Escludiamo Anti-Venom e le schede che rappresentano soltanto Eddie Brock o altri ospiti.
+  const isVenomSymbiote=normalizeSearchText(character.identity||'').includes('simbiontevenom')
+    ||(normalizeSearchText(character.name||'')==='venom'&&normalizeSearchText(character.category||'').includes('simbionte'));
+  if(isVenomSymbiote){
+    return characters.filter(other=>{
+      const name=normalizeSearchText(other.name||'');
+      const identity=normalizeSearchText(other.identity||'');
+      const category=normalizeSearchText(other.category||'');
+      return name.includes('venom')&&!name.includes('antivenom')
+        &&(identity.includes('simbionte')||category.includes('simbionte')||name.includes('simbionte'));
+    }).sort((a,b)=>variantPriority(b)-variantPriority(a)||String(a.earth||'').localeCompare(String(b.earth||''),'it',{numeric:true})||a.name.localeCompare(b.name,'it'));
+  }
   if(!key)return [character];
   return characters.filter(other=>variantIdentityKey(other)===key).sort((a,b)=>variantPriority(b)-variantPriority(a)||String(a.earth||'').localeCompare(String(b.earth||''),'it',{numeric:true})||a.name.localeCompare(b.name,'it'));
 }
