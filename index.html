@@ -935,7 +935,15 @@ function getFeaturedCharacterVariants(character){
   return chosen;
 }
 function openCharacterVariants(characterId,push=true){
-  const character=characters.find(item=>String(item.id)===String(characterId));if(!character)return;
+  const character=characters.find(item=>String(item.id)===String(characterId));
+  if(!character){
+    $('homeView').hidden=true;$('otherEarthsView').hidden=true;$('catalogView').hidden=true;$('earthIndexView').hidden=true;$('characterVariantsView').hidden=false;
+    $('characterVariantsTitle').textContent='Caricamento varianti…';
+    $('characterVariantsSummary').textContent='Recupero della scheda dal database.';
+    $('characterVariantsList').innerHTML='<p class="meta">Le varianti verranno mostrate appena il catalogo sarà disponibile.</p>';
+    document.documentElement.classList.remove('route-variants-loading');
+    return;
+  }
   activeUniverse='';activeEarth='';
   $('homeView').hidden=true;$('otherEarthsView').hidden=true;$('catalogView').hidden=true;$('earthIndexView').hidden=true;$('characterVariantsView').hidden=false;
   if(push){history.pushState({mmView:'character-variants',characterId:String(characterId)},'',location.pathname+'?mmview=character-variants&character='+encodeURIComponent(characterId)+'#variants');}
@@ -1084,7 +1092,9 @@ $('logoutBtn').onclick=async()=>{if(db)await db.auth.signOut();currentUser=null;
 ['search','universeFilter','typeFilter','teamFilter','favoritesFilter'].forEach(id=>$(id)?.addEventListener(id==='search'?'input':'change',render));
 $('resetFilters').onclick=()=>{$('search').value='';$('universeFilter').value='';$('typeFilter').value='';$('teamFilter').value='';$('favoritesFilter').value='';activeEarth='';render();};
 async function initialize() {
-  if(!db){characters=loadCachedCharacters();$('storageStatus').textContent=characters.length?'Catalogo offline · dati dell’ultima sincronizzazione':'Libreria Supabase non caricata';render();renderHomeTools();if(!characters.length)notify('Impossibile collegarsi a Supabase e nessuna copia offline è disponibile.');return;}
+  // Ripristina subito eventuali deep link usando la cache locale; il database aggiornerà poi i dati.
+  restoreHistoryView();
+  if(!db){characters=loadCachedCharacters();$('storageStatus').textContent=characters.length?'Catalogo offline · dati dell’ultima sincronizzazione':'Libreria Supabase non caricata';render();restoreHistoryView();renderHomeTools();if(!characters.length)notify('Impossibile collegarsi a Supabase e nessuna copia offline è disponibile.');return;}
   const {data:{session}}=await db.auth.getSession(); currentUser=session?.user||null; isAdmin=currentUser?.id===ADMIN_UID;
   updateAuthUI(); await fetchCharacters();
   restoreHistoryView();renderHomeTools();
