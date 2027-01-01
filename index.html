@@ -222,6 +222,14 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 #favoritesGrid button small{margin-top:4px;overflow-wrap:anywhere}
 @media(max-width:560px){#favoritesGrid{grid-template-columns:minmax(0,1fr)!important}#favoritesGrid button{min-height:62px;padding:12px 14px;font-size:14px}}
 
+
+/* Schede personaggio uniformi: stessa altezza per tutte le righe della griglia */
+#grid{align-items:stretch!important;grid-auto-rows:1fr}
+#grid>.card{height:100%;display:flex;flex-direction:column}
+#grid>.card>.portrait{flex:0 0 auto}
+#grid>.card>.cardbody{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+#grid>.card>.cardbody>.actions{margin-top:auto}
+
 </style>
 <script>
 try{
