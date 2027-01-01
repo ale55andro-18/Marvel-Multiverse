@@ -280,7 +280,7 @@ html.route-variants-loading #characterVariantsView{display:block!important}
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="./?mmview=home" aria-label="Torna alla home"><div class="logo">MARVEL</div><div><h1>MULTIVERSE DATABASE</h1><p class="sub">La tua enciclopedia personale di personaggi e realtà Marvel.</p></div></a>
 <button class="header-favorites-button" id="favoritesHeaderBtn" type="button" aria-label="Apri i tuoi preferiti" title="I tuoi preferiti"><span aria-hidden="true">★</span></button>
-<details class="header-menu"><summary aria-label="Apri menu impostazioni" title="Menu">☰</summary><div class="header-menu-panel"><button class="secondary" id="installBtn" hidden>Installa app</button><button class="secondary" id="themeToggle" type="button" aria-label="Cambia tema">☀️ Modalità chiara</button><button class="secondary" id="adminAccessBtn" type="button">🔐 Accesso amministratore</button><button class="secondary" id="logoutBtn" hidden>Esci</button><button id="addBtn" hidden>＋ Aggiungi personaggio</button></div></details>
+<details class="header-menu"><summary aria-label="Apri menu impostazioni" title="Menu">☰</summary><div class="header-menu-panel"><button class="secondary" id="installBtn" hidden>Installa app</button><button class="secondary" id="themeToggle" type="button" aria-label="Cambia tema">☀️ Modalità chiara</button><button class="secondary" id="logoutBtn" hidden>Esci</button><button id="addBtn" hidden>＋ Aggiungi personaggio</button></div></details>
 <div class="header-search-tools">
   <div class="header-search-field"><input id="headerGlobalSearch" type="search" placeholder="Cerca personaggio…" autocomplete="off" aria-label="Cerca personaggi in tutto il Multiverso" aria-controls="headerGlobalResults" aria-expanded="false"><div class="home-global-results" id="headerGlobalResults" role="listbox" hidden></div></div>
   <div class="header-search-field"><input id="headerEarthSearch" type="search" placeholder="Cerca Terra o universo…" autocomplete="off" aria-label="Cerca Terre e universi" aria-controls="headerEarthResults" aria-expanded="false"><div class="home-global-results" id="headerEarthResults" role="listbox" hidden></div></div>
@@ -563,7 +563,6 @@ function fromDb(c) {
   return {id:c.id,name:c.name||'',realName:c.identity||'',earth:c.earth||'',media:c.media||'Fumetti',type:c.category||'Altro',publisher:c.universe||'Marvel',image:c.image_url||'',alternateImages:Array.isArray(c.alternate_images)?c.alternate_images:[],powers:c.powers||'',...details,teams};
 }
 function updateAuthUI() {
-  $('adminAccessBtn').hidden = !!currentUser;
   $('logoutBtn').hidden = !currentUser;
   $('addBtn').hidden = !isAdmin;
   render();
@@ -1275,7 +1274,6 @@ $('applyCrop').onclick=()=>{
   canvas.toBlob(blob=>{if(!blob){notify('Ritaglio non riuscito.');return;}croppedBlob=blob;$('cropStatus').textContent='Ritaglio pronto: la foto verrà salvata con questa inquadratura.';closeCrop(false);},'image/jpeg',0.90);
 };
 ['biography','origin','allies','enemies','appearances','trivia'].forEach(id=>$(id).value='');
-$('adminAccessBtn').onclick=()=>{document.querySelector('.header-menu')?.removeAttribute('open');setAuthMode('login');$('loginDialog').showModal();};
 $('addBtn').onclick=()=>openEditor();
 $('addAlternateForm').onclick=()=>{const items=readAlternateFormsEditor();items.push({label:'',url:''});renderAlternateFormsEditor(items);};
 $('alternateFormsEditor').onclick=e=>{const btn=e.target.closest('.alt-remove');if(!btn)return;const row=btn.closest('.alternate-form-row');row.remove();};
