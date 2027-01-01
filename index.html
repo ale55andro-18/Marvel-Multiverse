@@ -130,6 +130,18 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 :root[data-theme="light"] .toast{background:#fff;color:#171b24;border-color:#cbd2de}
 
 </style>
+<script>
+try{
+  const initialParams=new URLSearchParams(location.search);
+  if(initialParams.get('mmview')==='character-variants'&&initialParams.get('character')){
+    document.documentElement.classList.add('route-variants-loading');
+  }
+}catch(_e){}
+</script>
+<style>
+html.route-variants-loading #homeView{display:none!important}
+html.route-variants-loading #characterVariantsView{display:block!important}
+</style>
 </head>
 <body>
 <header class="site-header"><div class="header-inner">
@@ -926,6 +938,7 @@ function openCharacterVariants(characterId,push=true){
   $('homeView').hidden=true;$('otherEarthsView').hidden=true;$('catalogView').hidden=true;$('earthIndexView').hidden=true;$('characterVariantsView').hidden=false;
   if(push){history.pushState({mmView:'character-variants',characterId:String(characterId)},'',location.pathname+'?mmview=character-variants&character='+encodeURIComponent(characterId)+'#variants');}
   renderCharacterVariants(characterId);
+  document.documentElement.classList.remove('route-variants-loading');
   $('variantsBackToDetail').onclick=()=>openDetail(characterId);
   window.scrollTo({top:0,behavior:'smooth'});
 }
