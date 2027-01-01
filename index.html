@@ -393,8 +393,7 @@ function fromDb(c) {
 }
 function updateAuthUI() {
   $('loginBtn').hidden = isAdmin; $('logoutBtn').hidden = !isAdmin; $('addBtn').hidden = !isAdmin;
-  $('adminStatus').textContent = isAdmin ? 'Amministratore collegato' : 'Modalità consultazione';
-  $('adminStatus').style.color = isAdmin ? '#7bd69b' : 'var(--muted)'; render();
+  render();
 }
 async function fetchCharacters() {
   if (!db) {const cached=loadCachedCharacters();if(cached.length){characters=cached;$('storageStatus').textContent='Catalogo offline · dati dell’ultima sincronizzazione';render();}else{$('storageStatus').textContent='Libreria Supabase non caricata';notify('Nessuna copia offline disponibile.');}return;}
