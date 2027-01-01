@@ -225,7 +225,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 
 
 /* Schede personaggio uniformi: stessa altezza per tutte le righe della griglia */
-#grid{align-items:stretch!important;grid-auto-rows:1fr}
+#grid{align-items:stretch!important;grid-auto-rows:auto;align-content:start}
 #grid>.card{height:100%;display:flex;flex-direction:column}
 #grid>.card>.portrait{flex:0 0 auto}
 #grid>.card>.cardbody{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
@@ -984,7 +984,20 @@ function render() {
   if (!$('grid')) return;
   const q=normalizeSearchText($('search').value),media=$('universeFilter').value,type=$('typeFilter').value,team=$('teamFilter').value;const favoritesOnly=$('favoritesFilter')?.value==='favorites',favoriteIds=getFavorites();
   const universeMatch=activeUniverse&&universeDefinitions[activeUniverse]?universeDefinitions[activeUniverse].match:null;
-  const universeCharacters=characters.filter(c=>!universeMatch||universeMatch(c));
+  let universeCharacters=characters.filter(c=>!universeMatch||universeMatch(c));
+  // Nella macro-pagina Spider-Verse, lo stesso personaggio appare in entrambi i film:
+  // mostra una sola scheda per identità e Terra, mantenendo intatti i record originali.
+  if(activeUniverse==='spiderVerse'){
+    const quality=c=>[c.image,c.biography,c.powers,c.notes,c.appearances,c.teams].filter(value=>String(value||'').trim()).length
+      +(String(c.publisher||'').includes('(2023)')?0.25:0);
+    const unique=new Map();
+    for(const character of universeCharacters){
+      const key=normalizeSearchText(character.name)+'|'+normalizeSearchText(character.earth);
+      const current=unique.get(key);
+      if(!current||quality(character)>quality(current))unique.set(key,character);
+    }
+    universeCharacters=[...unique.values()];
+  }
   const earths=[...new Set(universeCharacters.map(c=>c.earth).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
   $('earthCount').textContent=earths.length; $('count').textContent=universeCharacters.length;
   const curatedFeatured={
