@@ -877,17 +877,28 @@ function getAllCharacterVariants(character){
   return characters.filter(other=>variantIdentityKey(other)===key).sort((a,b)=>variantPriority(b)-variantPriority(a)||String(a.earth||'').localeCompare(String(b.earth||''),'it',{numeric:true})||a.name.localeCompare(b.name,'it'));
 }
 function variantPriority(character){
-  const earth=normalizeSearchText(character.earth||''),universe=normalizeSearchText(character.publisher||character.universe||''),media=normalizeSearchText(character.media||''),name=normalizeSearchText(character.name||'');
+  const earth=normalizeSearchText(character.earth||''),universe=normalizeSearchText(character.publisher||character.universe||''),media=normalizeSearchText(character.media||''),identity=variantIdentityKey(character),name=normalizeSearchText(character.name||'');
+  const groupName=normalizeSearchText([character.name,character.realName].join(' '));
   let score=0;
-  if(/terra616|earth616/.test(earth))score+=1200;
-  if(/mcu/.test(universe)||/terra199999/.test(earth))score+=1100;
-  if(/terra1048/.test(earth)||universe.includes('marvelsspiderman'))score+=1050;
-  if(/raimi|terra96283/.test(universe+' '+earth))score+=1030;
-  if(/amazing|terra120703/.test(universe+' '+earth))score+=1010;
-  if(/terra10005|xmen/.test(earth+' '+universe))score+=990;
-  if(/terra1610/.test(earth))score+=970;
-  if(/terra928/.test(earth))score+=950;
-  if(/terra838/.test(earth))score+=930;
+  if(/terra616|earth616/.test(earth))score+=12000;
+  if(/mcu/.test(universe)||/terra199999/.test(earth))score+=11000;
+  if(identity==='peterparker'){
+    if(/terra1048/.test(earth))score+=10800;
+    if(/raimi|terra96283/.test(universe+' '+earth))score+=10700;
+    if(/amazing|terra120703/.test(universe+' '+earth))score+=10600;
+    if(/terra1610/.test(earth))score+=10500;
+  }else if(identity==='milesmorales'){
+    if(/terra1610/.test(earth))score+=11500;
+    if(/terra1048/.test(earth))score+=10900;
+  }else if(identity==='miguelohara'){
+    if(/terra928/.test(earth))score+=11500;
+  }
+  if(/wolverine|logan|professorx|magneto|mystique|jeangrey|cyclops|nightcrawler|deadpool|colossus|rogue|gambit/.test(groupName)&&/terra10005/.test(earth))score+=11200;
+  if(/terra1048/.test(earth))score+=8000;
+  if(/terra10005/.test(earth))score+=7900;
+  if(/terra1610/.test(earth))score+=7800;
+  if(/terra928/.test(earth))score+=7700;
+  if(/terra838/.test(earth))score+=7600;
   if(media.includes('fumett'))score+=300;
   else if(media.includes('film'))score+=260;
   else if(media.includes('serie'))score+=220;
