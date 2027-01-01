@@ -145,30 +145,31 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 }
 #detailContent .detail-photo-wrap > .image-switcher{
   display:flex;
+  flex-direction:column;
   flex-wrap:nowrap;
   gap:8px;
-  overflow-x:auto;
-  overflow-y:hidden;
+  overflow:visible;
   width:100%;
   min-width:0;
   max-width:100%;
   margin:0;
   padding:2px 0 6px;
   box-sizing:border-box;
-  scrollbar-width:thin;
 }
 #detailContent .detail-photo-wrap > .image-switcher button{
   flex:0 0 auto;
-  width:auto;
-  min-width:max-content;
-  max-width:none;
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:100%;
   white-space:nowrap;
   overflow-wrap:normal;
   word-break:normal;
   hyphens:none;
-  font-size:14px;
+  font-size:clamp(11px,3vw,14px);
   line-height:1.2;
-  padding:11px 14px;
+  padding:11px 7px;
+  box-sizing:border-box;
 }
 #detailContent .detail-photo-wrap > .detail-photo-actions{
   display:flex;
