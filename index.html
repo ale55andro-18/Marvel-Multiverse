@@ -171,6 +171,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 <button class="universe-tile" type="button" data-universe="whatif"><strong>WHAT IF...?</strong><span>Universo animato delle realtà alternative</span></button>
 <button class="universe-tile" type="button" data-universe="other"><strong>ALTRE TERRE</strong><span>Altri universi di film, animazione, fumetti e videogiochi</span></button>
 </div>
+<div class="home-tools"><section class="home-tool"><h3>Visitati di recente</h3><div id="recentCharacters" class="recent-list"><p class="meta">Le schede che apri compariranno qui.</p></div></section><section class="home-tool"><h3>I tuoi preferiti</h3><div id="homeFavorites" class="recent-list"><p class="meta">Salva i personaggi con ☆.</p></div></section></div>
 </section>
 <section class="other-earths-view" id="otherEarthsView" hidden>
 <div class="catalog-top"><div><div class="meta">Esplora le realtà secondarie del Multiverso</div><h2>Seleziona un’altra Terra</h2></div><button class="secondary" type="button" data-home>← Torna alla home</button></div>
@@ -334,6 +335,12 @@ const $ = id => document.getElementById(id);
 const supabaseReady = !!(window.supabase && window.supabase.createClient);
 const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
 let characters = [];
+const FAVORITES_KEY='mm:favorites:v1',RECENT_KEY='mm:recent:v1';
+function getFavorites(){try{return new Set(JSON.parse(localStorage.getItem(FAVORITES_KEY)||'[]').map(String));}catch(_e){return new Set();}}
+function setFavorite(id,enabled){const items=getFavorites();if(enabled)items.add(String(id));else items.delete(String(id));try{localStorage.setItem(FAVORITES_KEY,JSON.stringify([...items]));}catch(_e){}render();renderHomeTools();}
+function recordRecent(id){try{const old=JSON.parse(localStorage.getItem(RECENT_KEY)||'[]').map(String).filter(x=>x!==String(id));localStorage.setItem(RECENT_KEY,JSON.stringify([String(id),...old].slice(0,12)));}catch(_e){}renderHomeTools();}
+function renderHomeTools(){const recent=$('recentCharacters'),favorites=$('homeFavorites');if(!recent||!favorites)return;const make=(ids,empty)=>{const found=ids.map(id=>characters.find(c=>String(c.id)===id)).filter(Boolean);return found.length?found.slice(0,8).map(c=>'<button type="button" data-home-character="'+esc(c.id)+'">'+esc(displayCharacterName(c.name))+'<small>'+esc(c.earth||'Terra non specificata')+'</small></button>').join(''):'<p class="meta">'+empty+'</p>';};let recentIds=[],favoriteIds=[...getFavorites()];try{recentIds=JSON.parse(localStorage.getItem(RECENT_KEY)||'[]').map(String);}catch(_e){}recent.innerHTML=make(recentIds,'Le schede che apri compariranno qui.');favorites.innerHTML=make(favoriteIds,'Non hai ancora salvato preferiti.');document.querySelectorAll('[data-home-character]').forEach(b=>b.onclick=()=>openDetail(b.dataset.homeCharacter));}
+
 let editingId = null;
 let activeEarth = '';
 let activeUniverse = '';
@@ -543,6 +550,7 @@ function openWhatIfEarth(earth){
 
 function applyView(key,scroll=true){
   activeUniverse=universeDefinitions[key]?key:'';
+  $('earthIndexView').hidden=true;
   activeEarth='';
   const isOtherSelector=activeUniverse==='other';
   $('homeView').hidden=!!activeUniverse;
@@ -562,6 +570,7 @@ function viewUrl(key){
   else{url.searchParams.set('mmview','home');url.hash='';}
   return url.pathname+url.search+url.hash;
 }
+function openEarthIndex(push=true){activeUniverse='';activeEarth='';$('homeView').hidden=true;$('otherEarthsView').hidden=true;$('catalogView').hidden=true;$('earthIndexView').hidden=false;if(push)history.pushState({mmView:'earth-index'},'',location.pathname+'?mmview=earth-index#earth-index');renderEarthIndex();window.scrollTo({top:0,behavior:'smooth'});document.querySelectorAll('.header-nav details').forEach(d=>d.open=false);}
 function openUniverse(key){
   if(!universeDefinitions[key])return;
   try{localStorage.setItem('mm:lastView',key);}catch(_e){}
@@ -575,6 +584,7 @@ function showHome(){
 }
 function restoreHistoryView(){
   const params=new URLSearchParams(location.search);
+  if(params.get('mmview')==='earth-index'){openEarthIndex(false);return;}
   const queryKey=params.get('mmview')||'';
   const hashMatch=location.hash.match(/^#universe-(.+)$/);
   let hashKey='';
@@ -713,6 +723,7 @@ document.addEventListener('click',event=>{
   if(button)openWhatIfEarth(button.dataset.whatifEarth);
 });
 document.querySelectorAll('[data-home]').forEach(button=>button.addEventListener('click',showHome));
+document.querySelectorAll('[data-earth-index]').forEach(button=>button.addEventListener('click',()=>openEarthIndex()));
 // Chiudi i menu delle diramazioni quando si clicca fuori dalla navigazione.
 document.addEventListener('click',event=>{
   if(!event.target.closest || !event.target.closest('.header-nav')){
@@ -722,6 +733,20 @@ document.addEventListener('click',event=>{
 document.addEventListener('keydown',event=>{
   if(event.key==='Escape')document.querySelectorAll('.header-nav details[open]').forEach(menu=>menu.open=false);
 });
+
+function earthMediaGroup(media){const value=String(media||'').toLocaleLowerCase('it');if(value.includes('fumett'))return 'Universi dei fumetti';if(value.includes('videogioc'))return 'Universi videoludici';if(value.includes('film')||value.includes('cinema'))return 'Universi cinematografici';if(value.includes('serie')||value.includes('tv')||value.includes('anim'))return 'Universi televisivi e animati';return 'Altre realtà e crossover';}
+function renderEarthIndex(){
+ const root=$('earthIndexGroups');if(!root)return;const query=normalizeSearchText($('earthIndexSearch')?.value||''),media=$('earthIndexMedia')?.value||'',map=new Map();
+ characters.forEach(character=>{const earth=String(character.earth||'Terra non specificata').trim();if(!map.has(earth))map.set(earth,{earth:earth,characters:[],media:new Set(),universe:new Set(),key:''});const item=map.get(earth);item.characters.push(character);if(character.media)item.media.add(character.media);if(character.publisher||character.universe)item.universe.add(character.publisher||character.universe);if(!item.key)item.key=findCharacterUniverse(character);});
+ const entries=[...map.values()].filter(item=>(!media||item.media.has(media))&&normalizeSearchText([item.earth,...item.media,...item.universe].join(' ')).includes(query)).sort((a,b)=>earthMediaGroup([...a.media][0]).localeCompare(earthMediaGroup([...b.media][0]),'it')||a.earth.localeCompare(b.earth,'it',{numeric:true,sensitivity:'base'}));
+ $('earthIndexSummary').textContent=entries.length+' Terre/realtà · '+entries.reduce((n,item)=>n+item.characters.length,0)+' schede corrispondenti';const groups=new Map();entries.forEach(item=>{const group=earthMediaGroup([...item.media][0]);if(!groups.has(group))groups.set(group,[]);groups.get(group).push(item);});
+ root.innerHTML=entries.length?[...groups].map(([group,items])=>'<section class="earth-index-group"><h3>'+esc(group)+' · '+items.length+'</h3><div class="earth-index-grid">'+items.map(item=>'<button type="button" class="earth-index-item" data-earth-entry="'+esc(item.earth)+'"><strong>'+esc(item.earth)+'</strong><small>'+item.characters.length+' personaggi · '+esc([...item.media].join(', ')||'Media non specificato')+'</small><small>'+esc([...item.universe].slice(0,2).join(' · '))+'</small></button>').join('')+'</div></section>').join(''):'<div class="empty">Nessuna Terra corrisponde alla ricerca.</div>';
+ root.querySelectorAll('[data-earth-entry]').forEach(button=>button.onclick=()=>{const earth=button.dataset.earthEntry,sample=map.get(earth)?.characters[0];if(sample){const key=findCharacterUniverse(sample);openUniverse(key);activeEarth=earth;$('universeHeading').textContent=(universeDefinitions[key]?.title||earth)+' · '+earth;render();}});
+ const options=characters.slice().sort((a,b)=>a.name.localeCompare(b.name,'it',{sensitivity:'base'})||String(a.earth).localeCompare(String(b.earth),'it',{numeric:true}));['compareCharacterA','compareCharacterB'].forEach(id=>{const select=$(id);if(!select)return;const current=select.value;select.innerHTML='<option value="">Scegli un personaggio</option>'+options.map(item=>'<option value="'+esc(item.id)+'">'+esc(item.name)+' · '+esc(item.earth||'Terra non specificata')+'</option>').join('');select.value=current;});
+ if(isAdmin){$('qualityTool').hidden=false;const missingEarth=characters.filter(x=>!String(x.earth||'').trim()).length,missingPower=characters.filter(x=>!String(x.powers||'').trim()).length,missingIdentity=characters.filter(x=>!String(x.realName||'').trim()).length,missingImage=characters.filter(x=>!String(x.image||'').trim()).length;$('qualityReport').innerHTML='<div class="quality-stats"><span>'+characters.length+' schede totali</span><span>'+missingEarth+' senza Terra</span><span>'+missingIdentity+' senza identità</span><span>'+missingPower+' senza poteri</span><span>'+missingImage+' senza immagine principale</span></div><p class="meta">Il controllo segnala campi vuoti; non modifica automaticamente i dati e non presume che un URL immagine sia valido.</p>';}
+}
+function runComparison(){const a=characters.find(c=>String(c.id)===$('compareCharacterA').value),b=characters.find(c=>String(c.id)===$('compareCharacterB').value),root=$('compareResult');if(!a||!b){root.innerHTML='<p class="meta">Seleziona entrambi i personaggi.</p>';return;}const rows=[['Identità',a.realName,b.realName],['Terra',a.earth,b.earth],['Media',a.media,b.media],['Categoria',a.type,b.type],['Poteri',a.powers,b.powers],['Squadre',a.teams,b.teams],['Origini',a.origin,b.origin],['Nemici',a.enemies,b.enemies]];root.innerHTML='<table class="compare-table"><thead><tr><th>Confronto</th><th>'+esc(a.name)+'</th><th>'+esc(b.name)+'</th></tr></thead><tbody>'+rows.map(row=>'<tr><th>'+esc(row[0])+'</th><td>'+esc(row[1]||'Non disponibile')+'</td><td>'+esc(row[2]||'Non disponibile')+'</td></tr>').join('')+'</tbody></table>';}
+$('earthIndexSearch')?.addEventListener('input',renderEarthIndex);$('earthIndexMedia')?.addEventListener('change',renderEarthIndex);$('compareButton')?.addEventListener('click',runComparison);
 
 function render() {
   renderWhatIfEarthMenu();
@@ -952,7 +977,7 @@ async function initialize() {
   if(!db){$('storageStatus').textContent='Libreria Supabase non caricata';notify('Impossibile caricare Supabase. Controlla la connessione internet.');return;}
   const {data:{session}}=await db.auth.getSession(); currentUser=session?.user||null; isAdmin=currentUser?.id===ADMIN_UID;
   updateAuthUI(); await fetchCharacters();
-  restoreHistoryView();
+  restoreHistoryView();renderHomeTools();
   db.auth.onAuthStateChange((_event,sessionNow)=>{currentUser=sessionNow?.user||null;isAdmin=currentUser?.id===ADMIN_UID;updateAuthUI();});
 }
 function positionOpenNavMenus(){
