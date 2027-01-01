@@ -195,6 +195,11 @@ try{
 html.route-initializing #homeView{display:none!important}
 html.route-variants-loading #homeView{display:none!important}
 html.route-variants-loading #characterVariantsView{display:block!important}
+
+/* Il portale resta scuro anche in modalità chiara: titolo sempre ad alto contrasto */
+.home-portal h2{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.home-portal .portal-kicker{color:#cbd8ff!important}
+.home-portal p{color:#e0e7f7!important}
 </style>
 </head>
 <body>
