@@ -1204,13 +1204,27 @@ async function activateAccount(user){
   updateAuthUI();
   if(currentUser){await ensureUserProfile(currentUser);await loadUserFavorites();}
 }
-// Accesso amministratore nascosto: scorciatoia Ctrl+Alt+M (⌘+Option+M su Mac).
+// Accesso amministratore nascosto: scorciatoia da tastiera o pressione prolungata sul logo.
+function openHiddenAdminLogin(){
+  setAuthMode('login');
+  $('loginDialog').showModal();
+}
 document.addEventListener('keydown',event=>{
   if((event.ctrlKey||event.metaKey)&&event.altKey&&event.key.toLowerCase()==='m'){
     event.preventDefault();
-    setAuthMode('login');
-    $('loginDialog').showModal();
+    openHiddenAdminLogin();
   }
+});
+const adminLogoTrigger=document.querySelector('.site-header .brand');
+let adminLogoHoldTimer=null,adminLogoHoldTriggered=false;
+adminLogoTrigger?.addEventListener('pointerdown',()=>{
+  adminLogoHoldTriggered=false;
+  clearTimeout(adminLogoHoldTimer);
+  adminLogoHoldTimer=setTimeout(()=>{adminLogoHoldTriggered=true;openHiddenAdminLogin();},1800);
+});
+['pointerup','pointercancel','pointerleave'].forEach(type=>adminLogoTrigger?.addEventListener(type,()=>clearTimeout(adminLogoHoldTimer)));
+adminLogoTrigger?.addEventListener('click',event=>{
+  if(adminLogoHoldTriggered){event.preventDefault();event.stopPropagation();adminLogoHoldTriggered=false;}
 });
 $('closeLogin').onclick=$('cancelLogin').onclick=()=>$('loginDialog').close();
 $('forgotPasswordBtn').onclick=async()=>{
