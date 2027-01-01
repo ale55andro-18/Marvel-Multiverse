@@ -1111,21 +1111,24 @@ function variantIdentityKey(character){
   if(key==='logan'||key==='jameshowlett')return 'wolverine-logan';
   return key;
 }
+function isSymbioteRecord(character){
+  const category=normalizeSearchText(character.category||'');
+  const identity=normalizeSearchText(character.realName||character.identity||'');
+  const name=normalizeSearchText(character.name||'');
+  return category.includes('simbionte')||identity.includes('simbionte')||name.includes('(simbionte)');
+}
+function symbioteVariantKey(character){
+  const raw=String(character.name||'').split('/')[0].replace(/\\([^)]*\\)/g,'').trim();
+  return normalizeSearchText(raw).replace(/simbionte/g,'').trim();
+}
 function getAllCharacterVariants(character){
-  const key=variantIdentityKey(character);
-  // Venom va raggruppato come simbionte, non in base all'identità dell'ospite.
-  // Escludiamo Anti-Venom e le schede che rappresentano soltanto Eddie Brock o altri ospiti.
-  const isVenomSymbiote=normalizeSearchText(character.identity||'').includes('simbiontevenom')
-    ||(normalizeSearchText(character.name||'')==='venom'&&normalizeSearchText(character.category||'').includes('simbionte'));
-  if(isVenomSymbiote){
-    return characters.filter(other=>{
-      const name=normalizeSearchText(other.name||'');
-      const identity=normalizeSearchText(other.identity||'');
-      const category=normalizeSearchText(other.category||'');
-      return name.includes('venom')&&!name.includes('antivenom')
-        &&(identity.includes('simbionte')||category.includes('simbionte')||name.includes('simbionte'));
-    }).sort((a,b)=>variantPriority(b)-variantPriority(a)||String(a.earth||'').localeCompare(String(b.earth||''),'it',{numeric:true})||a.name.localeCompare(b.name,'it'));
+  // I simbionti si raggruppano per nome del simbionte, mai per identità dell'ospite.
+  if(isSymbioteRecord(character)){
+    const key=symbioteVariantKey(character);
+    if(key)return characters.filter(other=>isSymbioteRecord(other)&&symbioteVariantKey(other)===key)
+      .sort((a,b)=>variantPriority(b)-variantPriority(a)||String(a.earth||'').localeCompare(String(b.earth||''),'it',{numeric:true})||a.name.localeCompare(b.name,'it'));
   }
+  const key=variantIdentityKey(character);
   if(!key)return [character];
   return characters.filter(other=>variantIdentityKey(other)===key).sort((a,b)=>variantPriority(b)-variantPriority(a)||String(a.earth||'').localeCompare(String(b.earth||''),'it',{numeric:true})||a.name.localeCompare(b.name,'it'));
 }
