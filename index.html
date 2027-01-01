@@ -145,7 +145,6 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
  #detailContent .detail-copy .detail-photo-actions{margin-top:22px}
 }
 
-.home-mixed-character-list{max-height:460px;overflow:auto;align-content:flex-start}.home-mixed-character-list button{font-size:12px;max-width:100%}
 </style>
 <script>
 try{
@@ -199,7 +198,6 @@ html.route-variants-loading #characterVariantsView{display:block!important}
 <button class="universe-tile" type="button" data-universe="spiderVerse"><strong>SPIDER-VERSE</strong><span>Macro pagina · Into the Spider-Verse (2018) e Across the Spider-Verse (2023)</span></button>
 <button class="universe-tile" type="button" data-universe="other"><strong>ALTRE TERRE</strong><span>Altri universi di film, animazione, fumetti e videogiochi</span></button>
 </div>
-<section class="home-tool home-mixed-section"><h3>Tutti i personaggi · Spider-Verse + What If...?</h3><p class="meta">Elenco misto dei personaggi catalogati nelle due opere, indipendente dalle rispettive raccolte.</p><input id="homeAnimatedSearch" type="search" placeholder="Cerca tra Spider-Verse e What If...?" aria-label="Cerca nei personaggi di Spider-Verse e What If"><div id="homeAnimatedCharacters" class="recent-list home-mixed-character-list"></div></section>
 <div class="home-tools"><section class="home-tool"><h3>Visitati di recente</h3><div id="recentCharacters" class="recent-list"><p class="meta">Le schede che apri compariranno qui.</p></div></section><section class="home-tool"><h3>I tuoi preferiti</h3><div id="homeFavorites" class="recent-list"><p class="meta">Salva i personaggi con ☆.</p></div></section></div>
 </section>
 <section class="other-earths-view" id="otherEarthsView" hidden>
@@ -377,15 +375,7 @@ function saveCachedCharacters(){try{localStorage.setItem(CHARACTER_CACHE_KEY,JSO
 function getFavorites(){try{return new Set(JSON.parse(localStorage.getItem(FAVORITES_KEY)||'[]').map(String));}catch(_e){return new Set();}}
 function setFavorite(id,enabled){const items=getFavorites();if(enabled)items.add(String(id));else items.delete(String(id));try{localStorage.setItem(FAVORITES_KEY,JSON.stringify([...items]));}catch(_e){}render();renderHomeTools();}
 function recordRecent(id){try{const old=JSON.parse(localStorage.getItem(RECENT_KEY)||'[]').map(String).filter(x=>x!==String(id));localStorage.setItem(RECENT_KEY,JSON.stringify([String(id),...old].slice(0,12)));}catch(_e){}renderHomeTools();}
-function renderHomeTools(){
-  const mixed=$('homeAnimatedCharacters'),mixedSearch=$('homeAnimatedSearch');
-  if(mixed){const term=normalizeSearchText(mixedSearch?.value||'');const special=characters.filter(c=>universeDefinitions.spiderVerse?.match(c)||universeDefinitions.whatif?.match(c)).sort((a,b)=>a.name.localeCompare(b.name,'it',{sensitivity:'base'})||String(a.earth||'').localeCompare(String(b.earth||''),'it',{numeric:true}));
-    const filtered=special.filter(c=>!term||normalizeSearchText([c.name,c.realName||c.identity||'',c.earth||'',c.universe||'',c.powers||''].join(' ')).includes(term));
-    mixed.innerHTML=filtered.length?filtered.map(c=>'<button type="button" data-home-mixed-character="'+esc(c.id)+'">'+esc(displayCharacterName(c.name))+' <small>· '+esc(c.earth||'Terra non specificata')+' · '+esc(c.universe||'')+'</small></button>').join(''):'<p class="meta">Nessun personaggio corrisponde alla ricerca.</p>';
-    mixed.querySelectorAll('[data-home-mixed-character]').forEach(b=>b.onclick=()=>openDetail(b.dataset.homeMixedCharacter));
-    if(mixedSearch&&!mixedSearch.dataset.bound){mixedSearch.addEventListener('input',()=>renderHomeTools());mixedSearch.dataset.bound='1';}
-  }
-  const recent=$('recentCharacters'),favorites=$('homeFavorites');if(!recent||!favorites)return;const make=(ids,empty)=>{const found=ids.map(id=>characters.find(c=>String(c.id)===id)).filter(Boolean);return found.length?found.slice(0,8).map(c=>'<button type="button" data-home-character="'+esc(c.id)+'">'+esc(displayCharacterName(c.name))+' <small>· '+esc(c.earth||'Terra non specificata')+'</small></button>').join(''):'<p class="meta">'+empty+'</p>';};let recentIds=[],favoriteIds=[...getFavorites()];try{recentIds=JSON.parse(localStorage.getItem(RECENT_KEY)||'[]').map(String);}catch(_e){}recent.innerHTML=make(recentIds,'Le schede che apri compariranno qui.');favorites.innerHTML=make(favoriteIds,'Non hai ancora salvato preferiti.');document.querySelectorAll('[data-home-character]').forEach(b=>b.onclick=()=>openDetail(b.dataset.homeCharacter));}
+function renderHomeTools(){  const recent=$('recentCharacters'),favorites=$('homeFavorites');if(!recent||!favorites)return;const make=(ids,empty)=>{const found=ids.map(id=>characters.find(c=>String(c.id)===id)).filter(Boolean);return found.length?found.slice(0,8).map(c=>'<button type="button" data-home-character="'+esc(c.id)+'">'+esc(displayCharacterName(c.name))+' <small>· '+esc(c.earth||'Terra non specificata')+'</small></button>').join(''):'<p class="meta">'+empty+'</p>';};let recentIds=[],favoriteIds=[...getFavorites()];try{recentIds=JSON.parse(localStorage.getItem(RECENT_KEY)||'[]').map(String);}catch(_e){}recent.innerHTML=make(recentIds,'Le schede che apri compariranno qui.');favorites.innerHTML=make(favoriteIds,'Non hai ancora salvato preferiti.');document.querySelectorAll('[data-home-character]').forEach(b=>b.onclick=()=>openDetail(b.dataset.homeCharacter));}
 
 let editingId = null;
 let activeEarth = '';
