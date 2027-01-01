@@ -892,7 +892,10 @@ function variantIdentityKey(character){
   identity=identity.split(/[,(]/)[0].split('/')[0].trim();
   const tokens=identity.match(/[\p{L}\p{N}]+/gu)||[];
   if(tokens.length>=3&&!/['’‘]/.test(identity))identity=tokens[0]+' '+tokens[tokens.length-1];
-  return normalizeSearchText(identity).replace(/['’‘]/g,'');
+  const key=normalizeSearchText(identity).replace(/['’‘]/g,'');
+  // Le identità Logan, James Howlett e James “Logan” Howlett appartengono alla stessa persona.
+  if(key==='logan'||key==='jameshowlett')return 'wolverine-logan';
+  return key;
 }
 function getAllCharacterVariants(character){
   const key=variantIdentityKey(character);
