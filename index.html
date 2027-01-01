@@ -735,7 +735,7 @@ function renderHomeEarthResults(input=homeEarthSearch,results=homeEarthResults){
       const matches=numberQuery
         ? (searchable.includes(query)||searchable.includes(numberQuery))
         : (query==='terra'||query==='earth')
-          ? /^(terra|earth)[-\\s]/i.test(earth)
+          ? /^(terra|earth)[-\s]/i.test(earth)
           : searchable.includes(query);
       return {key:'spiderVerse',title:'Spider-Verse · '+earth,canonical:earth,earth,members,matches};
     })
