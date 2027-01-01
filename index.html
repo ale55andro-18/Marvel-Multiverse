@@ -1024,6 +1024,8 @@ window.addEventListener('resize',positionOpenNavMenus);
 sortAllDropdownMenus();
 initialize();
 restoreHistoryView();
+window.addEventListener('offline',()=>{if($('storageStatus'))$('storageStatus').textContent='Offline · uso dell’ultima copia salvata';});
+window.addEventListener('online',()=>{if(db)fetchCharacters();});
 
 // Tema chiaro/scuro: la scelta viene conservata sul dispositivo.
 function applyTheme(theme) {
