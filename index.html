@@ -481,7 +481,7 @@ const universeDefinitions = {
   deadpoolGame:{title:'TERRA-13625 – Deadpool (videogioco 2013)',match:c=>/^terra-13625$/i.test((c.earth||'').trim())},
   earthTRN1493:{title:'TERRA-TRN1493 – What If...? S3E3: Red Guardian e Winter Soldier (designazione non ufficiale)',match:c=>/^terra-trn1493$/i.test((c.earth||'').trim())},
   earth72124:{title:'TERRA-72124 – What If...? S1E7 / S3E4: Thor figlio unico e Howard e Darcy',match:c=>/^terra-72124$/i.test((c.earth||'').trim())},
-  whatif:{title:'WHAT IF...? – Universo animato delle realtà alternative',match:c=>/^terra-(?:trn1493|72124)$/i.test((c.earth||'').trim())||/what\s*if/i.test([c.earth,c.publisher,c.notes,c.universe,c.media,c.name].filter(Boolean).join(' '))},
+  whatif:{title:'WHAT IF...? – Universo animato delle realtà alternative',match:c=>/what\s*if/i.test(c.publisher||'')},
   earth51778:{title:'TERRA-51778 – Spider-Man giapponese (Toei, 1978–1979)',match:c=>/^terra-51778$/i.test((c.earth||'').trim())||/takuya yamashiro|spider-man \(toei, 1978/i.test([c.name,c.identity,c.publisher].join(' '))},
   spiderPlant:{title:'Terra-Spider-Plant – Spider-Plant Man (Comic Relief 2005)',match:c=>/^terra[-\s]*spider-plant$/i.test((c.earth||'').trim())},
   fortnite:{title:'FORTNITE – Marvel crossover',match:c=>/^Fortnite – Marvel crossover$/i.test((c.publisher||'').trim())||/^Reality Zero – Fortnite \(Marvel crossover\)$/i.test((c.earth||'').trim())},
@@ -738,8 +738,9 @@ function render() {
     earth7964:['Wolverine','Professor X','Magneto','Jean Grey','Cyclops','Mystique']
   };
   const featuredNames=curatedFeatured[activeUniverse]||[];
+  const featuredUniverseCharacters=activeEarth?universeCharacters.filter(c=>c.earth===activeEarth):universeCharacters;
   const featuredCharacters=featuredNames.length
-    ? featuredNames.map(name=>universeCharacters.find(c=>c.name===name)||((activeUniverse==='mcu'&&name==='Captain America / Steve Rogers')?universeCharacters.find(c=>c.identity==='Steve Rogers'||c.name==='Captain America'):null)).filter(Boolean)
+    ? featuredNames.map(name=>featuredUniverseCharacters.find(c=>c.name===name)||((activeUniverse==='mcu'&&name==='Captain America / Steve Rogers')?featuredUniverseCharacters.find(c=>c.identity==='Steve Rogers'||c.name==='Captain America'):null)).filter(Boolean)
     : [...universeCharacters].map(c=>({c,score:(/eroe|eroina|antieroe/i.test(c.type||'')?8:/villain|antagonista/i.test(c.type||'')?6:0)+(c.image?2:0)+(c.biography?2:0)+(c.appearances?1:0)+((c.teams||'').trim()&&!/nessun gruppo|nessuna squadra/i.test(c.teams)?1:0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.c.name.localeCompare(b.c.name,'it',{sensitivity:'base'})).slice(0,6).map(x=>x.c);
   const featuredSection=$('featuredSection'),featuredGrid=$('featuredGrid');
   const isWhatIfView=activeUniverse==='whatif'||/what if/i.test(universeCharacters[0]?.universe||'');
