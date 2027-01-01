@@ -256,6 +256,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 <select id="universeFilter"><option value="">Tutti i media</option><option>Fumetti</option><option>Film</option><option>Serie TV</option><option>Videogiochi</option><option>Multimedia</option></select>
 <select id="typeFilter"><option value="">Tutte le categorie</option><option>Eroe</option><option>Villain</option><option>Antieroe</option><option>Altro</option></select>
 <select id="teamFilter"><option value="">Tutte le squadre</option></select>
+<select id="favoritesFilter" aria-label="Filtro preferiti"><option value="">Tutti i personaggi</option><option value="favorites">Solo preferiti</option></select>
 <button class="secondary" id="resetFilters">Azzera</button>
 </div>
 <div class="sectionhead"><h2 id="listTitle">Tutti i personaggi</h2><span class="meta" id="shown"></span></div>
@@ -840,6 +841,7 @@ function render() {
   $('grid').querySelectorAll('[data-edit]').forEach(b=>b.onclick=e=>{e.stopPropagation();editCharacter(b.dataset.edit);});
   $('grid').querySelectorAll('[data-delete]').forEach(b=>b.onclick=e=>{e.stopPropagation();deleteCharacter(b.dataset.delete);});
   $('earthOptions').innerHTML=earths.map(e=>`<option value="${esc(e)}">`).join('');
+  renderHomeTools();
 }
 function renderAlternateFormsEditor(items=[]){const root=$('alternateFormsEditor');if(!root)return;root.innerHTML=(items||[]).map((item,i)=>`<div class="alternate-form-row" data-alt-index="${i}"><input class="alt-label" aria-label="Nome identità o forma" placeholder="Es. The Void" value="${esc(item.label||'')}"><input class="alt-url" aria-label="URL immagine forma" type="url" placeholder="URL immagine (facoltativo)" value="${esc(item.url||'')}"><button type="button" class="danger alt-remove">Rimuovi</button></div>`).join('');}
 function readAlternateFormsEditor(){return [...$('alternateFormsEditor').querySelectorAll('.alternate-form-row')].map(row=>({label:row.querySelector('.alt-label').value.trim(),url:row.querySelector('.alt-url').value.trim()})).filter(item=>item.label);}
@@ -977,8 +979,8 @@ $('loginForm').onsubmit=async e=>{
   notify('Accesso amministratore riuscito.'); updateAuthUI(); await fetchCharacters();
 };
 $('logoutBtn').onclick=async()=>{if(db)await db.auth.signOut();currentUser=null;isAdmin=false;updateAuthUI();notify('Sei uscito dalla modalità amministratore.');};
-['search','universeFilter','typeFilter','teamFilter'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
-$('resetFilters').onclick=()=>{$('search').value='';$('universeFilter').value='';$('typeFilter').value='';$('teamFilter').value='';activeEarth='';render();};
+['search','universeFilter','typeFilter','teamFilter','favoritesFilter'].forEach(id=>$(id)?.addEventListener(id==='search'?'input':'change',render));
+$('resetFilters').onclick=()=>{$('search').value='';$('universeFilter').value='';$('typeFilter').value='';$('teamFilter').value='';$('favoritesFilter').value='';activeEarth='';render();};
 async function initialize() {
   if(!db){$('storageStatus').textContent='Libreria Supabase non caricata';notify('Impossibile caricare Supabase. Controlla la connessione internet.');return;}
   const {data:{session}}=await db.auth.getSession(); currentUser=session?.user||null; isAdmin=currentUser?.id===ADMIN_UID;
