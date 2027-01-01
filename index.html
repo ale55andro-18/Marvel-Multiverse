@@ -337,6 +337,9 @@ const supabaseReady = !!(window.supabase && window.supabase.createClient);
 const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
 let characters = [];
 const FAVORITES_KEY='mm:favorites:v1',RECENT_KEY='mm:recent:v1';
+const CHARACTER_CACHE_KEY='mm:characters-cache:v1';
+function loadCachedCharacters(){try{const saved=JSON.parse(localStorage.getItem(CHARACTER_CACHE_KEY)||'[]');return Array.isArray(saved)?saved:[];}catch(_e){return [];}}
+function saveCachedCharacters(){try{localStorage.setItem(CHARACTER_CACHE_KEY,JSON.stringify(characters));}catch(_e){}}
 function getFavorites(){try{return new Set(JSON.parse(localStorage.getItem(FAVORITES_KEY)||'[]').map(String));}catch(_e){return new Set();}}
 function setFavorite(id,enabled){const items=getFavorites();if(enabled)items.add(String(id));else items.delete(String(id));try{localStorage.setItem(FAVORITES_KEY,JSON.stringify([...items]));}catch(_e){}render();renderHomeTools();}
 function recordRecent(id){try{const old=JSON.parse(localStorage.getItem(RECENT_KEY)||'[]').map(String).filter(x=>x!==String(id));localStorage.setItem(RECENT_KEY,JSON.stringify([String(id),...old].slice(0,12)));}catch(_e){}renderHomeTools();}
@@ -380,7 +383,7 @@ function updateAuthUI() {
   $('adminStatus').style.color = isAdmin ? '#7bd69b' : 'var(--muted)'; render();
 }
 async function fetchCharacters() {
-  if (!db) { $('storageStatus').textContent='Errore: libreria Supabase non caricata'; notify('Connessione Supabase non disponibile. Controlla la connessione.'); return; }
+  if (!db) {const cached=loadCachedCharacters();if(cached.length){characters=cached;$('storageStatus').textContent='Catalogo offline · dati dell’ultima sincronizzazione';render();}else{$('storageStatus').textContent='Libreria Supabase non caricata';notify('Nessuna copia offline disponibile.');}return;}
   $('storageStatus').textContent='Caricamento database…';
   // Supabase/PostgREST restituisce al massimo 1.000 righe per richiesta.
   // Scarichiamo il catalogo a pagine per non nascondere i personaggi oltre il limite.
@@ -392,13 +395,14 @@ async function fetchCharacters() {
     if(rows.length<pageSize)break;
     offset+=pageSize;
   }
-  if (error) { $('storageStatus').textContent='Errore di collegamento al database'; notify('Errore Supabase: '+error.message); return; }
+  if (error) {const cached=loadCachedCharacters();if(cached.length){characters=cached;$('storageStatus').textContent='Offline · catalogo dell’ultima sincronizzazione';render();notify('Connessione assente: sto mostrando i dati salvati in precedenza.');}else{$('storageStatus').textContent='Errore di collegamento al database';notify('Errore Supabase: '+error.message);}return;}
   if ((!data||data.length===0)&&isAdmin) {
     const starter=localStarterData().map(toDb);
     const {data:inserted,error:insertError}=await db.from('characters').insert(starter).select('*');
     if (insertError) { $('storageStatus').textContent='Database collegato; inizializzazione non riuscita'; notify('Database raggiunto, ma non ho potuto importare i personaggi iniziali: '+insertError.message); characters=[]; }
     else { characters=(inserted||[]).map(fromDb); $('storageStatus').textContent='Dati sincronizzati con Supabase'; notify('Database inizializzato con i personaggi di partenza.'); }
   } else { characters=(data||[]).map(fromDb); $('storageStatus').textContent='Dati sincronizzati con Supabase'; }
+  saveCachedCharacters();
   render();
 }
 
@@ -983,7 +987,7 @@ $('logoutBtn').onclick=async()=>{if(db)await db.auth.signOut();currentUser=null;
 ['search','universeFilter','typeFilter','teamFilter','favoritesFilter'].forEach(id=>$(id)?.addEventListener(id==='search'?'input':'change',render));
 $('resetFilters').onclick=()=>{$('search').value='';$('universeFilter').value='';$('typeFilter').value='';$('teamFilter').value='';$('favoritesFilter').value='';activeEarth='';render();};
 async function initialize() {
-  if(!db){$('storageStatus').textContent='Libreria Supabase non caricata';notify('Impossibile caricare Supabase. Controlla la connessione internet.');return;}
+  if(!db){characters=loadCachedCharacters();$('storageStatus').textContent=characters.length?'Catalogo offline · dati dell’ultima sincronizzazione':'Libreria Supabase non caricata';render();renderHomeTools();if(!characters.length)notify('Impossibile collegarsi a Supabase e nessuna copia offline è disponibile.');return;}
   const {data:{session}}=await db.auth.getSession(); currentUser=session?.user||null; isAdmin=currentUser?.id===ADMIN_UID;
   updateAuthUI(); await fetchCharacters();
   restoreHistoryView();renderHomeTools();
