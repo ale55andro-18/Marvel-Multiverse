@@ -496,7 +496,7 @@ function renderWhatIfEarthMenu(){
   const definition=universeDefinitions.whatif;
   const earths=[...new Set(characters.filter(c=>definition.match(c)).map(c=>String(c.earth||'').trim()).filter(Boolean))]
     .sort((a,b)=>{
-      const aNumbered=/\\d/.test(a),bNumbered=/\\d/.test(b);
+      const aNumbered=/\d/.test(a),bNumbered=/\d/.test(b);
       if(aNumbered!==bNumbered)return aNumbered?-1:1;
       return a.localeCompare(b,'it',{numeric:true,sensitivity:'base'});
     });
