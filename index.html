@@ -99,6 +99,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 .catalog-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 10px}
 .catalog-top h2{margin:0}
 @media(max-width:700px){.site-header{padding:14px 16px}.header-inner{align-items:flex-start}.header-nav{width:100%;overflow:visible}.nav-submenu{position:absolute;top:calc(100% + 8px);bottom:auto;left:0;right:auto;transform:none;width:min(340px,calc(100vw - 24px))}.home-portal{min-height:460px}.home-universes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.header-nav details[open] > .nav-submenu{visibility:hidden}}
 @media(max-width:420px){.home-universes{grid-template-columns:1fr}.header-nav button,.header-nav summary{font-size:12px;padding:7px 8px}}
 
 :root[data-theme="light"]{
@@ -932,9 +933,13 @@ function positionOpenNavMenus(){
       menu.style.left='';
       menu.style.top='';
       menu.style.width='';
+      menu.style.visibility='';
       return;
     }
-    if(!details.open)return;
+    if(!details.open){
+      menu.style.visibility='';
+      return;
+    }
     const rect=details.getBoundingClientRect();
     const width=Math.min(340,window.innerWidth-24);
     const minLeft=12-rect.left;
@@ -943,6 +948,7 @@ function positionOpenNavMenus(){
     menu.style.left=left+'px';
     menu.style.top='calc(100% + 8px)';
     menu.style.width=width+'px';
+    menu.style.visibility='visible';
   });
 }
 document.querySelectorAll('.header-nav details').forEach(details=>details.addEventListener('toggle',()=>{const menu=details.querySelector(':scope > .nav-submenu');if(details.open){document.querySelectorAll('.header-nav details[open]').forEach(other=>{if(other!==details)other.open=false;});if(menu)menu.scrollTop=0;requestAnimationFrame(positionOpenNavMenus);}else if(menu){menu.scrollTop=0;}}));
