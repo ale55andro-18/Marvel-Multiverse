@@ -490,6 +490,31 @@ const universeDefinitions = {
   other:{title:'ALTRE TERRE – Altri universi Marvel',match:c=>!Object.entries(universeDefinitions).filter(([key])=>key!=='other').some(([,d])=>d.match(c))}
 };
 
+function compareEarthMenuLabels(a,b){
+  const labelA=String(a.textContent||'').trim(),labelB=String(b.textContent||'').trim();
+  const isMultiverseA=/multiverso/i.test(labelA),isMultiverseB=/multiverso/i.test(labelB);
+  if(isMultiverseA!==isMultiverseB)return isMultiverseA?-1:1;
+  const parse=value=>{
+    const match=value.match(/(?:terra|earth)\s*[-–]?\s*(trn)?\s*[-–]?\s*(\d+)/i);
+    if(!match)return {group:2,number:Number.MAX_SAFE_INTEGER};
+    return {group:match[1]?1:0,number:Number(match[2])};
+  };
+  const pa=parse(labelA),pb=parse(labelB);
+  if(pa.group!==pb.group)return pa.group-pb.group;
+  if(pa.number!==pb.number)return pa.number-pb.number;
+  return labelA.localeCompare(labelB,'it',{numeric:true,sensitivity:'base'});
+}
+function sortDropdownButtonRuns(container){
+  if(!container)return;
+  let run=[];
+  const flush=before=>{if(!run.length)return;run.sort(compareEarthMenuLabels);for(const button of run)container.insertBefore(button,before);run=[];};
+  for(const child of [...container.children]){
+    if(child.matches('button'))run.push(child);
+    else{flush(child);if(child.id==='whatIfEarthMenu')sortDropdownButtonRuns(child);}
+  }
+  flush(null);
+}
+function sortAllDropdownMenus(){document.querySelectorAll('.header-nav > details > .nav-submenu').forEach(sortDropdownButtonRuns);}
 function renderWhatIfEarthMenu(){
   const menu=$('whatIfEarthMenu');
   if(!menu)return;
@@ -501,6 +526,7 @@ function renderWhatIfEarthMenu(){
       return a.localeCompare(b,'it',{numeric:true,sensitivity:'base'});
     });
   menu.innerHTML=earths.map(earth=>`<button type="button" data-whatif-earth="${esc(earth)}">${esc(earth)}</button>`).join('');
+  sortAllDropdownMenus();
 }
 function openWhatIfEarth(earth){
   if(!universeDefinitions.whatif)return;
@@ -957,6 +983,7 @@ function positionOpenNavMenus(){
 }
 document.querySelectorAll('.header-nav details').forEach(details=>details.addEventListener('toggle',()=>{const menu=details.querySelector(':scope > .nav-submenu');if(details.open){document.querySelectorAll('.header-nav details[open]').forEach(other=>{if(other!==details)other.open=false;});if(menu)menu.scrollTop=0;requestAnimationFrame(positionOpenNavMenus);}else if(menu){menu.scrollTop=0;}}));
 window.addEventListener('resize',positionOpenNavMenus);
+sortAllDropdownMenus();
 initialize();
 restoreHistoryView();
 
