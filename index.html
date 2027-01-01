@@ -130,73 +130,69 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 :root[data-theme="light"] .toast{background:#fff;color:#171b24;border-color:#cbd2de}
 
 
-/* Scheda personaggio mobile: varianti a sinistra, azioni nella colonna destra. */
+/* Scheda personaggio: distribuzione automatica delle azioni senza colonne vuote. */
+#detailContent .detail-photo-wrap{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));
+  align-items:start;
+  gap:9px;
+  min-width:0;
+}
+#detailContent .detail-photo-wrap > #detailHeroImage,
+#detailContent .detail-photo-wrap > .portrait{
+  grid-column:1/-1;
+  min-width:0;
+}
+#detailContent .detail-photo-wrap > .image-switcher{
+  display:flex;
+  flex-wrap:nowrap;
+  gap:8px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  margin:0;
+  padding:2px 0 6px;
+  box-sizing:border-box;
+  scrollbar-width:thin;
+}
+#detailContent .detail-photo-wrap > .image-switcher button{
+  flex:0 0 auto;
+  width:auto;
+  min-width:max-content;
+  max-width:none;
+  white-space:nowrap;
+  overflow-wrap:normal;
+  word-break:normal;
+  hyphens:none;
+  font-size:14px;
+  line-height:1.2;
+  padding:11px 14px;
+}
+#detailContent .detail-photo-wrap > .detail-photo-actions{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  align-self:start;
+  width:100%;
+  min-width:0;
+  margin:0;
+}
+#detailContent .detail-photo-actions button{
+  width:100%;
+  min-width:0;
+  white-space:normal;
+  overflow-wrap:normal;
+  word-break:normal;
+  line-height:1.25;
+  padding:10px 8px;
+  text-align:center;
+}
 @media(max-width:560px){
-  #detailContent .detail-hero{
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-    column-gap:12px;
-    row-gap:10px;
-  }
-  #detailContent .detail-photo-wrap{display:contents;}
-  #detailContent .detail-photo-wrap > #detailHeroImage,
-  #detailContent .detail-photo-wrap > .portrait{
-    grid-column:1;
-    grid-row:1;
-    min-width:0;
-  }
-  #detailContent .detail-copy{
-    grid-column:2;
-    grid-row:1;
-    min-width:0;
-  }
-  #detailContent .detail-photo-wrap > .image-switcher{
-    grid-column:1;
-    grid-row:2;
-    display:flex;
-    flex-wrap:nowrap;
-    gap:8px;
-    overflow-x:auto;
-    overflow-y:hidden;
-    width:100%;
-    min-width:0;
-    margin-top:0;
-    padding:2px 0 6px;
-    scrollbar-width:thin;
-  }
-  #detailContent .detail-photo-wrap > .image-switcher button{
-    flex:0 0 auto;
-    width:auto;
-    min-width:max-content;
-    max-width:none;
-    white-space:nowrap;
-    overflow-wrap:normal;
-    word-break:normal;
-    hyphens:none;
-    font-size:14px;
-    line-height:1.2;
-    padding:11px 14px;
-  }
-  #detailContent .detail-photo-wrap > .detail-photo-actions{
-    grid-column:2;
-    grid-row:2;
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-    align-self:start;
-    width:100%;
-    min-width:0;
-    margin-top:0;
-  }
-  #detailContent .detail-photo-actions button{
-    width:100%;
-    min-width:0;
-    white-space:normal;
-    overflow-wrap:normal;
-    word-break:normal;
-    line-height:1.25;
-    padding:10px 8px;
-    text-align:center;
-  }
+  #detailContent .detail-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;row-gap:10px}
+  #detailContent .detail-photo-wrap{grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr))}
+  #detailContent .detail-copy{min-width:0}
 }
 
 </style>
