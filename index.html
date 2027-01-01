@@ -60,7 +60,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 /* HOME MULTIVERSO */
 .site-header{position:relative;isolation:isolate;z-index:99999;padding:16px max(20px,calc((100% - 1200px)/2));}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.header-nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.header-search-tools{display:flex;gap:8px;align-items:center;flex:1;justify-content:flex-end;min-width:260px;max-width:620px}.header-search-field{position:relative;flex:1;min-width:0}.header-search-field input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font-size:13px}.header-search-field .home-global-results{z-index:100100;min-width:min(360px,calc(100vw - 24px))}.header-nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .header-nav button{background:transparent;border:1px solid transparent;color:var(--muted);padding:8px 11px;font-size:13px}
 .header-nav button:hover,.header-nav button:focus-visible{color:var(--text);border-color:var(--line);background:var(--panel2)}
 .header-nav .nav-home{color:var(--text)}
@@ -99,7 +99,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 .catalog-view[hidden],.home-view[hidden],.other-earths-view[hidden]{display:none!important}
 .catalog-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 10px}
 .catalog-top h2{margin:0}
-@media(max-width:700px){.site-header{padding:14px 16px}.header-inner{align-items:flex-start}.header-nav{width:100%;overflow:visible}.nav-submenu{position:absolute;top:calc(100% + 8px);bottom:auto;left:0;right:auto;transform:none;width:min(340px,calc(100vw - 24px))}.home-portal{min-height:460px}.home-universes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.site-header{padding:12px 14px}.header-inner{align-items:flex-start}.header-search-tools{width:100%;max-width:none;min-width:0;gap:6px}.header-search-field input{font-size:12px;padding:10px 8px}.header-nav{width:100%;overflow:visible}.nav-submenu{position:absolute;top:calc(100% + 8px);bottom:auto;left:0;right:auto;transform:none;width:min(340px,calc(100vw - 24px))}.home-portal{min-height:460px}.home-universes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.header-nav details[open] > .nav-submenu{visibility:hidden}}
 @media(max-width:420px){.home-universes{grid-template-columns:1fr}.header-nav button,.header-nav summary{font-size:12px;padding:7px 8px}}
 
@@ -152,6 +152,10 @@ html.route-variants-loading #characterVariantsView{display:block!important}
 <body>
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="./?mmview=home" aria-label="Torna alla home"><div class="logo">MARVEL</div><div><h1>MULTIVERSE DATABASE</h1><p class="sub">La tua enciclopedia personale di personaggi e realtà Marvel.</p></div></a>
+<div class="header-search-tools">
+  <div class="header-search-field"><input id="headerGlobalSearch" type="search" placeholder="Cerca personaggio…" autocomplete="off" aria-label="Cerca personaggi in tutto il Multiverso" aria-controls="headerGlobalResults" aria-expanded="false"><div class="home-global-results" id="headerGlobalResults" role="listbox" hidden></div></div>
+  <div class="header-search-field"><input id="headerEarthSearch" type="search" placeholder="Cerca Terra o universo…" autocomplete="off" aria-label="Cerca Terre e universi" aria-controls="headerEarthResults" aria-expanded="false"><div class="home-global-results" id="headerEarthResults" role="listbox" hidden></div></div>
+</div>
 
 </div></header>
 <main>
@@ -637,11 +641,11 @@ function findCharacterUniverse(character){
   const entry=Object.entries(universeDefinitions).find(([key,definition])=>key!=='other'&&definition.match(character));
   return entry?entry[0]:'other';
 }
-function renderHomeGlobalResults(){
-  if(!homeGlobalSearch||!homeGlobalResults)return;
-  const query=normalizeSearchText(homeGlobalSearch.value);
-  homeGlobalResults.replaceChildren();
-  if(query.length<2){homeGlobalResults.hidden=true;homeGlobalSearch.setAttribute('aria-expanded','false');return;}
+function renderHomeGlobalResults(input=input,results=results){
+  if(!input||!results)return;
+  const query=normalizeSearchText(input.value);
+  results.replaceChildren();
+  if(query.length<2){results.hidden=true;input.setAttribute('aria-expanded','false');return;}
   const matches=characters.map(character=>({character,universeKey:findCharacterUniverse(character)}))
     .filter(({character})=>normalizeSearchText(character.name+' '+character.identity+' '+(character.alternateImages||[]).map(item=>item.label||'').join(' ')).includes(query))
     .sort((a,b)=>{
@@ -664,23 +668,23 @@ function renderHomeGlobalResults(){
         ||String(a.character.earth||'').localeCompare(String(b.character.earth||''),'it',{numeric:true});
     })
     .slice(0,100);
-  if(!matches.length){const empty=document.createElement('div');empty.className='home-global-empty';empty.textContent='Nessun personaggio trovato in tutto il Multiverso.';homeGlobalResults.append(empty);}
+  if(!matches.length){const empty=document.createElement('div');empty.className='home-global-empty';empty.textContent='Nessun personaggio trovato in tutto il Multiverso.';results.append(empty);}
   else matches.forEach(({character,universeKey})=>{
     const button=document.createElement('button');button.type='button';button.setAttribute('role','option');
     const info=document.createElement('span'),name=document.createElement('strong'),universe=document.createElement('small'),earth=document.createElement('em');
     name.textContent=character.name;const universeTitle=universeDefinitions[universeKey]?.title||character.publisher||'Altra realtà';universe.textContent=universeTitle;const canonicalEarth=universeTitle.match(/^(TERRA-[^ –]+)/i)?.[1];earth.textContent=canonicalEarth||character.earth||'Terra non specificata';
     info.append(name,universe);button.append(info,earth);
-    button.addEventListener('click',()=>{homeGlobalSearch.value='';homeGlobalResults.hidden=true;homeGlobalSearch.setAttribute('aria-expanded','false');openUniverse(universeKey);openDetail(character.id);});
-    homeGlobalResults.append(button);
+    button.addEventListener('click',()=>{input.value='';results.hidden=true;input.setAttribute('aria-expanded','false');openUniverse(universeKey);openDetail(character.id);});
+    results.append(button);
   });
-  homeGlobalResults.hidden=false;homeGlobalSearch.setAttribute('aria-expanded','true');
+  results.hidden=false;input.setAttribute('aria-expanded','true');
 }
-function renderHomeEarthResults(){
-  if(!homeEarthSearch||!homeEarthResults)return;
-  const raw=homeEarthSearch.value.trim(),query=normalizeSearchText(raw);
+function renderHomeEarthResults(input=input,results=results){
+  if(!input||!results)return;
+  const raw=input.value.trim(),query=normalizeSearchText(raw);
   const numberQuery=query.replace(/^(terra|earth)/,'');
-  homeEarthResults.replaceChildren();
-  if(query.length<2){homeEarthResults.hidden=true;homeEarthSearch.setAttribute('aria-expanded','false');return;}
+  results.replaceChildren();
+  if(query.length<2){results.hidden=true;input.setAttribute('aria-expanded','false');return;}
   const entries=Object.entries(universeDefinitions)
     .filter(([key])=>key!=='other')
     .map(([key,definition])=>{
@@ -705,7 +709,7 @@ function renderHomeEarthResults(){
   if(!entries.length){
     const empty=document.createElement('div');empty.className='home-global-empty';
     empty.textContent='Nessuna Terra o universo trovato. Prova con il numero, ad esempio 616.';
-    homeEarthResults.append(empty);
+    results.append(empty);
   }else entries.forEach(entry=>{
     const button=document.createElement('button');button.type='button';button.setAttribute('role','option');
     const info=document.createElement('span'),name=document.createElement('strong'),description=document.createElement('small'),code=document.createElement('em');
@@ -714,12 +718,24 @@ function renderHomeEarthResults(){
     code.textContent=entry.canonical||'Universo non numerato';
     info.append(name,description);button.append(info,code);
     button.addEventListener('click',()=>{
-      homeEarthSearch.value='';homeEarthResults.hidden=true;homeEarthSearch.setAttribute('aria-expanded','false');openUniverse(entry.key);
+      input.value='';results.hidden=true;input.setAttribute('aria-expanded','false');openUniverse(entry.key);
     });
-    homeEarthResults.append(button);
+    results.append(button);
   });
-  homeEarthResults.hidden=false;homeEarthSearch.setAttribute('aria-expanded','true');
+  results.hidden=false;input.setAttribute('aria-expanded','true');
 }
+const headerGlobalSearch=$('headerGlobalSearch'),headerGlobalResults=$('headerGlobalResults'),headerEarthSearch=$('headerEarthSearch'),headerEarthResults=$('headerEarthResults');
+[[homeGlobalSearch,homeGlobalResults,renderHomeGlobalResults],[headerGlobalSearch,headerGlobalResults,renderHomeGlobalResults]].forEach(([input,results,renderFn])=>{
+  input?.addEventListener('input',()=>renderFn(input,results));
+  input?.addEventListener('keydown',event=>{if(event.key==='Escape'){results.hidden=true;input.setAttribute('aria-expanded','false');}if(event.key==='Enter'&&!results.hidden){const first=results.querySelector('button');if(first){event.preventDefault();first.click();}}});
+});
+[[homeEarthSearch,homeEarthResults,renderHomeEarthResults],[headerEarthSearch,headerEarthResults,renderHomeEarthResults]].forEach(([input,results,renderFn])=>{
+  input?.addEventListener('input',()=>renderFn(input,results));
+  input?.addEventListener('keydown',event=>{if(event.key==='Escape'){results.hidden=true;input.setAttribute('aria-expanded','false');}if(event.key==='Enter'&&!results.hidden){const first=results.querySelector('button');if(first){event.preventDefault();first.click();}}});
+});
+document.addEventListener('click',event=>{
+  [[homeGlobalSearch,homeGlobalResults],[headerGlobalSearch,headerGlobalResults],[homeEarthSearch,homeEarthResults],[headerEarthSearch,headerEarthResults]].forEach(([input,results])=>{if(input&&!event.target.closest(input.parentElement)){results.hidden=true;input.setAttribute('aria-expanded','false');}});
+});
 homeEarthSearch?.addEventListener('input',renderHomeEarthResults);
 homeEarthSearch?.addEventListener('keydown',event=>{
   if(event.key==='Escape'){homeEarthResults.hidden=true;homeEarthSearch.setAttribute('aria-expanded','false');}
