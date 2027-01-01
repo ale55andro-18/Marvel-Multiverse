@@ -130,13 +130,16 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 :root[data-theme="light"] .toast{background:#fff;color:#171b24;border-color:#cbd2de}
 
 
-/* Scheda personaggio: distribuzione automatica delle azioni senza colonne vuote. */
+/* Scheda personaggio: varianti a sinistra, azioni a destra, senza colonne vuote. */
 #detailContent .detail-photo-wrap{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));
+  grid-template-columns:minmax(0,1fr);
   align-items:start;
   gap:9px;
   min-width:0;
+}
+#detailContent .detail-photo-wrap:has(> .image-switcher):has(> .detail-photo-actions){
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
 }
 #detailContent .detail-photo-wrap > #detailHeroImage,
 #detailContent .detail-photo-wrap > .portrait{
@@ -144,6 +147,8 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
   min-width:0;
 }
 #detailContent .detail-photo-wrap > .image-switcher{
+  grid-column:1;
+  grid-row:2;
   display:flex;
   flex-direction:column;
   flex-wrap:nowrap;
@@ -172,6 +177,8 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
   box-sizing:border-box;
 }
 #detailContent .detail-photo-wrap > .detail-photo-actions{
+  grid-column:1/-1;
+  grid-row:auto;
   display:flex;
   flex-direction:column;
   gap:8px;
@@ -179,6 +186,10 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
   width:100%;
   min-width:0;
   margin:0;
+}
+#detailContent .detail-photo-wrap:has(> .image-switcher):has(> .detail-photo-actions) > .detail-photo-actions{
+  grid-column:2;
+  grid-row:2;
 }
 #detailContent .detail-photo-actions button{
   width:100%;
@@ -192,7 +203,10 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 }
 @media(max-width:560px){
   #detailContent .detail-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;row-gap:10px}
-  #detailContent .detail-photo-wrap{grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr))}
+  #detailContent .detail-photo-wrap:has(> .image-switcher):has(> .detail-photo-actions){
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  }
+  #detailContent .detail-photo-wrap > .image-switcher button{font-size:clamp(10px,2.8vw,13px)}
   #detailContent .detail-copy{min-width:0}
 }
 
