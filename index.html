@@ -945,7 +945,7 @@ function positionOpenNavMenus(){
     menu.style.width=width+'px';
   });
 }
-document.querySelectorAll('.header-nav details').forEach(details=>details.addEventListener('toggle',()=>{if(details.open){document.querySelectorAll('.header-nav details[open]').forEach(other=>{if(other!==details)other.open=false;});requestAnimationFrame(positionOpenNavMenus);}}));
+document.querySelectorAll('.header-nav details').forEach(details=>details.addEventListener('toggle',()=>{const menu=details.querySelector(':scope > .nav-submenu');if(details.open){document.querySelectorAll('.header-nav details[open]').forEach(other=>{if(other!==details)other.open=false;});if(menu)menu.scrollTop=0;requestAnimationFrame(positionOpenNavMenus);}else if(menu){menu.scrollTop=0;}}));
 window.addEventListener('resize',positionOpenNavMenus);
 initialize();
 restoreHistoryView();
