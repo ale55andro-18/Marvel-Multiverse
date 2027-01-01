@@ -15,7 +15,7 @@
 *{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}
 body{margin:0;background:radial-gradient(ellipse at top,#1b2030 0,#090b10 55%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
 header{padding:30px max(20px,calc((100% - 1200px)/2)) 22px;border-bottom:1px solid var(--line);background:#090b10dd;position:relative;z-index:5;backdrop-filter:blur(14px)}
-.brand{order:2;display:flex;align-items:center;gap:14px;cursor:pointer;color:inherit;text-decoration:none;position:relative;z-index:100001;pointer-events:auto;user-select:none;-webkit-tap-highlight-color:transparent}.logo{background:var(--red);font-weight:1000;font-style:italic;padding:5px 10px;letter-spacing:-1px;font-size:23px;transform:skew(-7deg)}
+.brand{order:2;display:flex;align-items:center;gap:14px;cursor:pointer;color:inherit;text-decoration:none;position:relative;z-index:100001;pointer-events:auto;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.logo{background:var(--red);font-weight:1000;font-style:italic;padding:5px 10px;letter-spacing:-1px;font-size:23px;transform:skew(-7deg)}
 h1{font-size:clamp(22px,4vw,34px);margin:0;letter-spacing:.04em}.sub{color:var(--muted);margin:5px 0 0}
 main{max-width:1200px;margin:auto;padding:24px 20px 60px}.toolbar{display:grid;grid-template-columns:minmax(180px,1.5fr) repeat(4,minmax(110px,1fr)) auto;gap:10px;margin:18px 0}
 input,select,textarea{width:100%;background:#0d111a;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px;font:inherit;min-width:0}
@@ -1342,7 +1342,8 @@ adminLogoTrigger?.addEventListener('pointerdown',()=>{
   clearTimeout(adminLogoHoldTimer);
   adminLogoHoldTimer=setTimeout(()=>{adminLogoHoldTriggered=true;openHiddenAdminLogin();},1800);
 });
-['pointerup','pointercancel','pointerleave'].forEach(type=>adminLogoTrigger?.addEventListener(type,()=>clearTimeout(adminLogoHoldTimer)));
+['pointerup','pointercancel'].forEach(type=>adminLogoTrigger?.addEventListener(type,()=>clearTimeout(adminLogoHoldTimer)));
+adminLogoTrigger?.addEventListener('contextmenu',event=>event.preventDefault());
 adminLogoTrigger?.addEventListener('click',event=>{
   if(adminLogoHoldTriggered){event.preventDefault();event.stopPropagation();adminLogoHoldTriggered=false;}
 });
