@@ -1122,15 +1122,16 @@ function symbioteVariantKey(character){
 function isSymbioteRecord(character){
   const category=normalizeSearchText(character.category||'');
   const identity=normalizeSearchText(character.realName||character.identity||'');
-  const key=symbioteVariantKey(character);
-  const known=['venom','carnage','antivenom','agentvenom','shevenom','venomized','toxin','scream','riot','agony','lasher','phage','hybrid','mania','scorn','sleeper','dreadface','krobaa','redgoblin','spidercarnage','superiorcarnage','shecarnage'];
-  return category.includes('simbionte')||identity.includes('simbionte')||known.includes(key);
+  // Solo la scheda del simbionte puro apre il raggruppamento per simbionte.
+  // Le schede degli ospiti fusi restano invece raggruppate per identità dell'ospite.
+  return category.includes('simbionte')||identity.includes('simbionte');
 }
 function getAllCharacterVariants(character){
-  // I simbionti si raggruppano per nome del simbionte, mai per identità dell'ospite.
+  // Dalla scheda del simbionte si vedono tutte le sue incarnazioni e gli ospiti fusi.
+  // Dalla scheda dell'ospite si vedono soltanto le varianti della stessa identità.
   if(isSymbioteRecord(character)){
     const key=symbioteVariantKey(character);
-    if(key)return characters.filter(other=>isSymbioteRecord(other)&&symbioteVariantKey(other)===key)
+    if(key)return characters.filter(other=>symbioteVariantKey(other)===key)
       .sort((a,b)=>variantPriority(b)-variantPriority(a)||String(a.earth||'').localeCompare(String(b.earth||''),'it',{numeric:true})||a.name.localeCompare(b.name,'it'));
   }
   const key=variantIdentityKey(character);
