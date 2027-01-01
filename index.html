@@ -60,7 +60,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 /* HOME MULTIVERSO */
 .site-header{position:relative;isolation:isolate;z-index:99999;padding:16px max(20px,calc((100% - 1200px)/2));}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.header-search-tools{display:flex;gap:8px;align-items:center;flex:1;justify-content:flex-end;min-width:260px;max-width:620px}.header-search-field{position:relative;flex:1;min-width:0}.header-search-field input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font-size:13px}.header-search-field .home-global-results{z-index:100100;min-width:min(360px,calc(100vw - 24px))}.header-nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.header-utility-tools{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}.header-utility-tools button{font-size:13px;padding:8px 11px;white-space:nowrap}.header-search-tools{display:flex;gap:8px;align-items:center;flex:1;justify-content:flex-end;min-width:260px;max-width:620px}.header-search-field{position:relative;flex:1;min-width:0}.header-search-field input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font-size:13px}.header-search-field .home-global-results{z-index:100100;min-width:min(360px,calc(100vw - 24px))}.header-nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .header-nav button{background:transparent;border:1px solid transparent;color:var(--muted);padding:8px 11px;font-size:13px}
 .header-nav button:hover,.header-nav button:focus-visible{color:var(--text);border-color:var(--line);background:var(--panel2)}
 .header-nav .nav-home{color:var(--text)}
@@ -99,7 +99,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 .catalog-view[hidden],.home-view[hidden],.other-earths-view[hidden]{display:none!important}
 .catalog-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 10px}
 .catalog-top h2{margin:0}
-@media(max-width:700px){.site-header{padding:12px 14px}.header-inner{align-items:flex-start}.header-search-tools{width:100%;max-width:none;min-width:0;gap:6px}.header-search-field input{font-size:12px;padding:10px 8px}.header-nav{width:100%;overflow:visible}.nav-submenu{position:absolute;top:calc(100% + 8px);bottom:auto;left:0;right:auto;transform:none;width:min(340px,calc(100vw - 24px))}.home-portal{min-height:460px}.home-universes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.site-header{padding:12px 14px}.header-inner{align-items:flex-start}.header-utility-tools{width:100%;justify-content:flex-start;gap:6px}.header-utility-tools button{font-size:12px;padding:8px 9px}.header-search-tools{width:100%;max-width:none;min-width:0;gap:6px}.header-search-field input{font-size:12px;padding:10px 8px}.header-nav{width:100%;overflow:visible}.nav-submenu{position:absolute;top:calc(100% + 8px);bottom:auto;left:0;right:auto;transform:none;width:min(340px,calc(100vw - 24px))}.home-portal{min-height:460px}.home-universes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.header-nav details[open] > .nav-submenu{visibility:hidden}}
 @media(max-width:420px){.home-universes{grid-template-columns:1fr}.header-nav button,.header-nav summary{font-size:12px;padding:7px 8px}}
 
@@ -152,6 +152,7 @@ html.route-variants-loading #characterVariantsView{display:block!important}
 <body>
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="./?mmview=home" aria-label="Torna alla home"><div class="logo">MARVEL</div><div><h1>MULTIVERSE DATABASE</h1><p class="sub">La tua enciclopedia personale di personaggi e realtà Marvel.</p></div></a>
+<div class="header-utility-tools"><button class="secondary" id="installBtn" hidden>Installa app</button><button class="secondary" id="themeToggle" type="button" aria-label="Cambia tema">☀️ Modalità chiara</button><button class="secondary" id="loginBtn">Accesso amministratore</button><button class="secondary" id="logoutBtn" hidden>Esci</button><button id="addBtn" hidden>＋ Aggiungi personaggio</button></div>
 <div class="header-search-tools">
   <div class="header-search-field"><input id="headerGlobalSearch" type="search" placeholder="Cerca personaggio…" autocomplete="off" aria-label="Cerca personaggi in tutto il Multiverso" aria-controls="headerGlobalResults" aria-expanded="false"><div class="home-global-results" id="headerGlobalResults" role="listbox" hidden></div></div>
   <div class="header-search-field"><input id="headerEarthSearch" type="search" placeholder="Cerca Terra o universo…" autocomplete="off" aria-label="Cerca Terre e universi" aria-controls="headerEarthResults" aria-expanded="false"><div class="home-global-results" id="headerEarthResults" role="listbox" hidden></div></div>
@@ -255,7 +256,7 @@ html.route-variants-loading #characterVariantsView{display:block!important}
 </div></div>
 </section>
 <section class="catalog-view" id="catalogView" hidden>
-<div class="catalog-top"><div><div class="meta">Archivio della realtà selezionata</div><h2 id="universeHeading">Universo</h2></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="admin-status" id="adminStatus">Modalità consultazione</span><button class="secondary" id="installBtn" hidden>Installa app</button><button class="secondary" id="themeToggle" type="button" aria-label="Cambia tema">☀️ Modalità chiara</button><button class="secondary" id="loginBtn">Accesso amministratore</button><button class="secondary" id="logoutBtn" hidden>Esci</button><button id="addBtn" hidden>＋ Aggiungi personaggio</button></div></div>
+<div class="catalog-top"><div><div class="meta">Archivio della realtà selezionata</div><h2 id="universeHeading">Universo</h2></div></div>
 <div class="stats"><div class="stat"><b id="count">0</b> personaggi</div><div class="stat"><b id="earthCount">0</b> Terre</div><div class="stat" id="storageStatus">Dati salvati su questo dispositivo</div></div>
 <div class="sectionhead"><h2 id="catalogLabel">Personaggi</h2><button class="secondary" type="button" data-home>← Torna alla home</button></div>
 <section id="featuredSection" class="featured-section" hidden><div class="featured-heading"><h2>Protagonisti principali</h2></div><div class="featured-grid" id="featuredGrid"></div></section>
