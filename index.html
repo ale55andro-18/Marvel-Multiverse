@@ -712,7 +712,7 @@ function render() {
   };
   const featuredNames=curatedFeatured[activeUniverse]||[];
   const featuredCharacters=featuredNames.length
-    ? featuredNames.map(name=>universeCharacters.find(c=>c.name===name)).filter(Boolean)
+    ? featuredNames.map(name=>universeCharacters.find(c=>c.name===name)||((activeUniverse==='mcu'&&name==='Captain America / Steve Rogers')?universeCharacters.find(c=>c.identity==='Steve Rogers'||c.name==='Captain America'):null)).filter(Boolean)
     : [...universeCharacters].map(c=>({c,score:(/eroe|eroina|antieroe/i.test(c.type||'')?8:/villain|antagonista/i.test(c.type||'')?6:0)+(c.image?2:0)+(c.biography?2:0)+(c.appearances?1:0)+((c.teams||'').trim()&&!/nessun gruppo|nessuna squadra/i.test(c.teams)?1:0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.c.name.localeCompare(b.c.name,'it',{sensitivity:'base'})).slice(0,6).map(x=>x.c);
   const featuredSection=$('featuredSection'),featuredGrid=$('featuredGrid');
   const isWhatIfView=activeUniverse==='whatif'||/what if/i.test(universeCharacters[0]?.universe||'');
