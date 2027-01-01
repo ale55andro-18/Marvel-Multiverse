@@ -1,7 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="96" fill="#090b10"/>
-<path d="M50 110h412v292H50z" fill="#e62429"/>
-<path d="M85 150h45l28 105 28-105h45v212h-42V232l-31 104h-1l-31-104v130H85z" fill="#fff"/>
-<path d="M260 150h42v172h-42zM326 150h42v172h-42zM392 150h35v172h-35z" fill="#fff"/>
-<text x="256" y="376" font-family="Arial,sans-serif" font-size="38" font-weight="900" text-anchor="middle" fill="#fff">MULTIVERSE</text>
+<defs>
+ <radialGradient id="space" cx="50%" cy="38%" r="70%"><stop stop-color="#1679e8"/><stop offset=".62" stop-color="#101b58"/><stop offset="1" stop-color="#070b20"/></radialGradient>
+ <linearGradient id="cape" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff4a38"/><stop offset="1" stop-color="#a90020"/></linearGradient>
+</defs>
+<circle cx="256" cy="256" r="248" fill="#080b15" stroke="#f21e32" stroke-width="14"/>
+<circle cx="256" cy="256" r="224" fill="url(#space)" stroke="#fff" stroke-width="5"/>
+<path d="M75 310Q105 180 214 190L256 230 298 190Q410 185 440 310L390 390Q320 350 256 365Q190 350 122 390Z" fill="url(#cape)" stroke="#080b15" stroke-width="12" stroke-linejoin="round"/>
+<path d="M184 238Q174 160 219 112Q256 75 293 112Q338 160 328 238L308 292H204Z" fill="#080b15" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+<path d="M205 198L246 210 226 222Z M307 198L266 210 286 222Z" fill="#fff"/>
+<path d="M118 332L197 292 256 340 315 292 394 332 360 420 256 448 152 420Z" fill="#080b15" stroke="#f21e32" stroke-width="12" stroke-linejoin="round"/>
+<path d="M158 397L207 307H239L256 343 273 307H305L354 397H315L291 350 256 399 221 350 197 397Z" fill="#fff" stroke="#f21e32" stroke-width="7" stroke-linejoin="round"/>
+<path d="M82 160Q145 90 205 100M430 160Q367 90 307 100" fill="none" stroke="#65d8ff" stroke-width="8" stroke-linecap="round"/>
+<circle cx="117" cy="225" r="7" fill="#fff"/><circle cx="395" cy="225" r="7" fill="#fff"/>
 </svg>
