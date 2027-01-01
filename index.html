@@ -133,12 +133,18 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 <script>
 try{
   const initialParams=new URLSearchParams(location.search);
-  if(initialParams.get('mmview')==='character-variants'&&initialParams.get('character')){
+  const initialView=initialParams.get('mmview')||'';
+  const initialHash=location.hash||'';
+  if((initialView&&initialView!=='home')||/^#universe-/.test(initialHash)){
+    document.documentElement.classList.add('route-initializing');
+  }
+  if(initialView==='character-variants'&&initialParams.get('character')){
     document.documentElement.classList.add('route-variants-loading');
   }
 }catch(_e){}
 </script>
 <style>
+html.route-initializing #homeView{display:none!important}
 html.route-variants-loading #homeView{display:none!important}
 html.route-variants-loading #characterVariantsView{display:block!important}
 </style>
@@ -582,6 +588,7 @@ function applyView(key,scroll=true){
     $('catalogLabel').textContent='Personaggi · '+universeDefinitions[activeUniverse].title;
     render();
   }
+  document.documentElement.classList.remove('route-initializing');
   document.querySelectorAll('.header-nav details').forEach(d=>d.open=false);
   if(scroll)window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -591,7 +598,7 @@ function viewUrl(key){
   else{url.searchParams.set('mmview','home');url.hash='';}
   return url.pathname+url.search+url.hash;
 }
-function openEarthIndex(push=true){activeUniverse='';activeEarth='';$('homeView').hidden=true;$('otherEarthsView').hidden=true;$('catalogView').hidden=true;$('earthIndexView').hidden=false;$('characterVariantsView').hidden=true;if(push)history.pushState({mmView:'earth-index'},'',location.pathname+'?mmview=earth-index#earth-index');renderEarthIndex();window.scrollTo({top:0,behavior:'smooth'});document.querySelectorAll('.header-nav details').forEach(d=>d.open=false);}
+function openEarthIndex(push=true){activeUniverse='';activeEarth='';$('homeView').hidden=true;$('otherEarthsView').hidden=true;$('catalogView').hidden=true;$('earthIndexView').hidden=false;$('characterVariantsView').hidden=true;document.documentElement.classList.remove('route-initializing');if(push)history.pushState({mmView:'earth-index'},'',location.pathname+'?mmview=earth-index#earth-index');renderEarthIndex();window.scrollTo({top:0,behavior:'smooth'});document.querySelectorAll('.header-nav details').forEach(d=>d.open=false);}
 function openUniverse(key){
   if(!universeDefinitions[key])return;
   try{localStorage.setItem('mm:lastView',key);}catch(_e){}
@@ -941,14 +948,14 @@ function openCharacterVariants(characterId,push=true){
     $('characterVariantsTitle').textContent='Caricamento varianti…';
     $('characterVariantsSummary').textContent='Recupero della scheda dal database.';
     $('characterVariantsList').innerHTML='<p class="meta">Le varianti verranno mostrate appena il catalogo sarà disponibile.</p>';
-    document.documentElement.classList.remove('route-variants-loading');
+    document.documentElement.classList.remove('route-variants-loading','route-initializing');
     return;
   }
   activeUniverse='';activeEarth='';
   $('homeView').hidden=true;$('otherEarthsView').hidden=true;$('catalogView').hidden=true;$('earthIndexView').hidden=true;$('characterVariantsView').hidden=false;
   if(push){history.pushState({mmView:'character-variants',characterId:String(characterId)},'',location.pathname+'?mmview=character-variants&character='+encodeURIComponent(characterId)+'#variants');}
   renderCharacterVariants(characterId);
-  document.documentElement.classList.remove('route-variants-loading');
+  document.documentElement.classList.remove('route-variants-loading','route-initializing');
   $('variantsBackToDetail').onclick=()=>openDetail(characterId);
   window.scrollTo({top:0,behavior:'smooth'});
 }
