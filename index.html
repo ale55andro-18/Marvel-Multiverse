@@ -918,6 +918,21 @@ function variantPriority(character){
     if(/terra1048/.test(earth))score+=10900;
   }else if(identity==='miguelohara'){
     if(/terra928/.test(earth))score+=11500;
+  }else if(identity==='wolverine-logan'){
+    // Per Wolverine privilegia le incarnazioni più riconoscibili nei fumetti, al cinema e nei videogiochi.
+    if(/terra10005/.test(earth))score+=11200;
+    else if(/terra17315/.test(earth))score+=11000;
+    else if(/terra1048/.test(earth))score+=10900;
+    else if(/deadpoolwolverine/.test(universe)||/deadpoolwolverine/.test(earth))score+=10800;
+    else if(/terra6109/.test(earth))score+=10600;
+    else if(/terra30847/.test(earth))score+=10500;
+    else if(/terra7964/.test(earth))score+=10400;
+    else if(/terra50701/.test(earth))score+=10300;
+    else if(/terratrn064/.test(earth))score+=10200;
+    else if(/terra13625/.test(earth))score+=10100;
+    else if(/terra7642/.test(earth))score+=10000;
+    else if(/predator/.test(universe))score+=9900;
+    else if(/fortnite/.test(universe))score+=9700;
   }else if(/wolverine|logan|professorx|magneto|mystique|jeangrey|cyclops|nightcrawler|deadpool|colossus|rogue|gambit/.test(groupName)){
     if(/terra10005/.test(earth))score+=11200;
   }else{
