@@ -1,4 +1,4 @@
-const CACHE_NAME = 'marvel-multiverse-v103';
+const CACHE_NAME = 'marvel-multiverse-v104';
 const APP_FILES = [
   './',
   './index.html',
