@@ -641,7 +641,7 @@ function findCharacterUniverse(character){
   const entry=Object.entries(universeDefinitions).find(([key,definition])=>key!=='other'&&definition.match(character));
   return entry?entry[0]:'other';
 }
-function renderHomeGlobalResults(input=input,results=results){
+function renderHomeGlobalResults(input=homeGlobalSearch,results=homeGlobalResults){
   if(!input||!results)return;
   const query=normalizeSearchText(input.value);
   results.replaceChildren();
@@ -679,7 +679,7 @@ function renderHomeGlobalResults(input=input,results=results){
   });
   results.hidden=false;input.setAttribute('aria-expanded','true');
 }
-function renderHomeEarthResults(input=input,results=results){
+function renderHomeEarthResults(input=homeEarthSearch,results=homeEarthResults){
   if(!input||!results)return;
   const raw=input.value.trim(),query=normalizeSearchText(raw);
   const numberQuery=query.replace(/^(terra|earth)/,'');
@@ -734,7 +734,7 @@ const headerGlobalSearch=$('headerGlobalSearch'),headerGlobalResults=$('headerGl
   input?.addEventListener('keydown',event=>{if(event.key==='Escape'){results.hidden=true;input.setAttribute('aria-expanded','false');}if(event.key==='Enter'&&!results.hidden){const first=results.querySelector('button');if(first){event.preventDefault();first.click();}}});
 });
 document.addEventListener('click',event=>{
-  [[homeGlobalSearch,homeGlobalResults],[headerGlobalSearch,headerGlobalResults],[homeEarthSearch,homeEarthResults],[headerEarthSearch,headerEarthResults]].forEach(([input,results])=>{if(input&&!event.target.closest(input.parentElement)){results.hidden=true;input.setAttribute('aria-expanded','false');}});
+  [[homeGlobalSearch,homeGlobalResults],[headerGlobalSearch,headerGlobalResults],[homeEarthSearch,homeEarthResults],[headerEarthSearch,headerEarthResults]].forEach(([input,results])=>{if(input&&!input.parentElement.contains(event.target)){results.hidden=true;input.setAttribute('aria-expanded','false');}});
 });
 homeEarthSearch?.addEventListener('input',renderHomeEarthResults);
 homeEarthSearch?.addEventListener('keydown',event=>{
