@@ -495,7 +495,11 @@ function renderWhatIfEarthMenu(){
   if(!menu)return;
   const definition=universeDefinitions.whatif;
   const earths=[...new Set(characters.filter(c=>definition.match(c)).map(c=>String(c.earth||'').trim()).filter(Boolean))]
-    .sort((a,b)=>a.localeCompare(b,'it',{numeric:true,sensitivity:'base'}));
+    .sort((a,b)=>{
+      const aNumbered=/\\d/.test(a),bNumbered=/\\d/.test(b);
+      if(aNumbered!==bNumbered)return aNumbered?-1:1;
+      return a.localeCompare(b,'it',{numeric:true,sensitivity:'base'});
+    });
   menu.innerHTML=earths.map(earth=>`<button type="button" data-whatif-earth="${esc(earth)}">${esc(earth)}</button>`).join('');
 }
 function openWhatIfEarth(earth){
