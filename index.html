@@ -6,8 +6,7 @@
 <meta name="theme-color" content="#090b10">
 <meta name="description" content="Marvel Multiverse: enciclopedia personale di personaggi e realtà Marvel.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="icon" href="./icon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="./icon.svg?v=133" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <title>Marvel Multiverse | Scopri il Multiverso</title>
 <style>
@@ -180,6 +179,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:1
 
 
 /* Preferiti: pagina senza pannello sovrapposto, con tessere individuali */
+#favoritesView.favorites-view[hidden]{display:none!important}
 #favoritesView.favorites-view{
   display:block;min-height:calc(100vh - 150px);width:100%;
   margin:0;padding:8px 0 48px;background:transparent!important;
