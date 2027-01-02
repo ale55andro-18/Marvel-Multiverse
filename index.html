@@ -296,7 +296,7 @@ html.route-variants-loading #characterVariantsView{display:block!important}
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="./?mmview=home" aria-label="Torna alla home"><div class="logo">MARVEL</div><div><h1>MULTIVERSE DATABASE</h1><p class="sub">La tua enciclopedia personale di personaggi e realtà Marvel.</p></div></a>
 <button class="header-favorites-button" id="favoritesHeaderBtn" type="button" aria-label="Apri i tuoi preferiti" title="I tuoi preferiti"><span aria-hidden="true">★</span></button>
-<details class="header-menu"><summary aria-label="Apri menu impostazioni" title="Menu">☰</summary><div class="header-menu-panel"><button class="secondary" id="installBtn" hidden>Installa app</button><button class="secondary" id="themeToggle" type="button" aria-label="Cambia tema">☀️ Modalità chiara</button><button class="secondary" id="logoutBtn" hidden>Esci</button><button id="addBtn" hidden>＋ Aggiungi personaggio</button></div></details>
+<details class="header-menu"><summary aria-label="Apri menu impostazioni" title="Menu">☰</summary><div class="header-menu-panel"><button class="secondary" id="installBtn" hidden>Installa app</button><button class="secondary" id="themeToggle" type="button" aria-label="Cambia tema">☀️ Modalità chiara</button><button class="secondary" id="registerPasskeyBtn" type="button" hidden>＋ Attiva accesso biometrico</button><button class="secondary" id="logoutBtn" hidden>Esci</button><button id="addBtn" hidden>＋ Aggiungi personaggio</button></div></details>
 <div class="header-search-tools">
   <div class="header-search-field"><input id="headerGlobalSearch" type="search" placeholder="Cerca personaggio…" autocomplete="off" aria-label="Cerca personaggi in tutto il Multiverso" aria-controls="headerGlobalResults" aria-expanded="false"><div class="home-global-results" id="headerGlobalResults" role="listbox" hidden></div></div>
   <div class="header-search-field"><input id="headerEarthSearch" type="search" placeholder="Cerca Terra o universo…" autocomplete="off" aria-label="Cerca Terre e universi" aria-controls="headerEarthResults" aria-expanded="false"><div class="home-global-results" id="headerEarthResults" role="listbox" hidden></div></div>
@@ -461,7 +461,7 @@ html.route-variants-loading #characterVariantsView{display:block!important}
 </div>
 <p class="login-note" id="authMessage">Accedi al tuo account personale.</p>
 <div class="modalfoot"><button type="button" class="secondary" id="cancelLogin">Annulla</button><button type="submit" id="submitLogin">Accedi</button></div>
-<div class="auth-recovery"><button type="button" class="secondary" id="forgotPasswordBtn">Password dimenticata?</button></div>
+<div class="auth-recovery"><button type="button" class="secondary" id="passkeyLoginBtn">Accedi con impronta o Passkey</button><button type="button" class="secondary" id="forgotPasswordBtn">Password dimenticata?</button></div>
 </form></dialog>
 <dialog id="passwordRecoveryDialog">
 <div class="modalhead"><h2>Imposta una nuova password</h2></div>
@@ -504,7 +504,7 @@ const seed = [
 ];
 const $ = id => document.getElementById(id);
 const supabaseReady = !!(window.supabase && window.supabase.createClient);
-const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {auth:{experimental:{passkey:true}}}) : null;
 let characters = [];
 let catalogReady = false;
 const FAVORITES_KEY='mm:favorites:v1',RECENT_KEY='mm:recent:v1';
@@ -580,6 +580,8 @@ function fromDb(c) {
 }
 function updateAuthUI() {
   $('logoutBtn').hidden = !currentUser;
+  $('registerPasskeyBtn').hidden = !currentUser || !window.isSecureContext || !window.PublicKeyCredential;
+  $('passkeyLoginBtn').hidden = !window.isSecureContext || !window.PublicKeyCredential;
   $('addBtn').hidden = !isAdmin;
   render();
   renderHomeTools();
@@ -1402,6 +1404,28 @@ adminLogoTrigger?.addEventListener('contextmenu',event=>event.preventDefault());
 adminLogoTrigger?.addEventListener('click',event=>{
   if(adminLogoHoldTriggered){event.preventDefault();event.stopPropagation();adminLogoHoldTriggered=false;}
 });
+$('passkeyLoginBtn').onclick=async()=>{
+  if(!db||!window.PublicKeyCredential||!window.isSecureContext)return notify('Accesso Passkey non supportato da questo browser o contesto.');
+  const button=$('passkeyLoginBtn');button.disabled=true;button.textContent='Verifica in corso…';
+  try{
+    const {data,error}=await db.auth.signInWithPasskey();
+    if(error)throw error;
+    await activateAccount(data.user);
+    $('loginDialog').close();
+    notify(isAdmin?'Accesso amministratore riuscito.':'Accesso con Passkey riuscito. Benvenuto!');
+  }catch(error){notify('Accesso Passkey non riuscito: '+(error.message||'riprova.'));}
+  finally{button.disabled=false;button.textContent='Accedi con impronta o Passkey';}
+};
+$('registerPasskeyBtn').onclick=async()=>{
+  if(!currentUser||!db)return notify('Accedi prima al tuo account.');
+  const button=$('registerPasskeyBtn');button.disabled=true;button.textContent='Registrazione…';
+  try{
+    const {data,error}=await db.auth.registerPasskey();
+    if(error)throw error;
+    notify('Accesso biometrico attivato su questo dispositivo.');
+  }catch(error){notify('Registrazione Passkey non riuscita: '+(error.message||'riprova.'));}
+  finally{button.disabled=false;button.textContent='＋ Attiva accesso biometrico';}
+};
 $('closeLogin').onclick=$('cancelLogin').onclick=()=>$('loginDialog').close();
 $('forgotPasswordBtn').onclick=async()=>{
   if(!db)return notify('Supabase non è disponibile.');
