@@ -1374,12 +1374,15 @@ document.addEventListener('keydown',event=>{
 });
 const adminLogoTrigger=document.querySelector('.site-header .brand');
 let adminLogoHoldTimer=null,adminLogoHoldTriggered=false;
-adminLogoTrigger?.addEventListener('pointerdown',()=>{
+function startAdminLogoHold(){
   adminLogoHoldTriggered=false;
   clearTimeout(adminLogoHoldTimer);
-  adminLogoHoldTimer=setTimeout(()=>{adminLogoHoldTriggered=true;openHiddenAdminLogin();},1800);
-});
-['pointerup','pointercancel'].forEach(type=>adminLogoTrigger?.addEventListener(type,()=>clearTimeout(adminLogoHoldTimer)));
+  adminLogoHoldTimer=setTimeout(()=>{adminLogoHoldTriggered=true;openHiddenAdminLogin();},1200);
+}
+function stopAdminLogoHold(){clearTimeout(adminLogoHoldTimer);}
+adminLogoTrigger?.addEventListener('pointerdown',startAdminLogoHold);
+adminLogoTrigger?.addEventListener('touchstart',startAdminLogoHold,{passive:true});
+['pointerup','pointercancel','touchend','touchcancel','pointerleave'].forEach(type=>adminLogoTrigger?.addEventListener(type,stopAdminLogoHold));
 adminLogoTrigger?.addEventListener('contextmenu',event=>event.preventDefault());
 adminLogoTrigger?.addEventListener('click',event=>{
   if(adminLogoHoldTriggered){event.preventDefault();event.stopPropagation();adminLogoHoldTriggered=false;}
