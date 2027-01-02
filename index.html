@@ -37,12 +37,14 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.auth-dialog{width:m
 .auth-dialog .field label{font-size:13px;font-weight:650;color:var(--text)}
 .auth-dialog .field input{width:100%;min-height:46px;box-sizing:border-box;border-radius:11px;padding:11px 13px}
 .auth-dialog .login-note{margin:0 22px 18px;line-height:1.5}
-.auth-dialog .modalfoot{padding:15px 22px 10px;gap:10px;border-top:1px solid var(--line)}
-.auth-dialog .modalfoot button{min-width:104px;min-height:42px;border-radius:10px}
-.auth-recovery{display:flex;justify-content:center;padding:0 22px 18px}
+.auth-dialog .modalfoot{display:grid;grid-template-columns:1fr 1fr;padding:16px 22px 10px;gap:10px;border-top:1px solid var(--line)}
+.auth-dialog .modalfoot button{width:100%;min-width:0;min-height:44px;border-radius:11px;font-weight:650}
+.auth-dialog .modalfoot #cancelLogin{background:var(--panel2);border:1px solid var(--line)}
+.auth-dialog .modalfoot #submitLogin{box-shadow:0 5px 16px rgba(190,35,54,.2)}
+.auth-recovery{display:flex;justify-content:center;padding:2px 22px 17px;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
 .auth-recovery button{border:0;background:transparent;color:var(--red);padding:7px 10px;font-size:13px;font-weight:650}
 .auth-recovery button:hover{text-decoration:underline;background:transparent}
-@media(max-width:480px){.auth-dialog{width:calc(100% - 32px)}.auth-dialog .modalhead{padding:18px 18px}.auth-dialog .form{padding:19px 18px 12px}.auth-dialog .login-note{margin:0 18px 16px}.auth-dialog .modalfoot{padding:14px 18px 8px}.auth-recovery{padding:0 18px 16px}}.modalhead{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}
+@media(max-width:480px){.auth-dialog{width:calc(100% - 32px)}.auth-dialog .modalhead{padding:18px 18px}.auth-dialog .form{padding:19px 18px 12px}.auth-dialog .login-note{margin:0 18px 16px}.auth-dialog .modalfoot{padding:14px 18px 10px}.auth-recovery{padding:2px 18px 15px}}.modalhead{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}
 .form{padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field[hidden]{display:none!important}.field.full{grid-column:1/-1}.field label{font-size:13px;color:var(--muted)}
 .modalfoot{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}.hint{color:var(--muted);font-size:12px;margin:12px 0 0}.admin-status{font-size:12px;color:var(--muted);align-self:center}
 .login-note{color:var(--muted);font-size:13px;margin:0 20px 16px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#242d3e;border:1px solid var(--line);padding:10px 15px;border-radius:10px;display:none;z-index:20;max-width:90%;text-align:center}
@@ -457,7 +459,7 @@ html.route-variants-loading #characterVariantsView{display:block!important}
 <div class="field full"><label for="adminEmail">Email</label><input id="adminEmail" type="email" autocomplete="username" required placeholder="La tua email"></div>
 <div class="field full"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Almeno 8 caratteri"></div>
 </div>
-<p class="login-note" id="authMessage">Accedi al tuo account personale. Il tuo ruolo viene assegnato automaticamente.</p>
+<p class="login-note" id="authMessage">Accedi al tuo account principale.</p>
 <div class="modalfoot"><button type="button" class="secondary" id="cancelLogin">Annulla</button><button type="submit" id="submitLogin">Accedi</button></div>
 <div class="auth-recovery"><button type="button" class="secondary" id="forgotPasswordBtn">Password dimenticata?</button></div>
 </form></dialog>
