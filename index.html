@@ -461,7 +461,7 @@ html.route-variants-loading #characterVariantsView{display:block!important}
 </div>
 <p class="login-note" id="authMessage">Accedi al tuo account personale.</p>
 <div class="modalfoot"><button type="button" class="secondary" id="cancelLogin">Annulla</button><button type="submit" id="submitLogin">Accedi</button></div>
-<div class="auth-recovery"><button type="button" class="secondary" id="passkeyLoginBtn">Accedi con impronta o Passkey</button><button type="button" class="secondary" id="registerPasskeyBtn" hidden>＋ Attiva accesso biometrico</button><button type="button" class="secondary" id="forgotPasswordBtn">Password dimenticata?</button></div>
+<div class="auth-recovery"><button type="button" class="secondary" id="passkeyLoginBtn">Accedi con impronta o Passkey</button><button type="button" class="secondary" id="forgotPasswordBtn">Password dimenticata?</button></div>
 </form></dialog>
 <dialog id="passwordRecoveryDialog">
 <div class="modalhead"><h2>Imposta una nuova password</h2></div>
@@ -580,7 +580,6 @@ function fromDb(c) {
 }
 function updateAuthUI() {
   $('logoutBtn').hidden = !currentUser;
-  $('registerPasskeyBtn').hidden = !currentUser || !window.isSecureContext || !window.PublicKeyCredential;
   $('passkeyLoginBtn').hidden = !window.isSecureContext || !window.PublicKeyCredential;
   $('addBtn').hidden = !isAdmin;
   render();
@@ -1416,17 +1415,7 @@ $('passkeyLoginBtn').onclick=async()=>{
   }catch(error){notify('Accesso Passkey non riuscito: '+(error.message||'riprova.'));}
   finally{button.disabled=false;button.textContent='Accedi con impronta o Passkey';}
 };
-$('registerPasskeyBtn').onclick=async()=>{
-  if(!currentUser||!db)return notify('Accedi prima al tuo account.');
-  const button=$('registerPasskeyBtn');button.disabled=true;button.textContent='Registrazione…';
-  try{
-    const {data,error}=await db.auth.registerPasskey();
-    if(error)throw error;
-    notify('Accesso biometrico attivato su questo dispositivo.');
-    $('loginDialog').close();
-  }catch(error){notify('Registrazione Passkey non riuscita: '+(error.message||'riprova.'));}
-  finally{button.disabled=false;button.textContent='＋ Attiva accesso biometrico';}
-};
+
 $('closeLogin').onclick=$('cancelLogin').onclick=()=>$('loginDialog').close();
 $('forgotPasswordBtn').onclick=async()=>{
   if(!db)return notify('Supabase non è disponibile.');
