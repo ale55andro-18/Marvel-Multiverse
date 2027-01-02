@@ -29,7 +29,20 @@ button:hover{filter:brightness(1.12)}button.secondary{background:#293145}button.
 .cardbody{padding:13px}.card h3{margin:0 0 5px;font-size:18px}.meta{color:var(--muted);font-size:13px}.tag{display:inline-block;background:#30212a;color:#ffb8bb;border-radius:6px;padding:3px 7px;font-size:11px;margin:8px 5px 0 0}.actions{display:flex;gap:7px;margin-top:12px}.actions button{font-size:12px;padding:7px 10px;flex:1}
 .sectionhead{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:22px 0 12px}.sectionhead h2{margin:0;font-size:20px}.empty{padding:40px 20px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
 dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;width:min(620px,calc(100% - 24px));padding:0;box-shadow:0 20px 80px #000b}
-dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}
+dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.auth-dialog{width:min(440px,calc(100% - 28px));border-radius:20px;overflow:hidden}
+.auth-dialog .modalhead{padding:20px 22px;background:linear-gradient(135deg,rgba(190,35,54,.16),rgba(120,25,40,.04))}
+.auth-dialog .modalhead h2{font-size:23px;letter-spacing:-.3px}
+.auth-dialog .form{display:grid;grid-template-columns:1fr;padding:22px 22px 14px;gap:16px}
+.auth-dialog .field{gap:7px}
+.auth-dialog .field label{font-size:13px;font-weight:650;color:var(--text)}
+.auth-dialog .field input{width:100%;min-height:46px;box-sizing:border-box;border-radius:11px;padding:11px 13px}
+.auth-dialog .login-note{margin:0 22px 18px;line-height:1.5}
+.auth-dialog .modalfoot{padding:15px 22px 10px;gap:10px;border-top:1px solid var(--line)}
+.auth-dialog .modalfoot button{min-width:104px;min-height:42px;border-radius:10px}
+.auth-recovery{display:flex;justify-content:center;padding:0 22px 18px}
+.auth-recovery button{border:0;background:transparent;color:var(--red);padding:7px 10px;font-size:13px;font-weight:650}
+.auth-recovery button:hover{text-decoration:underline;background:transparent}
+@media(max-width:480px){.auth-dialog{width:calc(100% - 32px)}.auth-dialog .modalhead{padding:18px 18px}.auth-dialog .form{padding:19px 18px 12px}.auth-dialog .login-note{margin:0 18px 16px}.auth-dialog .modalfoot{padding:14px 18px 8px}.auth-recovery{padding:0 18px 16px}}.modalhead{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}
 .form{padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field[hidden]{display:none!important}.field.full{grid-column:1/-1}.field label{font-size:13px;color:var(--muted)}
 .modalfoot{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}.hint{color:var(--muted);font-size:12px;margin:12px 0 0}.admin-status{font-size:12px;color:var(--muted);align-self:center}
 .login-note{color:var(--muted);font-size:13px;margin:0 20px 16px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#242d3e;border:1px solid var(--line);padding:10px 15px;border-radius:10px;display:none;z-index:20;max-width:90%;text-align:center}
@@ -436,7 +449,7 @@ html.route-variants-loading #characterVariantsView{display:block!important}
 <div class="modalfoot"><button type="button" class="secondary" id="cancel">Annulla</button><button type="submit" id="saveCharacterBtn">Salva personaggio</button></div>
 </form></dialog>
 <dialog id="characterDetail" class="detail-dialog"><div class="modalhead"><h2>Scheda personaggio</h2><button class="secondary" id="closeDetail" type="button" aria-label="Chiudi">✕</button></div><div id="detailContent"></div><div class="modalfoot"><button class="secondary" id="detailBack" type="button">Torna all’elenco</button><button id="detailEdit" type="button" hidden>Modifica scheda</button></div></dialog>
-<dialog id="loginDialog">
+<dialog id="loginDialog" class="auth-dialog">
 <div class="modalhead"><h2 id="authDialogTitle">Accedi</h2><button class="secondary" id="closeLogin" aria-label="Chiudi">✕</button></div>
 <form id="loginForm">
 <div class="form">
@@ -446,7 +459,7 @@ html.route-variants-loading #characterVariantsView{display:block!important}
 </div>
 <p class="login-note" id="authMessage">Accedi al tuo account personale. Il tuo ruolo viene assegnato automaticamente.</p>
 <div class="modalfoot"><button type="button" class="secondary" id="cancelLogin">Annulla</button><button type="submit" id="submitLogin">Accedi</button></div>
-<div style="padding:0 20px 18px;display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap"><button type="button" class="secondary" id="forgotPasswordBtn">Password dimenticata?</button></div>
+<div class="auth-recovery"><button type="button" class="secondary" id="forgotPasswordBtn">Password dimenticata?</button></div>
 </form></dialog>
 <dialog id="passwordRecoveryDialog">
 <div class="modalhead"><h2>Imposta una nuova password</h2></div>
@@ -1532,17 +1545,9 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installProm
 $('installBtn').onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true;};
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
 // RECUPERO PASSWORD AMMINISTRATORE
-const recoveryButton=document.createElement('button'); recoveryButton.type='button'; recoveryButton.className='secondary'; recoveryButton.textContent='Password dimenticata?'; recoveryButton.style.margin='0 20px 16px';
-$('loginDialog').querySelector('.modalfoot').before(recoveryButton);
 const resetDialog=document.createElement('dialog'); resetDialog.id='resetPasswordDialog';
 resetDialog.innerHTML=`<div class="modalhead"><h2>Nuova password</h2></div><form id="resetPasswordForm"><div class="form"><div class="field full"><label for="newPassword">Nuova password</label><input id="newPassword" type="password" minlength="6" required></div><div class="field full"><label for="confirmPassword">Ripeti la nuova password</label><input id="confirmPassword" type="password" minlength="6" required></div></div><div class="modalfoot"><button type="submit">Salva nuova password</button></div></form>`;
 document.body.appendChild(resetDialog);
-recoveryButton.onclick=async()=>{
-  const email=$('adminEmail').value.trim();
-  if(!email){notify('Inserisci prima la tua email.');$('adminEmail').focus();return;}
-  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:'https://ale55andro-18.github.io/Marvel-Multiverse/'});
-  if(error)notify('Errore: '+error.message);else{$('loginDialog').close();notify('Email di recupero inviata. Controlla la posta.');}
-};
 db.auth.onAuthStateChange(event=>{if(event==='PASSWORD_RECOVERY')setTimeout(()=>resetDialog.showModal(),300);});
 $('resetPasswordForm').onsubmit=async e=>{
   e.preventDefault(); const password=$('newPassword').value,confirmPassword=$('confirmPassword').value;
