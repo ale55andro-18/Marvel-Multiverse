@@ -459,7 +459,7 @@ html.route-variants-loading #characterVariantsView{display:block!important}
 <div class="field full"><label for="adminEmail">Email</label><input id="adminEmail" type="email" autocomplete="username" required placeholder="La tua email"></div>
 <div class="field full"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Almeno 8 caratteri"></div>
 </div>
-<p class="login-note" id="authMessage">Accedi al tuo account principale.</p>
+<p class="login-note" id="authMessage">Accedi al tuo account personale.</p>
 <div class="modalfoot"><button type="button" class="secondary" id="cancelLogin">Annulla</button><button type="submit" id="submitLogin">Accedi</button></div>
 <div class="auth-recovery"><button type="button" class="secondary" id="forgotPasswordBtn">Password dimenticata?</button></div>
 </form></dialog>
@@ -1368,7 +1368,7 @@ function setAuthMode(mode){
   $('forgotPasswordBtn').hidden=signup;
   $('authMessage').textContent=signup
     ? 'Crea un account personale. Tutti i nuovi account hanno permessi di sola consultazione.'
-    : 'Accedi al tuo account principale.';
+    : 'Accedi al tuo account personale.';
 }
 async function activateAccount(user){
   currentUser=user||null;
